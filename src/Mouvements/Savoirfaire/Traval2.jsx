@@ -43,7 +43,7 @@ const ContentContainer = styled.div`
   color: white;
 `;
 
-const Title = styled.h1`
+const Title = styled.h2`
   font-size: 2.3rem;
   padding: 1.5rem;
   border-left: 4px solid #e2e8f0;

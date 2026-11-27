@@ -1,0 +1,302 @@
+import {
+  Briefcase,
+  Handshake,
+  Heart,
+  Mountain,
+  Receipt,
+  Scale,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { images } from "../../assets/images";
+
+export const expertiseAreas = [
+  {
+    id: "affaires",
+    title: "Droit des affaires",
+    category: "Entreprise",
+    path: "/affairee",
+    image: images.affair,
+    alt: "Échange professionnel autour d’un dossier d’entreprise",
+    Icon: Briefcase,
+    introduction:
+      "Les activités d’une entreprise s’appuient sur des contrats, des choix de gouvernance et des relations avec des partenaires. Cette lecture présente des repères pour identifier les sujets juridiques à clarifier.",
+    chapters: [
+      {
+        title: "Contrats et relations commerciales",
+        paragraphs: [
+          "Un contrat bien compris aide les parties à définir leurs engagements et à anticiper les conditions d’exécution. Son examen gagne à tenir compte du contexte commercial et du droit applicable.",
+        ],
+        points: [
+          "Identifier les parties, l’objet et la durée de l’accord.",
+          "Clarifier les obligations, les échéances et les modalités de paiement.",
+          "Relire les clauses de modification, de responsabilité et de fin de contrat.",
+        ],
+      },
+      {
+        title: "Vie de l’entreprise et gouvernance",
+        paragraphs: [
+          "La création, l’organisation ou l’évolution d’une entreprise soulèvent des questions de structure, de répartition des rôles et de formalisation des décisions. Les réponses varient selon la forme de l’organisation et les règles locales.",
+        ],
+      },
+      {
+        title: "Anticiper les désaccords",
+        paragraphs: [
+          "Lorsqu’une difficulté apparaît, rassembler les documents et retracer les échanges permet de mieux comprendre les obligations en jeu avant d’envisager une solution adaptée.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "fiscalite",
+    title: "Droit fiscal",
+    category: "Fiscalité",
+    path: "/fiscalitee",
+    image: images.fisc,
+    alt: "Documents liés à la gestion fiscale d’une organisation",
+    Icon: Receipt,
+    introduction:
+      "Les obligations fiscales dépendent notamment de l’activité, de la structure et des règles applicables. Ces repères aident à organiser les questions à examiner, sans remplacer une analyse adaptée à chaque situation.",
+    chapters: [
+      {
+        title: "Comprendre les obligations",
+        paragraphs: [
+          "Avant toute décision, il est utile de distinguer les obligations déclaratives, les échéances et les justificatifs attendus. Les textes et procédures peuvent évoluer : leur vérification auprès de sources compétentes est essentielle.",
+        ],
+        points: [
+          "Repérer les échéances et formalités propres à l’activité.",
+          "Conserver les pièces justificatives et les décisions importantes.",
+          "Vérifier la règle applicable avant de prendre une décision fiscale.",
+        ],
+      },
+      {
+        title: "Relier fiscalité et activité",
+        paragraphs: [
+          "Un projet d’investissement, une opération commerciale ou une évolution de l’entreprise peut avoir des conséquences fiscales. Les examiner en amont aide à mieux apprécier les options et les risques.",
+        ],
+      },
+      {
+        title: "Préparer les échanges",
+        paragraphs: [
+          "Une présentation claire de l’activité, des documents comptables disponibles et des questions rencontrées facilite l’analyse du dossier et les échanges avec les interlocuteurs concernés.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "minier",
+    title: "Droit minier et environnemental",
+    category: "Ressources et environnement",
+    path: "/minierr",
+    image: images.envir,
+    alt: "Paysage lié aux activités minières et à l’environnement",
+    Icon: Mountain,
+    introduction:
+      "Les projets miniers peuvent réunir des enjeux contractuels, fonciers, administratifs et environnementaux. Les règles applicables doivent toujours être vérifiées selon le lieu et la nature du projet.",
+    chapters: [
+      {
+        title: "Examiner le cadre du projet",
+        paragraphs: [
+          "La compréhension des autorisations, des engagements contractuels et des responsabilités des parties constitue un point de départ pour analyser un projet ou une difficulté.",
+        ],
+        points: [
+          "Rassembler les titres, autorisations et contrats pertinents.",
+          "Repérer les obligations et les échéances à confirmer.",
+          "Documenter les échanges avec les partenaires et autorités concernées.",
+        ],
+      },
+      {
+        title: "Prendre en compte l’environnement",
+        paragraphs: [
+          "Les considérations environnementales peuvent intervenir à différentes étapes d’un projet. Leur portée dépend des textes en vigueur, des autorisations délivrées et des caractéristiques du site.",
+        ],
+      },
+      {
+        title: "Traiter les différends",
+        paragraphs: [
+          "En cas de désaccord, une chronologie des faits et une analyse des pièces disponibles peuvent aider à déterminer les démarches à envisager, en tenant compte des procédures applicables.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "travail",
+    title: "Droit du travail et sécurité sociale",
+    category: "Relations professionnelles",
+    path: "/travail",
+    image: images.travail,
+    alt: "Échange professionnel au sujet des relations de travail",
+    Icon: Users,
+    introduction:
+      "Les relations de travail et les questions de protection sociale impliquent des règles et des démarches qui varient selon le contexte. Cette fiche propose une méthode de lecture des situations courantes.",
+    chapters: [
+      {
+        title: "Relations de travail",
+        paragraphs: [
+          "Le contrat, les fonctions exercées, les échanges entre les parties et les procédures suivies peuvent tous éclairer l’analyse d’une situation professionnelle.",
+        ],
+        points: [
+          "Conserver le contrat et ses éventuels avenants.",
+          "Rassembler les documents liés aux faits et aux échanges.",
+          "Vérifier les délais et formalités avant d’agir.",
+        ],
+      },
+      {
+        title: "Protection sociale",
+        paragraphs: [
+          "Les droits et obligations en matière sociale dépendent du statut des personnes et des textes applicables. Une vérification au regard de la situation concrète permet d’éviter les réponses générales inadaptées.",
+        ],
+      },
+      {
+        title: "Prévenir et résoudre les différends",
+        paragraphs: [
+          "Une démarche structurée commence par les faits, les documents disponibles et les objectifs recherchés. Les options de résolution se déterminent ensuite selon le dossier et la procédure pertinente.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "penal",
+    title: "Droit pénal",
+    category: "Procédure et défense",
+    path: "/penall",
+    image: images.image,
+    alt: "Documents consultés dans le cadre d’un dossier juridique",
+    Icon: Scale,
+    introduction:
+      "Une situation pénale nécessite une compréhension précise des faits, des étapes de la procédure et des documents disponibles. Les règles applicables dépendent de la juridiction concernée.",
+    chapters: [
+      {
+        title: "Comprendre la situation",
+        paragraphs: [
+          "La qualification des faits et leur chronologie sont des éléments importants pour comprendre un dossier. Il convient de distinguer les faits établis, les déclarations et les pièces encore à vérifier.",
+        ],
+        points: [
+          "Noter les dates et les étapes déjà intervenues.",
+          "Conserver les convocations, décisions et autres documents reçus.",
+          "Demander un avis adapté avant de prendre une décision sur le dossier.",
+        ],
+      },
+      {
+        title: "Suivre les étapes de la procédure",
+        paragraphs: [
+          "Les démarches, les délais et les droits des personnes peuvent varier selon la procédure et le droit local. Une information précise doit donc s’appuyer sur les textes et autorités compétentes.",
+        ],
+      },
+      {
+        title: "Préparer l’accompagnement",
+        paragraphs: [
+          "Un résumé factuel et les documents pertinents permettent de présenter la situation avec clarté et d’identifier les questions à poser à un professionnel du droit.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "sport",
+    title: "Droit du sport",
+    category: "Sport et organisations",
+    path: "/sport",
+    image: images.afff,
+    alt: "Équipement sportif illustrant le droit du sport",
+    Icon: Trophy,
+    introduction:
+      "Les activités sportives réunissent clubs, sportifs, organisateurs et partenaires autour d’engagements variés. Les contrats et règlements applicables doivent être examinés selon l’activité et les parties concernées.",
+    chapters: [
+      {
+        title: "Contrats et engagements",
+        paragraphs: [
+          "Les relations sportives peuvent reposer sur des contrats, des accords de partenariat ou des règlements internes. Leur lecture attentive aide à clarifier les engagements de chacun.",
+        ],
+        points: [
+          "Préciser les parties, la durée et les obligations prévues.",
+          "Vérifier les conditions de rémunération ou de partenariat.",
+          "Identifier les modalités de résiliation et de règlement des différends.",
+        ],
+      },
+      {
+        title: "Clubs et organisations",
+        paragraphs: [
+          "La gestion d’une structure sportive peut soulever des questions d’organisation, de responsabilité et de conformité aux règles de la discipline ou de la compétition.",
+        ],
+      },
+      {
+        title: "Gérer un différend",
+        paragraphs: [
+          "Les règlements sportifs et les voies de recours peuvent être spécifiques. Il est donc utile de réunir les décisions, échanges et textes applicables avant d’évaluer les démarches possibles.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "arbitrage",
+    title: "Arbitrage et médiation",
+    category: "Résolution des différends",
+    path: "/arbitrage",
+    image: images.arbitra,
+    alt: "Échange entre plusieurs personnes autour d’une résolution amiable",
+    Icon: Handshake,
+    introduction:
+      "L’arbitrage et la médiation sont des voies de résolution des différends qui ne répondent pas aux mêmes règles. Leur pertinence dépend notamment du contrat, du désaccord et du cadre juridique applicable.",
+    chapters: [
+      {
+        title: "Médiation : renouer le dialogue",
+        paragraphs: [
+          "La médiation organise un échange accompagné afin d’explorer une issue acceptable pour les parties. Elle repose sur leur participation et sur les règles convenues pour la démarche.",
+        ],
+        points: [
+          "Définir clairement le désaccord et les attentes de chacun.",
+          "Vérifier les conditions de confidentialité et de participation.",
+          "Formaliser avec soin tout accord obtenu.",
+        ],
+      },
+      {
+        title: "Arbitrage : vérifier le cadre",
+        paragraphs: [
+          "L’arbitrage suit un cadre distinct de la médiation et peut dépendre d’une clause ou d’un accord des parties. Les conditions, coûts et effets doivent être compris avant de s’engager.",
+        ],
+      },
+      {
+        title: "Choisir une démarche adaptée",
+        paragraphs: [
+          "La nature du litige, l’urgence, les clauses existantes et les règles applicables contribuent au choix de la démarche. Un examen du dossier aide à apprécier les options disponibles.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "famille",
+    title: "Droit de la famille",
+    category: "Famille",
+    path: "/famillee",
+    image: images.familled,
+    alt: "Échange attentif dans le cadre d’une situation familiale",
+    Icon: Heart,
+    introduction:
+      "Les situations familiales sont personnelles et peuvent avoir des conséquences importantes pour les personnes concernées. Les démarches doivent être examinées avec attention et selon le droit applicable.",
+    chapters: [
+      {
+        title: "Clarifier les besoins et les faits",
+        paragraphs: [
+          "Commencer par identifier les personnes concernées, les décisions déjà prises et les questions à résoudre permet de mieux structurer la réflexion autour du dossier.",
+        ],
+        points: [
+          "Rassembler les documents utiles et les décisions existantes.",
+          "Distinguer les urgences des sujets pouvant être traités ensuite.",
+          "Prendre en compte les besoins et intérêts de chaque personne concernée.",
+        ],
+      },
+      {
+        title: "Explorer les démarches possibles",
+        paragraphs: [
+          "Selon la situation, différentes démarches peuvent être envisagées. Leur disponibilité et leurs effets varient selon le droit local et les éléments propres au dossier.",
+        ],
+      },
+      {
+        title: "Privilégier une approche adaptée",
+        paragraphs: [
+          "Un accompagnement attentif aide à comprendre les options, les étapes et les conséquences possibles, sans réduire la situation à une réponse standard.",
+        ],
+      },
+    ],
+  },
+];

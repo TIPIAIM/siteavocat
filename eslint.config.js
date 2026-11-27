@@ -31,7 +31,16 @@ export default [
       'react/jsx-no-target-blank': 'off',
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true },
+        { allowConstantExport: true, allowExportNames: ['AuthContext'] },
+      ],
+    },
+  },
+  {
+    files: ['src/Mouvements/Apropos/Accueilpourapropos.jsx'],
+    rules: {
+      'react/no-unknown-property': [
+        'error',
+        { ignore: ['attach', 'array', 'count', 'itemSize'] },
       ],
     },
   },

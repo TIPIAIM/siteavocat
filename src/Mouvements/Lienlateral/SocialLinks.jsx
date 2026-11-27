@@ -35,20 +35,6 @@ export default function SocialLinks() {
       ), //on met le lien ou il sera diriger sil clic sur le loglinkdin apre on copie colle 4 fois pour nos besoins
       href: "mailto:amadou.diallo@aod-avocats.com",
     },
-    {
-      /* {
-      //child es la proprio enfant qui sera un jsx il ya plusieur maniere
-      id: 4,
-      child: (
-        <>
-     
-          <FaLinkedin size={25} />
-        </>
-      ), //on met le lien ou il sera diriger sil clic sur le loglinkdin apre on copie colle 4 fois pour nos besoins
-      href: "",
-      style: "",
-    },*/
-    },
   ];
   return (
     <div className=" hidden lg:flex flex-col top-[40%] left-0 fixed">

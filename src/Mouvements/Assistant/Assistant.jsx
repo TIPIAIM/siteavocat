@@ -9,7 +9,7 @@ import {
   HandshakeIcon,
  
 } from "lucide-react";
- import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { images } from "../../assets/images"; // Importation des images
 
 const BardeNavigationpublic = lazy(() =>
@@ -277,7 +277,7 @@ const QuestionsContainer = styled.div`
 `;
 //ici qu'on gere l tille du contenire des questionnires
 const EnhancedSidebar = styled.div`
-  width: ${(props) => (props.isOpen ? "min(720px, 100%)" : "0")};
+  width: ${(props) => (props.$isOpen ? "min(720px, 100%)" : "0")};
   height: 100vh;
   background: rgba(8, 17, 27, 0.97);
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 0.1);
@@ -287,14 +287,14 @@ const EnhancedSidebar = styled.div`
   flex-direction: column;
 
   @media (max-width: 768px) {
-    width: ${(props) => (props.isOpen ? "100%" : "0")};
+    width: ${(props) => (props.$isOpen ? "100%" : "0")};
     z-index: 1000;
   }
 `;
 
 const FloatingToggle = styled.div`
   position: fixed;
-  left: ${(props) => (props.isOpen ? "calc(40px + 1rem)" : "2.5rem")};
+  left: ${(props) => (props.$isOpen ? "calc(40px + 1rem)" : "2.5rem")};
   top: 6rem;
   width: 50px;
   height: 45px;
@@ -321,7 +321,7 @@ const FloatingToggle = styled.div`
   @media (max-width: 768px) {
     width: 40px;
     height: 40px;
-    left: ${(props) => (props.isOpen ? "calc(100% - 60px)" : "1rem")};
+    left: ${(props) => (props.$isOpen ? "calc(100% - 60px)" : "1rem")};
 
     svg {
       width: 1.2rem;
@@ -560,28 +560,29 @@ const NoResultsMessage = styled.div`
   grid-column: 1 / -1;
   text-align: center;
   padding: 3rem;
-  background: #;
-  border-radius: 1px;
-  border: 1px solid rgba(255, 255, 255, 0.01);
+  background: rgba(16, 42, 67, 0.9);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(242, 201, 76, 0.25);
 
   p {
-    color: #ff6b6b;
+    color: #fff;
     font-size: 1.1rem;
     margin-bottom: 1rem;
   }
 
   span {
-    color: #4a90e2;
+    color: var(--aod-gold);
     font-style: italic;
   }
 `;
 //cest bon
 const QuestionCard = styled.div`
   background: linear-gradient(
-    145deg rgba(26, 38, 52, 0.95),
+    145deg,
+    rgba(26, 38, 52, 0.95),
     rgba(16, 28, 42, 0.95)
   );
-  border-radius: 1px;
+  border-radius: 0.75rem;
   padding: 1.5rem;
   transition: all 0.2s ease;
   border: 1px solid rgba(74, 144, 226, 0.05);
@@ -615,7 +616,7 @@ const QuestionCard = styled.div`
     font-size: 0.85rem;
     font-weight: 600;
     color: ${(props) =>
-      props.category === "juridique" ? "#90e0ef" : "#00b4d8"};
+      props.$category === "juridique" ? "#90e0ef" : "#00b4d8"};
     text-transform: uppercase;
     letter-spacing: 0.5px;
     display: flex;
@@ -627,7 +628,7 @@ const QuestionCard = styled.div`
     width: 1.5rem;
     height: 1.5rem;
     color: ${(props) =>
-      props.category === "juridique" ? "#90e0ef" : "#00b4d8"};
+      props.$category === "juridique" ? "#90e0ef" : "#00b4d8"};
     margin-bottom: 0.5rem;
   }
 
@@ -709,13 +710,13 @@ const Assistant = () => {
       </Helmet>
       <BardeNavigationpublic />
       <FloatingToggle
-        isOpen={isSidebarOpen}
+        $isOpen={isSidebarOpen}
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? <Scale /> : <HandshakeIcon />}
       </FloatingToggle>
 
-      <EnhancedSidebar className=" mt-12" isOpen={isSidebarOpen}>
+      <EnhancedSidebar className=" mt-12" $isOpen={isSidebarOpen}>
         <ChatHeader>
           <h2></h2>
         </ChatHeader>
@@ -738,7 +739,7 @@ const Assistant = () => {
                 <QuestionCard
                   key={q.id}
                   onClick={() => handleQuestionClick(q)}
-                  category={q.category}
+                  $category={q.category}
                 >
                   <div>
                     {q.category === "juridique" ? <Scale /> : <Building2 />}

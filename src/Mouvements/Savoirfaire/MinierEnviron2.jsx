@@ -1,9 +1,7 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Importation du CSS pour AOS
-import { images } from "../../assets/images";
-const Footer = React.lazy(() => import("../Accueil/Footerr"));
 
 // Initialisation de AOS
 AOS.init({
@@ -15,46 +13,26 @@ AOS.init({
 const BackgroundContainer = styled.section`
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  background: url(${images.logoAODnoir}) center/cover no-repeat;
-  background-attachment: fixed;
-  color: #fff;
-
-  @media (max-width: 768px) {
-    background-attachment: scroll;
-  }
+  color: #20364b;
 `;
 
 const ContentWrapper = styled.article`
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 4rem;
-  background-color: rgba(0, 0, 0, 0.9);
-
-  @media (max-width: 1024px) {
-    padding: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 2rem;
-    border-radius: 0px;
-  }
-
-  @media (max-width: 480px) {
-    padding: 1.5rem;
-  }
+  margin: 0 0 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border-left: 2px solid var(--aod-gold);
+  background: #edf3f7;
 `;
 
-const Title = styled.h1`
+const Title = styled.h2`
   font-size: 2rem;
   font-weight: 700;
-  color: #00b4d8;
-  text-align: center;
+  color: #102a43;
+  text-align: left;
   margin-bottom: 1.5rem;
 
   @media (max-width: 1024px) {
     font-size: 2.2rem;
-    text-align: center;
+    text-align: left;
   }
 
   @media (max-width: 768px) {
@@ -63,14 +41,14 @@ const Title = styled.h1`
 
   @media (max-width: 480px) {
     font-size: 1.8rem;
-    text-align: center;
+    text-align: left;
   }
 `;
 
 const Subtitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 500;
-  color: #90e0ef;
+  color: #102a43;
   margin-bottom: 1rem;
 
   @media (max-width: 1024px) {
@@ -83,25 +61,24 @@ const Subtitle = styled.h2`
 
   @media (max-width: 480px) {
     font-size: 1.2rem;
-    padding: 1rem 1.2rem;
-    text-align: center;
+    padding: 0;
+    text-align: left;
   }
 `;
 
 const Paragraph = styled.p`
-  font-size: 1.2rem;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #caf0f8;
+  color: #465e73;
   margin-bottom: 1.5rem;
 
   @media (max-width: 768px) {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   @media (max-width: 480px) {
     font-size: 1rem;
-    padding: 0.5rem 1.2rem;
-    padding-left: 2rem;
+    padding: 0;
   }
 `;
 
@@ -111,16 +88,13 @@ const List = styled.ul`
   margin-bottom: 1rem;
 
   @media (max-width: 480px) {
-    padding: 1rem 2rem;
-  }
-  @media (max-width: 480px) {
-    margin-left: 1rem;
+    padding: 0;
   }
 `;
 
 const ListItem = styled.li`
   font-size: 1.1rem;
-  color: #caf0f8;
+  color: #465e73;
   margin-bottom: 0.5rem;
 
   @media (max-width: 768px) {
@@ -129,21 +103,11 @@ const ListItem = styled.li`
 `;
 
 const OverlayTop = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.2);
+  display: none;
 `;
 
 const OverlayBottom = styled.div`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0%;
-  background: #00b4d8;
+  display: none;
 `;
 
 const Minier2 = () => {
@@ -263,7 +227,6 @@ const Minier2 = () => {
           </section>
         </ContentWrapper>
       </BackgroundContainer>
-      <Footer />
     </div>
   );
 };

@@ -1,5 +1,4 @@
 // src/pages/terminal/AccesTerminalPage.jsx
-import React from "react";
 
 // ✅ Ajuste l'import selon ton projet :
 // - si TerminalAccessMap est dans src/components/maps/

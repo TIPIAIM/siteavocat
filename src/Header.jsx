@@ -2,10 +2,9 @@ import {  ChevronsLeftRight } from "lucide-react";
 import LazyLoad from "react-lazyload";
 
 import { Link } from "react-router-dom";
-import React, { useState } from "react";
-import { Placeholder } from "react-bootstrap";
+import { useState } from "react";
 import { images } from "./assets/images";
-const BardeNavigationpublic = React.lazy(() => import("../Navigatpublic/BardeNavigationPublic"));
+import BardeNavigationpublic from "./Mouvements/Navigatpublic/BardeNavigationPublic";
 
 export default function Headerr() {
    const [imageLoaded, setImageLoaded] = useState(false);
@@ -18,7 +17,7 @@ export default function Headerr() {
     <div className="absolute inset-0 bg-black/50 z-10" />
     <LazyLoad height={400} offset={100} debounce={300} once>
       {!imageLoaded && !imageError && (
-        <Placeholder>TIPTAM ...</Placeholder>
+        <div role="status">Chargement de l’image…</div>
       )}
       {!imageError ? (
         <img
@@ -30,7 +29,7 @@ export default function Headerr() {
           style={imageLoaded ? { display: "block" } : { display: "none" }}
         />
       ) : (
-        <Placeholder>Image n`est pas trouvable</Placeholder>
+        <div role="status">L’image n’est pas disponible.</div>
       )}
     </LazyLoad>
     <div className="relative z-20 container mx-auto px-4 h-full flex flex-col text-center sm:text-left">

@@ -1,5 +1,5 @@
 // src/pages/EquipeCabinetProfilePage.jsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import styled, { keyframes } from "styled-components";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
@@ -13,158 +13,21 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
-import { images } from "../../assets/images";
-//import bdoul from "../../assets/bdoul.jpeg";
-import Fatoumata from "../../assets/keit.jpg";
-import pol from "../../assets/pol.jpeg";
-
 import { colors } from "../../Styles/colors";
 import Footer from "../Accueil/Footerr";
 import BardeNavigationpublic from "../Navigatpublic/BardeNavigationPublic";
 import SEO from "../../DynmikSeo2026";
+import {
+  TEAM_MEMBERS,
+  TEAM_PAGE_IMAGE,
+  TEAM_PAGE_PATH,
+  TEAM_PUBLIC_CONTACT,
+  TEAM_SITE_URL,
+} from "./teamData";
 
 /* =========================================================
    DATA (doit matcher la liste)
 ========================================================= */
-const TEAM_MEMBERS = [
-  {
-    id: "aod-1",
-    slug: "me-amadou-oury-diallo",
-    fullName: "Me Amadou Oury Diallo",
-    role: "Avocat",
-    title: "Avocat au Barreau",
-    practiceAreas: ["Droit des affaires", "Contentieux", "Contrats", "..."],
-    languages: ["Français"],
-    location: "Conakry",
-    email: "contact@aod-avocats.com",
-    phone: "+224 6XX XX XX XX",
-    photoUrl: images.maitre3,
-    bioShort: " ",
-    bioLong: " ",
-    highlights: [
-      "Stratégie contentieuse et référés",
-      "Audit & sécurisation contractuelle",
-      "Gestion des risques et conformité",
-    ],
-    credentials: [
-      "Master — Droit des affaires",
-      "Certificat — Techniques de plaidoirie",
-    ],
-  },
-
-  {
-    id: "aod-2",
-    slug: "abdoulaye-bangoura",
-    fullName: "M. Abdoulaye Bangoura",
-    role: "Juriste",
-    title: "Juriste-Conseil",
-    practiceAreas: ["Veille juridique", "Rédaction", "Conformité"],
-    languages: ["Français"],
-    location: "Hamdalllaye /Conakry ",
-    email: "contact@aod-avocats.com",
-    phone: "+224  621 40 12 13 ",
-    photoUrl: images.mbangou,
-    bioShort:
-      " Abdoulaye BANGOUTRA est juriste collaborateur  au sein du cabinet AOD AVOCATS. Titulaire d'une Maîtrise en Droit  de l'Université Général Lansana CONTE de Sonfonia, Conakry. il poursuit actuellement un Master en droit des affaires et du Contentieux. Il a exercé en qualité de Juriste Interne  au sein du Cabinet  KLG de 2012 à 2022. il a été également été membre de la Commission Electorale de la Fédération Guinéenne de Football.",
-    bioLong:
-      "Abdoulaye BANGOUTRA est juriste collaborateur  au sein du cabinet AOD AVOCATS. Titulaire d'une Maîtrise en Droit  de l'Université Général Lansana CONTE de Sonfonia, Conakry. il poursuit actuellement un Master en droit des affaires et du Contentieux. Il a exercé en qualité de Juriste Interne  au sein du Cabinet  KLG de 2012 à 2022. il a été également été membre de la Commission Electorale de la Fédération Guinéenne de Football. ",
-    highlights: ["Veille & notes", "Qualité documentaire", "Conformité"],
-    credentials: [
-      "Licence — Droit public (’université de général lansana conte)",
-      " Master en droit des affaires et du contentieux en cours",
-    ],
-  },
-  {
-    id: "aod-3",
-    slug: "paul-asterix-lamah",
-    fullName: "M. Paul Astérix LAMAH",
-      role: "Juriste",
-      title: "Juriste conseil",
-      practiceAreas: ["Droit des affaires ", "Contentieux", "Droit Minier et énergie "],
-      languages: ["Français", "Anglais(intermédiaire)"],
-      location: "Conakry",
-      email: " paul.lamah5815@icloud.com",
-      phone: "+224 620 32 26 20 ",
-      photoUrl: pol, // images.moe0311
-      bioShort:
-        "Paul Astérix LAMAH est collaborateur au sein du cabinet AOD AVOCATS, où il exerce en qualité de juriste avec une orientation affirmée vers le droit des affaires et les enjeux juridiques contemporains de l’entreprise. Il a récemment assisté une multinationale du secteur de l’énergie dans une restructuration sociale d’envergure, et contribué avec succès à la conclusion d’une transaction stratégique pour une compagnie minière, portant sur un enjeu financier de 2 millions de dollars, en collaboration avec la marine marchande et les autorités minières. ",
-      bioLong:
-        "Paul Astérix LAMAH est collaborateur au sein du cabinet AOD AVOCATS, où il exerce en qualité de juriste avec une orientation affirmée vers le droit des affaires et les enjeux juridiques contemporains de l’entreprise.Titulaire d’une Licence en droit des affaires et d’un Master en droit privé fondamental de l’Université Général Lansana Conté, il poursuit actuellement la finalisation de son parcours académique à travers un mémoire portant sur « La fusion des sociétés commerciales », illustrant son intérêt pour les mécanismes juridiques de transformation et de croissance des sociétés. Il assiste, en conseil, aussi bien les particuliers que les opérateurs économiques dans la création et la structuration de sociétés, les restructurations, ainsi que la gouvernance d’entreprise. Il intervient également dans le cadre des contentieux civils et commerciaux, incluant les procédures de recouvrement de créances. Sensible aux enjeux sociaux et environnementaux, Paul accompagne par ailleurs les entreprises dans les domaines du droit minier, du droit immobilier, du droit maritime, du droit social, ainsi que sur les questions de Responsabilité Sociétale des Entreprises (RSE), d’environnement et de contenu local, qui constituent le cœur de son engagement professionnel.",
-      highlights: [" Négociations ", "rédaction"],
-      credentials: [" Licence en droit des affaires , Master 2 "],
-  
-  },
- 
-  {
-    id: "aod-4",
-    slug: "kadiatou-camara",
-    fullName: "M. Kadiatou Camara",
-    role: "Stagiaire Juriste",
-    title: "Juriste-Conseil",
-    practiceAreas: [
-      "Droit pénal",
-      "Droit foncier & domanial",
-      "Droit patrimonial de la famille",
-      "Droit des sûretés",
-    ],
-    languages: ["Français", "Anglais (niveau intermédiaire)"],
-    location: "Conakry",
-    email: "kadiatou.camara224@icloud.com",
-    phone: "+224 625 70 18 20",
-    photoUrl: images.keitaseul2,
-    bioShort: "",
-    bioLong: "",
-    highlights: [
-      "Analyse & orientation",
-      "Accueil & relation client",
-      "Confidentialité",
-    ],
-    credentials: ["Diplômée en droit — spécialisation carrières judiciaires"],
-  },
-  {
-    id: "aod-5",
-    slug: "fatoumata-keita",
-    fullName: "M. Fatoumata Keita",
-    role: "Juriste",
-    title: "Juriste-Conseil",
-    practiceAreas: ["Accueil", "Organisation", "Relation client"],
-    languages: ["Français"],
-    location: "Conakry",
-    email: "contact@aod-avocats.com",
-    phone: "+224 6XX XX XX XX",
-    photoUrl: Fatoumata,
-    bioShort: " ",
-    bioLong: " ",
-    highlights: [
-      "Accueil & relation client",
-      "Coordination",
-      "Confidentialité",
-    ],
-    credentials: ["Formation — Administration"],
-  },
-  {
-    id: "aod-6",
-    slug: "naromba-keita",
-    fullName: "Naromba Keita",
-    role: "Secrétaire",
-    title: "Secrétaire",
-    practiceAreas: ["Accueil", "Organisation", "Relation client"],
-    languages: ["Français"],
-    location: "Conakry",
-    email: "contact@aod-avocats.com",
-    phone: "+224 6XX XX XX XX",
-    photoUrl: images.naroumb,
-    bioShort: " ",
-    bioLong: " ",
-    highlights: [
-      "Accueil & relation client",
-      "Coordination",
-      "Confidentialité",
-    ],
-    credentials: ["Formation — Administration"],
-  },
-];
-
 function initialsFromName(name = "") {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const a = parts[0]?.[0] || "";
@@ -181,9 +44,7 @@ export default function EquipeCabinetProfilePage() {
     [slug]
   );
 
-  const SITE_URL = "https://www.aod-avocats.com";
-  const LIST_PATH = "/equipe-cabinet";
-  const canonicalUrl = `${SITE_URL}${LIST_PATH}/${slug || ""}`;
+  const canonicalUrl = `${TEAM_SITE_URL}${TEAM_PAGE_PATH}/${slug || ""}`;
 
   // Si slug invalide : page propre + noindex
   if (!member) {
@@ -208,7 +69,7 @@ export default function EquipeCabinetProfilePage() {
           <GlassCard>
             <h1>Profil introuvable</h1>
             <p>Le lien semble incorrect. Retournez vers la page équipe.</p>
-            <BackLink to={LIST_PATH}>
+            <BackLink to={TEAM_PAGE_PATH}>
               <ArrowLeft size={18} />
               Retour à l’équipe
             </BackLink>
@@ -233,54 +94,21 @@ export default function EquipeCabinetProfilePage() {
     .filter(Boolean);
 
   const seoTitle = `${name} | ${jobTitle} à ${location} | AOD AVOCATS`;
-  const seoDescription = `Découvrez ${name}, ${jobTitle} du cabinet AOD AVOCATS à ${location}. Domaines : ${
-    areas.slice(0, 6).join(", ") || "—"
-  }. Contact et prise de rendez-vous.`;
-
-  const seoKeywords = useMemo(() => {
-    const base = [
-      "AOD AVOCATS",
-      "cabinet d’avocats",
-      "cabinet d’avocats à Conakry",
-      "avocat Conakry",
-      "avocat Guinée",
-      "meilleur avocat",
-      "avocat recommandé",
-      "avocat bien noté",
-      "consultation avocat",
-      "rendez-vous avocat",
-      "conseil juridique",
-    ];
-
-    const localCombos = areas.flatMap((a) => [
-      `avocat ${a} Conakry`,
-      `avocat ${a} Guinée`,
-      `${a} Conakry`,
-      `${a} Guinée`,
-    ]);
-
-    const all = [
-      ...base,
-      name,
-      jobTitle,
-      location,
-      ...areas,
-      ...languages,
-      ...localCombos,
-    ]
-      .map((s) => String(s).trim())
-      .filter(Boolean);
-
-    return Array.from(new Set(all)).join(", ");
-  }, [name, jobTitle, location, areas, languages]);
+  const hasDetailedBio = Boolean(member.bioLong?.trim());
+  const profileDescription = hasDetailedBio
+    ? `${name}, ${jobTitle} au cabinet AOD AVOCATS à ${location}. ${member.bioLong}`
+    : `${name}, ${jobTitle} au sein de AOD AVOCATS à ${location}. Consultez ses domaines d’intervention et contactez le cabinet.`;
+  const seoDescription =
+    profileDescription.length > 160
+      ? `${profileDescription.slice(0, 157).trimEnd()}…`
+      : profileDescription;
 
   const ogImage =
     typeof member.photoUrl === "string" && member.photoUrl.trim()
       ? member.photoUrl
-      : undefined;
+      : TEAM_PAGE_IMAGE;
 
-  const schema = useMemo(() => {
-    // Breadcrumb schema + Person + LegalService
+  const schema = (() => {
     return {
       "@context": "https://schema.org",
       "@graph": [
@@ -291,13 +119,13 @@ export default function EquipeCabinetProfilePage() {
               "@type": "ListItem",
               position: 1,
               name: "Accueil",
-              item: `${SITE_URL}/`,
+              item: `${TEAM_SITE_URL}/`,
             },
             {
               "@type": "ListItem",
               position: 2,
               name: "Notre équipe",
-              item: `${SITE_URL}${LIST_PATH}`,
+              item: `${TEAM_SITE_URL}${TEAM_PAGE_PATH}`,
             },
             {
               "@type": "ListItem",
@@ -309,10 +137,12 @@ export default function EquipeCabinetProfilePage() {
         },
         {
           "@type": "LegalService",
-          "@id": `${SITE_URL}#legalservice`,
+          "@id": `${TEAM_SITE_URL}/#legalservice`,
           name: "AOD AVOCATS",
-          url: `${SITE_URL}/`,
+          url: `${TEAM_SITE_URL}/`,
           areaServed: "Conakry, Guinée",
+          email: TEAM_PUBLIC_CONTACT.email,
+          telephone: TEAM_PUBLIC_CONTACT.phone,
         },
         {
           "@type": "Person",
@@ -321,11 +151,7 @@ export default function EquipeCabinetProfilePage() {
           jobTitle: jobTitle,
           url: canonicalUrl,
           image: ogImage,
-          worksFor: { "@id": `${SITE_URL}#legalservice` },
-          email: member.email
-            ? `mailto:${String(member.email).trim()}`
-            : undefined,
-          telephone: member.phone ? String(member.phone).trim() : undefined,
+          worksFor: { "@id": `${TEAM_SITE_URL}/#legalservice` },
           knowsAbout: areas.length ? areas : undefined,
           address: {
             "@type": "PostalAddress",
@@ -335,21 +161,21 @@ export default function EquipeCabinetProfilePage() {
         },
       ],
     };
-  }, [canonicalUrl, name, jobTitle, ogImage, areas, location]);
+  })();
 
   return (
     <Page>
       <SEO
         title={seoTitle}
         description={seoDescription}
-        keywords={seoKeywords}
         canonicalUrl={canonicalUrl}
         ogImage={ogImage}
+        imageAlt={`${name} — ${jobTitle} | AOD AVOCATS`}
         ogType="profile"
         siteName="AOD AVOCATS"
         ogLocale="fr_GN"
         lang="fr"
-        imageAlt={`${name} — ${jobTitle} | AOD AVOCATS`}
+        noIndex={!hasDetailedBio}
         schema={schema}
       />
 
@@ -366,7 +192,7 @@ export default function EquipeCabinetProfilePage() {
           animate={reduceMotion ? false : { opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <BackLink to={LIST_PATH}>
+          <BackLink to={TEAM_PAGE_PATH}>
             <ArrowLeft size={18} />
             Retour à l’équipe
           </BackLink>
@@ -406,18 +232,14 @@ export default function EquipeCabinetProfilePage() {
               </MetaRow>
 
               <ContactRow>
-                {member.email ? (
-                  <ContactBtn href={`mailto:${String(member.email).trim()}`}>
-                    <Mail size={16} />
-                    Email
-                  </ContactBtn>
-                ) : null}
-                {member.phone ? (
-                  <ContactBtn href={`tel:${String(member.phone).trim()}`}>
-                    <Phone size={16} />
-                    Appeler
-                  </ContactBtn>
-                ) : null}
+                <ContactBtn href={TEAM_PUBLIC_CONTACT.emailHref}>
+                  <Mail size={16} />
+                  Contacter le cabinet
+                </ContactBtn>
+                <ContactBtn href={TEAM_PUBLIC_CONTACT.phoneHref}>
+                  <Phone size={16} />
+                  Appeler le cabinet
+                </ContactBtn>
               </ContactRow>
             </HeaderInfo>
           </HeaderGrid>
@@ -431,7 +253,10 @@ export default function EquipeCabinetProfilePage() {
             transition={{ duration: 0.45, delay: 0.06 }}
           >
             <SectionTitle>À propos</SectionTitle>
-            <Text>{member.bioLong || member.bioShort || "—"}</Text>
+            <Text>
+              {member.bioLong ||
+                "La présentation détaillée de ce membre n’est pas encore publiée. Pour toute question sur son rôle ou les domaines d’intervention du cabinet, contactez notre équipe."}
+            </Text>
           </MainCard>
 
           <Side>
@@ -447,33 +272,19 @@ export default function EquipeCabinetProfilePage() {
               </Chips>
             </SideCard>
 
-            <SideCard>
-              <SideTitle>
-                <BadgeCheck size={16} />
-                Points forts
-              </SideTitle>
-              <Ul>
-                {(member.highlights || []).length ? (
-                  member.highlights.map((h) => <li key={h}>{h}</li>)
-                ) : (
-                  <li>—</li>
-                )}
-              </Ul>
-            </SideCard>
-
-            <SideCard>
-              <SideTitle>
-                <BadgeCheck size={16} />
-                Parcours & certifications
-              </SideTitle>
-              <Ul>
-                {(member.credentials || []).length ? (
-                  member.credentials.map((c) => <li key={c}>{c}</li>)
-                ) : (
-                  <li>—</li>
-                )}
-              </Ul>
-            </SideCard>
+            {(member.credentials || []).length ? (
+              <SideCard>
+                <SideTitle>
+                  <BadgeCheck size={16} />
+                  Parcours & certifications
+                </SideTitle>
+                <Ul>
+                  {member.credentials.map((credential) => (
+                    <li key={credential}>{credential}</li>
+                  ))}
+                </Ul>
+              </SideCard>
+            ) : null}
           </Side>
         </Grid>
       </Shell>
@@ -514,6 +325,17 @@ const Page = styled.div`
       ${colors.bgDark} 100%
     );
   overflow: hidden;
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 `;
 
 const BackdropGlow = styled.div`
@@ -599,6 +421,17 @@ const AvatarWrap = styled.div`
   height: 140px;
   border-radius: 12px 0 12px 0;
   overflow: hidden;
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
 

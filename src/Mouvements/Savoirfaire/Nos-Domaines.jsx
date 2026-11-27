@@ -1,289 +1,202 @@
-import React, { useEffect } from "react"; // Importation de useEffect pour les effets de bord
-import AOS from "aos"; // Importation de AOS pour les animations
-import "aos/dist/aos.css"; // Importation du CSS de AOS
-import styled from "styled-components"; // Importation de styled-components pour les styles
-import { images } from "../../assets/images";
-const BardeNavigationpublic = React.lazy(() =>
+import { lazy } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import styled from "styled-components";
+import ExpertiseReader from "./ExpertiseReader";
+
+const BardeNavigationpublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
 );
-const Footer = React.lazy(() => import("../Accueil/Footerr"));
+const Footer = lazy(() => import("../Accueil/Footerr"));
 
-// Conteneur principal avec l'image d'arrière-plan
-const BackgroundContainer = styled.div`
+const Page = styled.main`
   position: relative;
-  min-height: 100vh; /* Hauteur minimale de la vue */
-  background-image: url(${images.logoAODnoir}); /* Image de fond */
-  background-size: cover; /* Couvre tout l'espace disponible */
-  background-position: center; /* Centre l'image */
-  background-attachment: fixed; /* Fixe l'image lors du défilement */
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  padding: 0 max(1.25rem, calc((100% - 76rem) / 2)) 5rem;
+  background:
+    radial-gradient(
+      circle at 94% 58%,
+      rgba(242, 201, 76, 0.09),
+      transparent 25rem
+    ),
+    var(--aod-surface);
 
-  @media (max-width: 768px) {
-    background-attachment: scroll; /* Désactive le fond fixe sur les petits écrans */
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 48rem;
+    right: -14rem;
+    width: 31rem;
+    height: 31rem;
+    border: 1px solid rgba(242, 201, 76, 0.18);
+    border-radius: 50%;
+    content: "";
   }
 `;
 
-// Couche transparente sur l'image d'arrière-plan
-const Overlay = styled.div`
-  position: absolute;
-  inset: 0; /* Couvre tout l'espace du conteneur parent */
-  background: rgba(0, 0, 0, 0.9); /* Fond noir semi-transparent */
-`;
-
-// Contenu principal
-const ContentContainer = styled.div`
+const Hero = styled(motion.section)`
   position: relative;
-  z-index: 10; /* Positionne au-dessus de la superposition */
-  padding: 4rem 2rem; /* Espacement interne */
-  display: flex;
-  flex-direction: column;
-  align-items: center; /* Centre le contenu horizontalement */
-  max-width: 1200px; /* Largeur maximale du contenu */
-  margin: 0 auto; /* Centrage horizontal */
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+  min-height: 27rem;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(8.5rem, 16vh, 10.5rem)
+    max(1.25rem, calc((100vw - var(--aod-content-width)) / 2)) 3.5rem;
+  background:
+    radial-gradient(
+      circle at 84% 16%,
+      rgba(242, 201, 76, 0.13),
+      transparent 22rem
+    ),
+    linear-gradient(125deg, #102a43 0%, #0c2237 58%, #081a2b 100%);
+  color: #fff;
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    top: -13rem;
+    right: -8rem;
+    width: 36rem;
+    height: 36rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    content: "";
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    bottom: 28%;
+    width: 8rem;
+    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    content: "";
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   h1 {
-    font-size: 2.5rem; /* Taille de la police */
-    color: #00b4d8; /* Couleur du texte */
-    margin-bottom: 1.5rem; /* Marge en bas */
-    text-align: center; /* Centrage du texte */
-    text-shadow: 0px 0px 1px rgba(144, 224, 239, 0.9); /* Ombre portée */
-    box-shadow: 0px 4px 10px rgba(144, 224, 239, 0.1); /* Ombre bleue */
-    padding: 0.5rem 1rem; /* Espacement interne */
-    border-radius: 8px; /* Bordures arrondies */
-    max-width: 1200px; /* Largeur maximale du contenu */
-    margin: 0 auto; /* Centrage horizontal */
-    margin-top: 5rem; /* Ajout d'une marge supérieure pour espacer du haut */
+    max-width: 18ch;
+    margin: 1rem 0 0;
+    color: #fff;
+    font-family: var(--aod-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 
   p {
-    font-size: 1rem;
-    color: #90e0ef; /* Couleur du texte */
-    text-align: center; /* Centrage du texte */
-    max-width: 800px; /* Largeur maximale */
-    margin-top: 1rem; /* Marge en bas */
-
-    margin-bottom: 1.5rem; /* Marge en bas */
-    line-height: 1.6; /* Hauteur de ligne */
+    max-width: 62ch;
+    margin: 1.1rem 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.05rem;
+    line-height: 1.8;
   }
 
-  @media (max-width: 480px) {
-    h1 {
-      font-size: 2rem; /* Taille de police réduite pour les petits écrans */
+  .aod-eyebrow {
+    color: var(--aod-gold);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 8.5rem 1.25rem 2.5rem;
+
+    &::before {
+      top: -15rem;
+      right: -18rem;
+      width: 30rem;
+      height: 30rem;
     }
 
-    p {
-      font-size: 1rem; /* Taille de police réduite pour les petits écrans */
-      text-align: left; /* Centrage du texte */
-      padding: 0 2rem;
+    &::after {
+      bottom: 1.5rem;
+      width: 3rem;
     }
   }
 `;
 
-// Grille d'éléments
-const GridContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(280px, 1fr)
-  ); /* Grille responsive */
-  gap: 2.1rem; /* Espacement entre les cartes */
-  width: 100%;
-  max-width: 1200px; /* Largeur maximale */
-  margin-bottom: 8rem; /* Marge en bas */
-  margin-top: 2rem; /* Marge en haut */
-  padding: 1.2rem; /* Espacement interne */
-
-  @media (max-width: 480px) {
-    gap: 2.5rem; /* Espacement réduit pour les petits écrans */
-  }
-`;
-
-// Carte individuelle
-const Card = styled.div`
+const HeroNote = styled.aside`
   position: relative;
-  background: #90e0ef; /* Fond bleu foncé */
-  border-radius: 1px; /* Bordures arrondies */
-  overflow: hidden; /* Cache le contenu débordant */
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Ombre */
-  transition: transform 0.2s ease-in-out; /* Animation au survol */
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid var(--aod-gold);
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(8px);
 
-  &:hover {
-    transform: scale(1.05); /* Effet de zoom au survol */
-  }
-
-  img {
-    width: 100%;
-    height: 180px; /* Hauteur fixe pour les images */
-    object-fit: cover; /* Ajuste l'image pour couvrir le conteneur */
-    loading: lazy; // Chargement différé pour améliorer les performances
-  }
-
-  .info {
+  &::after {
     position: absolute;
-    bottom: 0;
-    left: 0;
     right: 0;
-    padding: 0.8rem; /* Espacement interne */
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.9),
-      rgba(144, 224, 239, 0.2)
-    ); /* Dégradé pour le texte */
-    color: #90e0ef; /* Couleur du texte */
-
-    h3 {
-      font-size: 1rem; /* Taille de la police */
-      margin-bottom: 0.3rem; /* Marge en bas */
-    }
-
-    a {
-      font-size: 1.2rem; /* Taille de la police */
-      font-weight: bold; /* Gras */
-      color: #90e0ef; /* Couleur du texte */
-      text-decoration: none; /* Supprime le soulignement */
-
-      &:hover {
-        text-decoration: underline; /* Soulignement au survol */
-      }
-    }
+    bottom: 1.5rem;
+    width: 2rem;
+    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    content: "";
   }
 
-  @media (max-width: 480px) {
-    img {
-      height: 150px; /* Hauteur réduite pour les petits écrans */
-    }
+  strong {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: #fff;
+    font-family: var(--aod-display);
+    font-size: 1.08rem;
+  }
 
-    .info {
-      padding: 0.5rem; /* Espacement interne réduit */
-
-      h3 {
-        font-size: 0.9rem; /* Taille de police réduite */
-      }
-
-      a {
-        font-size: 0.8rem; /* Taille de police réduite */
-      }
-    }
+  span {
+    display: block;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.7;
   }
 `;
 
-// Composant principal
 export default function Nosexpertise() {
-  // Initialisation d'AOS pour les animations
-  useEffect(() => {
-    AOS.init({
-      duration: 500, // Durée des animations
-      once: false, // Les animations se répètent à chaque fois que l'élément entre dans la vue
-    });
-  }, []);
-
-  // Données des cartes
-  const imagess = [
-    {
-      src: images.affair,
-      alt: "Droit des affaires",
-      text: "Droit des affaires",
-      link: "/affairee",
-    },
-
-    {
-      src: images.fisc,
-      alt: "Droit fiscal",
-      text: "Droit fiscal",
-      link: "/fiscalitee",
-    },
-    {
-      src: images.envir,
-      alt: "Minier",
-      text: "Minier et Environnementale",
-      link: "/minierr",
-    },
-    // {
-    //   src: securitesocial,
-    //   alt: "Sociale et Securité sociale",
-    //   text: "Sociale et Securité sociale",
-    //   link: "/securitee",
-    // },
-    {
-      src: images.travail,
-      alt: "LE DROIT DU TRVAIL ET SECURITÉ SOCIALE",
-      text: "Droit du Travail et securité socile",
-      link: "/travail",
-    },
-    { src: images.image, alt: "Pénal", text: "Droit Pénal", link: "/penall" },
-    { src: images.afff, alt: "Sport", text: "Droit du Sport", link: "/sport" },
-    {
-      src: images.arbitra,
-      alt: "Arbitrage",
-      text: "Arbitrage",
-      link: "/arbitrage",
-    },
-    {
-      src: images.familled,
-      alt: "Droit de la Famille",
-      text: "Droit de la Famille",
-      link: "/famillee",
-    },
-  ];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div>
-      {/* Conteneur avec l'image de fond */}
-      <BackgroundContainer>
-        {/* Couche transparente */}
-        <Overlay />
-
-        {/* Contenu principal */}
-        <ContentContainer>
-          {/* Barre de navigation publique */}
-          <BardeNavigationpublic />
-
-          {/* Titre de la section */}
-          <h1 data-aos="fade-don">Nos Expertises</h1>
-
-          {/* Texte descriptif */}
-          <p data-aos="fade-up" data-aos-delay="100">
-            Forts de notre expérience et de notre engagement, nous offrons à nos
-            clients une expertise juridique de haut niveau. Notre cabinet
-            d`avocats est reconnu pour son professionnalisme, sa rigueur et sa
-            capacité à fournir des solutions sur mesure dans tous les domaines
-            du droit.
-          </p>
-
-          {/* Grille d'expertise */}
-          <GridContainer>
-            {imagess.map((image, index) => (
-              <Card
-                key={index}
-                data-aos="fade-up"
-                data-aos-delay={index * 50} // Délai pour un effet en cascade
-                aria-label={image.text} // Accessibilité
-              >
-                {/* Image de la carte */}
-                <img src={image.src} alt={image.alt} loading="lazy" />
-
-                {/* Informations de la carte */}
-                <div
-                  data-aos-delay={index * 50}
-                  data-aos="fade-right"
-                  className="info"
-                >
-                  <h3>{image.text}</h3>
-                  <a
-                    href={image.link}
-                    target="_blank"
-                    rel="noopener noreferrer" // Sécurité pour les liens externes
-                  >
-                    Voir plus ...
-                  </a>
-                </div>
-              </Card>
-            ))}
-          </GridContainer>
-        </ContentContainer>
-      </BackgroundContainer>
-
-      {/* Pied de page */}
+    <>
+      <BardeNavigationpublic />
+      <Page>
+        <Hero
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.55,
+            ease: "easeOut",
+          }}
+        >
+          <div>
+            <span className="aod-eyebrow">Domaines d’intervention</span>
+            <h1>Des repères pour mieux orienter vos démarches</h1>
+            <p>
+              Du droit des affaires au droit de la famille, parcourez les
+              domaines du cabinet et consultez les principaux sujets avant
+              d’accéder aux fiches détaillées.
+            </p>
+          </div>
+          <HeroNote>
+            <strong>Commencez par votre domaine</strong>
+            <span>
+              Choisissez un sujet pour parcourir ses repères, puis consultez
+              la page détaillée ou contactez le cabinet.
+            </span>
+          </HeroNote>
+        </Hero>
+        <ExpertiseReader />
+      </Page>
       <Footer />
-    </div>
+    </>
   );
 }

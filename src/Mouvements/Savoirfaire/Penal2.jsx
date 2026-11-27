@@ -1,9 +1,9 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Importation du CSS pour AOS
 import { images } from "../../assets/images";
-const Footer = React.lazy(() => import("../Accueil/Footerr"));
+import articleVideo from "../../assets/Video/feuillevid.mp4";
 
 // Initialisation de AOS
 AOS.init({
@@ -14,28 +14,25 @@ AOS.init({
 // Styles
 const PenalContainer = styled.section`
   width: 100%;
-  padding: 20px;
-  background: linear-gradient(to bottom, #0369a1, #0f172a);
-  color: white;
+  padding: clamp(0.25rem, 2vw, 1rem) 0;
+  background: transparent;
+  color: #20364b;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   line-height: 1.5;
-  padding: 5rem;
 
   @media (max-width: 480px) {
-    font-size: 1.8rem;
-    padding: 2rem;
+    padding: 0.25rem 0;
   }
 `;
 
-const SectionTitle = styled.h1`
+const SectionTitle = styled.h2`
   font-size: 2.5rem;
   font-weight: bold;
   margin-bottom: 20px;
-  color: #ffffff;
-  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4);
+  color: #102a43;
 
   @media (max-width: 768px) {
     font-size: 2rem;
@@ -44,47 +41,48 @@ const SectionTitle = styled.h1`
 `;
 
 const Description = styled.p`
-  margin-bottom: 30px;
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  color: #465e73;
   text-align: left;
-  max-width: 800px;
-  padding: 2rem;
+  max-width: 72ch;
+  padding: 0;
 
   @media (max-width: 768px) {
     font-size: 1rem;
-    padding: 1rem;
+    padding: 0;
   }
 `;
 
 const PenalGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
   width: 100%;
   max-width: 1200px;
-  margin-bottom: 80px;
+  margin-bottom: 0;
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    padding: 1rem;
+    gap: 1rem;
+    padding: 0;
   }
 `;
 
 const PenalCard = styled.div`
-  background: linear-gradient(to bottom, #0369a1, #0f172a);
-  border-radius: 1px;
+  min-width: 0;
+  border: 1px solid #dce5ed;
+  border-radius: 0.65rem;
+  background: #fff;
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.5rem 1.5rem rgba(16, 42, 67, 0.07);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  min-height: 390px; /* Hauteur minimale pour uniformiser les cartes */
+  min-height: 0;
 
   &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.8rem rgba(16, 42, 67, 0.12);
   }
 
   &:focus {
@@ -96,7 +94,7 @@ const MediaWrapper = styled.div`
   width: 100%;
   height: 200px;
   overflow: hidden;
-  background: linear-gradient(to bottom, #0369a1, #0f172a);
+  background: #edf3f7;
 
   img,
   video {
@@ -107,7 +105,7 @@ const MediaWrapper = styled.div`
 `;
 
 const PenalContent = styled.div`
-  padding: 20px;
+  padding: 1rem;
   flex: 1; /* Permet au contenu de remplir l'espace disponible */
   display: flex;
   flex-direction: column;
@@ -117,7 +115,7 @@ const PenalTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 10px;
-  color: #00bfff;
+  color: #102a43;
 
   @media (max-width: 768px) {
     font-size: 1.3rem;
@@ -127,7 +125,7 @@ const PenalTitle = styled.h2`
 
 const PenalDescription = styled.p`
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #465e73;
   line-height: 1.4;
   margin-bottom: 1px;
   flex: 1; /* Permet à la description de remplir l'espace disponible */
@@ -140,7 +138,7 @@ const PenalDescription = styled.p`
 const ReadMoreButton = styled.a`
   font-size: 1rem;
   font-weight: bold;
-  color: #00bfff;
+  color: #102a43;
   text-decoration: none;
   cursor: pointer;
   transition: color 0.3s ease;
@@ -148,7 +146,7 @@ const ReadMoreButton = styled.a`
   margin-top: auto; /* Aligner le bouton en bas */
 
   &:hover {
-    color: #ffffff;
+    color: #8a6b1f;
     text-decoration: underline;
   }
 `;
@@ -184,7 +182,7 @@ const Penal2 = () => {
       description:
         "Les acteurs principaux incluent le ministère public, le juge d'instruction, les avocats, la police, et les victimes.",
       mediaType: "video",
-      mediaSrc: "img/feuillevid.mp4",
+      mediaSrc: articleVideo,
       link: "https://www.cnhj-guinee.org/publication/code-penal-guinee/",
     },
   ];
@@ -217,7 +215,8 @@ const Penal2 = () => {
                   <video
                     src={article.mediaSrc}
                     controls
-                    poster="img/video_poster.png"
+                    preload="none"
+                    playsInline
                   />
                 )}
               </MediaWrapper>
@@ -237,7 +236,6 @@ const Penal2 = () => {
           ))}
         </PenalGrid>
       </PenalContainer>
-      <Footer />
     </div>
   );
 };

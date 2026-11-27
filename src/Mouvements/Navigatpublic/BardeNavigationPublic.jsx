@@ -1,289 +1,324 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
+import { Menu as MenuIcon, X as CloseIcon } from "lucide-react";
 import { images } from "../../assets/images";
- 
-// Conteneur principal de la navigation
+
+const navigationGroups = [
+  {
+    id: "services",
+    label: "Savoir-faire",
+    links: [
+      { href: "/savoir-faire", label: "Vue d’ensemble" },
+      { href: "/assistance-juridique", label: "Assistance juridique" },
+      { href: "/audit", label: "Audit juridique" },
+      { href: "/contentieux", label: "Contentieux" },
+      { href: "/conseil", label: "Conseil juridique" },
+    ],
+  },
+  {
+    id: "expertises",
+    label: "Expertises",
+    links: [
+      { href: "/nosexpertises", label: "Nos expertises" },
+      { href: "/fiscalitee", label: "Droit fiscal" },
+      { href: "/affairee", label: "Droit des affaires" },
+      { href: "/minierr", label: "Droit minier et environnement" },
+      { href: "/travail", label: "Droit du travail et sécurité sociale" },
+      { href: "/sport", label: "Droit du sport" },
+      { href: "/arbitrage", label: "Arbitrage et médiation" },
+      { href: "/penall", label: "Défense pénale" },
+    ],
+  },
+  {
+    id: "infos",
+    label: "Infos",
+    links: [
+      { href: "/article", label: "Blog" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
+
 const Nav = styled.nav`
   position: fixed;
+  z-index: 1000;
   top: 0;
   left: 0;
-  width: 100%;
-  background: rgba(15, 23, 42, 0.98);
   display: flex;
-  justify-content: space-between;
+  width: 100%;
+  min-height: 4.5rem;
   align-items: center;
-  padding: 1rem 2rem;
-  z-index: 1000;
-  font-weight: bold;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  background-color: ${({ isScrolled }) =>
-    isScrolled ? "rgba(10, 34, 64, 0.9)" : "transparent"};
-  box-shadow: ${({ isScrolled }) =>
-    isScrolled ? "0 4px 6px rgba(0, 0, 0, 0.1)" : "none"};
-
-  @media (max-width: 768px) {
-    padding: 0.8rem 1.2rem;
-  }
+  justify-content: space-between;
+  padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+  background: ${({ $isScrolled }) =>
+    $isScrolled ? "rgba(16, 42, 67, 0.97)" : "rgba(16, 42, 67, 0.48)"};
+  box-shadow: ${({ $isScrolled }) =>
+    $isScrolled ? "0 4px 14px rgba(0, 0, 0, 0.18)" : "none"};
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 `;
 
-// Logo
-const Logo = styled.div`
-  display: flex;
+const LogoLink = styled(Link)`
+  z-index: 1101;
+  display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: white;
 
   img {
-    height: 50px;
-    border-radius: 1px;
-    margin-right: 0.8rem;
-    cursor: pointer;
-  }
-
-  @media (max-width: 768px) {
-    img {
-      height: 40px;
-    }
+    width: auto;
+    height: 2.75rem;
   }
 `;
 
-// Menu principal
 const Menu = styled.div`
   display: flex;
   align-items: center;
-  transition: all 0.3s ease-in-out;
+  gap: 0.25rem;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1100px) {
     position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 100%;
+    z-index: 1100;
+    inset: 0;
+    display: flex;
     flex-direction: column;
+    align-items: stretch;
     justify-content: flex-start;
-    background-color: rgba(15, 23, 42, 0.98);
-    transform: ${({ isOpen }) =>
-      isOpen ? "translateX(0%)" : "translateX(100%)"};
-    opacity: ${({ isOpen }) => (isOpen ? 1 : 0)};
-    pointer-events: ${({ isOpen }) => (isOpen ? "auto" : "none")};
+    gap: 0.25rem;
     overflow-y: auto;
-    padding-top: 4rem;
-    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    padding: 5.5rem 1rem 2rem;
+    background: rgba(16, 42, 67, 0.99);
+    opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
+    pointer-events: ${({ $isOpen }) => ($isOpen ? "auto" : "none")};
+    transform: translateX(${({ $isOpen }) => ($isOpen ? "0" : "100%")});
+    visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease,
+      visibility 200ms ease;
   }
 `;
 
-// Bouton pour menu hamburger
-const HamburgerButton = styled.button`
-  display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2rem;
-  cursor: pointer;
-  z-index: 1100;
-
-  @media (max-width: 768px) {
-    display: block;
-  }
-
-  &:focus {
-    outline: none;
-  }
-
-  &:hover {
-    transform: scale(1.2);
-  }
-`;
-
-// Style pour les liens principaux
-const NavLink = styled.a`
-  color: white;
-  text-decoration: none;
-  padding: 0.8rem 1.2rem;
+const NavItem = styled.div`
   position: relative;
-  font-size: 1.1rem;
+`;
+
+const NavLink = styled(Link)`
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
-  transition: all 0.8s ease;
 
-  &:hover {
-    background-color: #0077b6;
-    border-radius: 3px;
+  &:hover,
+  &[aria-current="page"] {
+    background: rgba(242, 201, 76, 0.12);
+    color: var(--aod-gold);
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: -3px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0%;
-    height: 4px;
-    background-color: #90e0ef;
-    transition: width 1.3s ease;
-  }
-
-  &:hover::after {
-    width: 90%;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 1.4rem;
-    text-align: center;
+  @media (max-width: 1100px) {
     width: 100%;
-    padding: 1rem;
+    min-height: 3rem;
+    justify-content: flex-start;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
   }
 `;
 
-// Sous-menu
+const GroupButton = styled.button`
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background: rgba(242, 201, 76, 0.12);
+    color: var(--aod-gold);
+  }
+
+  @media (max-width: 1100px) {
+    width: 100%;
+    min-height: 3rem;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+  }
+`;
+
 const SubMenu = styled.div`
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.25rem);
   left: 0;
-  display: none;
+  display: ${({ $isOpen }) => ($isOpen ? "flex" : "none")};
+  min-width: 14rem;
   flex-direction: column;
-  background-color: rgba(15, 23, 42, 0.95);
-  border-radius: 1px;
-  padding: 0.5rem 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 0.4rem;
+  border-radius: 0.35rem;
+  background: #102a43;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 
-  ${NavLink}:hover & {
-    display: flex;
-  }
-
-  @media (max-width: 768px) {
+  @media (max-width: 1100px) {
     position: static;
-    display: ${({ isOpen }) => (isOpen ? "flex" : "none")};
-    width: 100%;
-    padding: 0;
-    background-color: rgba(0, 0, 0, 0.2);
-    animation: fadeIn 0.6s ease-in-out;
-    max-height: ${({ isOpen }) => (isOpen ? "500px" : "0")};
-    overflow-y: auto;
-    transition: max-height 0.3s ease-in-out;
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
+    min-width: 0;
+    margin: 0 0.75rem 0.5rem;
+    padding: 0.25rem;
+    background: rgba(0, 0, 0, 0.18);
+    box-shadow: none;
   }
 `;
 
-const SubNavLink = styled.a`
-  color: white;
+const SubNavLink = styled(Link)`
+  display: block;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.95rem;
   text-decoration: none;
-  padding: 0.8rem 1.2rem;
-  font-size: 0.9rem;
 
   &:hover {
-    background-color: #1e293b;
-    border-radius: 4px;
+    background: rgba(242, 201, 76, 0.12);
+    color: var(--aod-gold);
   }
 
-  @media (max-width: 768px) {
-    font-size: 0.9rem;
-    padding: 1rem;
+  @media (max-width: 1100px) {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
   }
 `;
 
-// Indicateur de sous-menu (flèche)
-const SubMenuIndicator = styled.span`
-  margin-left: 0.5rem;
-  transition: transform 0.3s ease;
-  transform: ${({ isOpen }) => (isOpen ? "rotate(180deg)" : "rotate(0deg)")};
+const HamburgerButton = styled.button`
+  z-index: 1101;
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.6rem;
+  line-height: 1;
+
+  @media (max-width: 1100px) {
+    display: inline-flex;
+  }
 `;
 
-export default function BardeNavigationpublic() {
+export default function BardeNavigationPublic() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [openSubMenu, setOpenSubMenu ] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(
+    () => typeof window !== "undefined" && window.scrollY > 0
+  );
+  const [openSubMenu, setOpenSubMenu] = useState(null);
 
-  // Gérer le défilement
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 0);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Gérer l'ouverture/fermeture des sous-menus
-  const toggleSubMenu = (menu) => {
-    setOpenSubMenu(openSubMenu === menu ? null : menu);
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        setOpenSubMenu(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setOpenSubMenu(null);
   };
 
   return (
-    <>
-      <Nav className=" " isScrolled={isScrolled}>
-        <Logo onClick={() => (window.location.href = "/")}>
-          <img src={images.aodblanc} alt="Logo du Cabinet" />
-        </Logo>
-        {/* Bouton pour le menu hamburger */}
-        <HamburgerButton
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-        >
-          {isMenuOpen ? "✕" : "☰"}
-        </HamburgerButton>
-        {/* Menu principal */}
-        <Menu isOpen={isMenuOpen}>
-          <NavLink href="/">Accueil</NavLink>
-          <NavLink onClick={() => toggleSubMenu("savoir-faire")}>
-            Savoir-faire
-            <SubMenuIndicator isOpen={openSubMenu === "savoir-faire"}>
-              ▼
-            </SubMenuIndicator>
-            <SubMenu isOpen={openSubMenu === "savoir-faire"}>
-              <SubNavLink href="/asistance">Assistance juridique</SubNavLink>
-              <SubNavLink href="/audit">Audit juridique</SubNavLink>
-              <SubNavLink href="/contentieux">Contentieux</SubNavLink>
-              <SubNavLink href="/conseil">Conseils juridique</SubNavLink>
-            </SubMenu>
-          </NavLink>
-          <NavLink onClick={() => toggleSubMenu("expertises")}>
-            Expertises
-            <SubMenuIndicator isOpen={openSubMenu === "expertises"}>
-              ▼
-            </SubMenuIndicator>
-            <SubMenu isOpen={openSubMenu === "expertises"}>
-              <SubNavLink href="/nosexpertises">Nos expertises</SubNavLink>
-              <SubNavLink href="/fiscalitee">Droit fiscal</SubNavLink>
-              <SubNavLink href="/affairee">Droit des affaires</SubNavLink>
-              <SubNavLink href="/minierr">
-                Environnementale
-              </SubNavLink>
-              <SubNavLink href="/travail">
-                Droit de travail et sécurité social
-              </SubNavLink>
-              <SubNavLink href="/sport">Droit du sport</SubNavLink>
-              
-              <SubNavLink href="/arbitrage">Arbitrage et médiation</SubNavLink>
+    <Nav $isScrolled={isScrolled} aria-label="Navigation principale">
+      <LogoLink to="/" onClick={closeMenu} aria-label="AOD Avocats, accueil">
+        <img src={images.aodblanc} alt="" />
+      </LogoLink>
+      <HamburgerButton
+        type="button"
+        aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-expanded={isMenuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+      >
+        {isMenuOpen ? (
+          <CloseIcon aria-hidden="true" size={22} />
+        ) : (
+          <MenuIcon aria-hidden="true" size={22} />
+        )}
+      </HamburgerButton>
+      <Menu id="primary-navigation" $isOpen={isMenuOpen}>
+        <NavLink to="/" onClick={closeMenu}>
+          Accueil
+        </NavLink>
+        {navigationGroups.map((group) => {
+          const isOpen = openSubMenu === group.id;
+          const submenuId = `${group.id}-submenu`;
 
-              <SubNavLink href="/penall">Défense pénale</SubNavLink>
-
-            </SubMenu>
-          </NavLink>
-          <NavLink href="/equipe-cabinet">Equipe</NavLink>
-          <NavLink href="#">
-            Infos
-            <SubMenu isOpen={isMenuOpen}>
-              <SubNavLink href="/article">Blog</SubNavLink>
-              <SubNavLink href="#">Actualités</SubNavLink>
-              <SubNavLink href="/contact">Contact</SubNavLink>
-
-            </SubMenu>
-            </NavLink>
-          <NavLink href="/apropos">À propos</NavLink>
-        </Menu>
-      </Nav>
-      <main style={{ paddingTop: "0.1px" }}></main>
-    </>
+          return (
+            <NavItem key={group.id}>
+              <GroupButton
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={submenuId}
+                onClick={() =>
+                  setOpenSubMenu((current) =>
+                    current === group.id ? null : group.id
+                  )
+                }
+              >
+                {group.label}
+                <span aria-hidden="true">{isOpen ? "▲" : "▼"}</span>
+              </GroupButton>
+              <SubMenu id={submenuId} $isOpen={isOpen}>
+                {group.links.map((link) => (
+                  <SubNavLink key={link.href} to={link.href} onClick={closeMenu}>
+                    {link.label}
+                  </SubNavLink>
+                ))}
+              </SubMenu>
+            </NavItem>
+          );
+        })}
+        <NavLink to="/equipe-cabinet" onClick={closeMenu}>
+          Équipe
+        </NavLink>
+        <NavLink to="/apropos" onClick={closeMenu}>
+          À propos
+        </NavLink>
+      </Menu>
+    </Nav>
   );
 }

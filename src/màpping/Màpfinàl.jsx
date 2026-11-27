@@ -1,5 +1,4 @@
 // src/pages/terminal/AccesTerminalPage.jsx 9.537, -13.678
-import React from "react";
 import TerminalAccessMap from "./TerminalAccessMap";
 
 export default function Mapfinale() {

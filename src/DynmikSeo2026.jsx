@@ -1,6 +1,7 @@
 // src/DynmikSeo2026.jsx
-import React, { useMemo } from "react";
-import { Helmet } from "react-helmet";
+import { useMemo } from "react";
+import { Helmet } from "react-helmet-async";
+import PropTypes from "prop-types";
 
 function SEO({
   title,
@@ -10,9 +11,11 @@ function SEO({
   // Options SEO avancées (facultatives)
   canonicalUrl,
   ogImage,
+  imageAlt,
   ogType = "website",
   ogLocale = "fr_FR",
   siteName = "AOD AVOCATS",
+  lang = "fr",
   twitterSite,
   noIndex = false,
   schema, // objet JSON-LD (ou tableau d'objets)
@@ -39,7 +42,7 @@ function SEO({
   }, [schema]);
 
   return (
-    <Helmet>
+    <Helmet htmlAttributes={lang ? { lang } : undefined}>
       {/* Base */}
       <meta charSet="utf-8" />
       {title ? <title>{title}</title> : null}
@@ -60,6 +63,9 @@ function SEO({
       {resolvedUrl ? <meta property="og:url" content={resolvedUrl} /> : null}
       {ogType ? <meta property="og:type" content={ogType} /> : null}
       {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+      {ogImage && imageAlt ? (
+        <meta property="og:image:alt" content={imageAlt} />
+      ) : null}
 
       {/* Twitter */}
       <meta
@@ -70,6 +76,9 @@ function SEO({
       {title ? <meta name="twitter:title" content={title} /> : null}
       {description ? <meta name="twitter:description" content={description} /> : null}
       {ogImage ? <meta name="twitter:image" content={ogImage} /> : null}
+      {ogImage && imageAlt ? (
+        <meta name="twitter:image:alt" content={imageAlt} />
+      ) : null}
 
       {/* JSON-LD */}
       {schemaString ? (
@@ -80,3 +89,19 @@ function SEO({
 }
 
 export default SEO;
+
+SEO.propTypes = {
+  title: PropTypes.string,
+  description: PropTypes.string,
+  keywords: PropTypes.string,
+  canonicalUrl: PropTypes.string,
+  ogImage: PropTypes.string,
+  imageAlt: PropTypes.string,
+  ogType: PropTypes.string,
+  ogLocale: PropTypes.string,
+  siteName: PropTypes.string,
+  lang: PropTypes.string,
+  twitterSite: PropTypes.string,
+  noIndex: PropTypes.bool,
+  schema: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+};

@@ -1,329 +1,157 @@
-import React, { useEffect, Suspense } from "react"; // Importation des modules React
-import styled from "styled-components"; // Importation de styled-components pour les styles
-import "aos/dist/aos.css"; // Importation du CSS de AOS pour les animations
+import { Link } from "react-router-dom";
+import { BriefcaseBusiness } from "lucide-react";
 import { images } from "../../assets/images";
- 
-// Importation dynamique des composants pour le chargement différé (lazy loading)
-const Footer = React.lazy(() => import("../Accueil/Footerr"));
-const Affair = React.lazy(() => import("./Affair"));
-const Affairfinal = React.lazy(() => import("./Affairfinal"));
+import SEO from "./Seoglobale";
+import ExpertiseDetailPage from "./ExpertiseDetailPage";
+import styled from "styled-components";
 
-// Conteneur principal avec superposition sombre
-const AffairesContainer = styled.section`
-  /* Utilisation d'une balise sémantique */
+const ContractCard = styled.article`
+  display: grid;
+  width: min(100%, 66rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  margin: 2rem auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(242, 201, 76, 0.3);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.22);
+  color: var(--aod-navy);
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const ContractImage = styled.img`
   width: 100%;
-  min-height: 100vh; /* Hauteur minimale de la vue */
-  padding: 50px 20px; /* Espacement interne */
-  position: relative; /* Position relative pour les éléments enfants */
-  background:  url(${images.moe0384})  ;center/cover no-repeat; /* Image de fond */
-  background-attachment: fixed; /* Fond fixe lors du défilement */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white; /* Couleur du texte */
-  text-align: center;
+  height: 100%;
+  min-height: 20rem;
+  object-fit: cover;
 
-  &:before {
-    content: "";
-    position: absolute;
-    inset: 0; /* Couvre tout l'espace du conteneur */
-    background: rgba(0, 0, 0, 0.7); /* Superposition sombre */
-    z-index: 1; /* Positionne au-dessus du fond */
+  @media (max-width: 700px) {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
 `;
 
-// Wrapper pour le contenu principal
-const ContentWrapper = styled.article`
-  /* Utilisation d'une balise sémantique */
-  position: relative;
-  z-index: 2; /* Positionne au-dessus de la superposition sombre */
-  max-width: 1200px; /* Largeur maximale du contenu */
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  
-`;
+const ContractContent = styled.div`
+  padding: clamp(1.25rem, 3vw, 2.25rem);
 
-// Titre de la section
-const SectionTitle = styled.h1`
-  /* Utilisation de h1 pour le titre principal (SEO) */
-  font-size: 2.8rem; /* Taille de la police */
-  font-weight: bold; /* Gras */
-  margin-bottom: 40px; /* Marge en bas */
-  color: #90e0ef; /* Couleur du texte */
-  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4); /* Ombre du texte */
-
-  @media (max-width: 768px) {
-    font-size: 2.2rem; /* Taille de police réduite pour les petits écrans */
-  }
-`;
-
-// Carte d'article
-const ArticleCard = styled.article`
-  /* Utilisation d'une balise sémantique */
-  background: rgba(10, 34, 64, 0.7); /* Fond semi-transparent */
-  border-radius: 1px; /* Bordure arrondie */
-  overflow: hidden; /* Cache le contenu débordant */
-  box-shadow: 12px 12px 10px rgba(0, 0, 0, 0.4); /* Ombre */
-  width: 100%;
-  max-width: 900px; /* Largeur maximale */
-  margin: 20px 0; /* Marge externe */
-  transition: transform 0.3s ease; /* Animation au survol */
-
-  &:hover {
-    transform: translateY(-10px); /* Effet de levée au survol */
-    box-shadow: 3px 3px 3px rgba(144, 224, 239, 0.6); /* Ombre modifiée au survol */
-  }
-`;
-
-// Conteneur pour les médias (image ou vidéo)
-const MediaWrapper = styled.div`
-  width: 100%;
-  height: 500px; /* Hauteur fixe */
-  overflow: hidden; /* Cache le contenu débordant */
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ajuste l'image pour couvrir le conteneur */
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--aod-navy);
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
   }
 
-  @media (max-width: 768px) {
-    height: 300px; /* Hauteur réduite pour les petits écrans */
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--aod-navy);
+    font-size: 1.1rem;
   }
-`;
 
-// Contenu de l'article
-const ArticleContent = styled.div`
-  padding: 20px; /* Espacement interne */
-  text-align: left; /* Alignement du texte à gauche */
-  color: rgba(255, 255, 255, 0.85); /* Couleur du texte */
-`;
-
-// Titre de l'article
-const ArticleTitle = styled.h2`
-  /* Utilisation de h2 pour le titre de l'article (SEO) */
-  font-size: 1.8rem; /* Taille de la police */
-  font-weight: bold; /* Gras */
-  margin-bottom: 5px; /* Marge en bas */
-  color: #90e0ef; /* Couleur du texte */
-
-  @media (max-width: 768px) {
-    font-size: 1.5rem; /* Taille de police réduite pour les petits écrans */
-    text-align: left; /* Alignement du texte à gauche */
+  p,
+  li {
+    color: #33475b;
+    font-size: 1rem;
+    line-height: 1.75;
   }
-`;
 
-// Description de l'article
-const ArticleDescription = styled.p`
-  font-size: 1rem; /* Taille de la police */
-  font-weight: bold; /* Gras */
-  line-height: 1.8; /* Hauteur de ligne */
-  margin-bottom: 20px; /* Marge en bas */
+  p {
+    margin: 0;
+  }
 
   ul {
-    list-style: none; /* Supprime les puces de la liste */
-    padding: 0; /* Supprime le padding par défaut */
-
-    h3 {
-      font-size: 1.2rem; /* Taille de la police */
-      color: #90e0ef; /* Couleur du texte */
-      margin-top: 40px; /* Marge en haut */
-    }
-
-    li {
-      margin-bottom: 10px; /* Marge en bas pour chaque élément de la liste */
-    }
+    margin: 0;
+    padding-left: 1.25rem;
   }
 
-  @media (max-width: 768px) {
-    font-size: 0.95rem; /* Taille de police réduite pour les petits écrans */
-    line-height: 1.5rem; /* Hauteur de ligne réduite */
-    padding: 1rem; /* Espacement interne réduit */
+  li + li {
+    margin-top: 0.5rem;
   }
 `;
 
-// Bouton "Lire plus"
-const ReadMoreButton = styled.a`
-  font-size: 1rem; /* Taille de la police */
-  font-weight: bold; /* Gras */
-  color: #63b3ed; /* Couleur du texte */
-  text-decoration: none; /* Supprime le soulignement */
-  cursor: pointer; /* Curseur en forme de main */
-  transition: color 0.3s ease; /* Animation de transition */
+const ContactLink = styled(Link)`
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid var(--aod-gold);
+  border-radius: 0.4rem;
+  background: var(--aod-navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
 
   &:hover {
-    color: #ffffff; /* Changement de couleur au survol */
-    text-decoration: underline; /* Soulignement au survol */
+    background: var(--aod-gold);
+    color: var(--aod-navy);
   }
 `;
 
-// Style pour le fallback (écran de chargement)
-const FallbackContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh; /* Hauteur de la vue */
-  background-color: #022026; /* Fond bleu */
-`;
+const paragraphs = [
+  "Notre cabinet est composé d’avocats spécialisés en droit des affaires, dotés de plusieurs années d’expérience dans le domaine. Nous maîtrisons les complexités juridiques des entreprises et sommes à jour sur les évolutions légales et réglementaires. Que ce soit pour la rédaction de contrats, la gestion de litiges ou des conseils stratégiques, nous avons les compétences pour défendre vos intérêts.",
+  "Nous comprenons que chaque entreprise a des besoins uniques. C’est pourquoi nous proposons des solutions juridiques sur mesure, adaptées à vos objectifs commerciaux. Notre approche centrée sur le client garantit une attention particulière à vos attentes et un suivi rigoureux de votre dossier.",
+  "Parmi les composantes du droit des affaires figurent le droit commercial, qui encadre les actes de commerce et le statut des commerçants, ainsi que le droit des sociétés, relatif à la création, à la gestion et à la dissolution des entreprises.",
+  "Le droit des affaires comprend également les contrats commerciaux, le droit fiscal, la propriété intellectuelle et la concurrence. Anticiper les risques juridiques et prendre en compte les obligations applicables contribue à sécuriser les relations et les projets de l’entreprise.",
+];
 
-const FallbackLogo = styled.img`
-  width: 100px; /* Largeur du logo */
-  height: auto; /* Hauteur automatique */
-  animation: pulse 1.5s infinite; /* Animation de pulsation */
-
-  @keyframes pulse {
-    0% {
-      transform: scale(0.8); /* Taille normale */
-    }
-    50% {
-      transform: scale(2.2); /* Légèrement agrandi */
-    }
-    100% {
-      transform: scale(1); /* Retour à la taille normale */
-    }
-  }
-`;
-
-// Composant principal
-const Affairee = () => {
-  // Initialisation de AOS pour les animations
-  useEffect(() => {
-    import("aos").then((AOS) => {
-      AOS.init({
-        duration: 1000, // Durée des animations
-        once: false, // Les animations en boucle
-      });
-    });
-  }, []);
-
-  // Dynamisation du titre de la page pour le SEO
-  useEffect(() => {
-    document.title =
-      "Les Contrats en Affaires - Expertise Juridique et Stratégique";
-  }, []);
-
+export default function Affairee() {
   return (
-    <div>
-      {/* Balise meta pour le SEO */}
-      <meta
-        name="description"
-        content="Découvrez l'importance des contrats dans les affaires. Notre expertise juridique vous aide à sécuriser vos relations commerciales et à gérer les risques."
+    <>
+      <SEO
+        title="Droit des affaires — AOD Avocats"
+        description="Accompagnement juridique des entreprises en droit commercial, droit des sociétés, contrats et gestion des litiges."
+        keywords="droit des affaires, droit commercial, droit des sociétés, contrats commerciaux, Guinée"
+        url="https://www.aod-avocats.net/affairee"
+        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
       />
-      <meta
-        name="keywords"
-        content="contrats en affaires, expertise juridique, gestion des risques, droit des sociétés, droit commercial"
-      />
-      <meta name="AOD-Avocats" content="AOD-Avocats" />
-
-      {/* Suspense pour le chargement différé des composants */}
-      <Suspense
-        fallback={
-          <FallbackContainer>
-            {/* Logo de l'entreprise avec animation */}
-            <FallbackLogo
-              src={images.tiptamcode}
-              alt="TIPTAMCode - Chargement en cours"
-            />
-          </FallbackContainer>
-        }
+      <ExpertiseDetailPage
+        title="Droit des affaires"
+        category="Entreprise"
+        image={images.affair}
+        imageAlt="Échange professionnel autour d’un dossier d’entreprise"
+        Icon={BriefcaseBusiness}
+        description="Les activités d’une entreprise impliquent des contrats, des choix de gouvernance et des relations avec des partenaires."
+        sections={[
+          {
+            title: "Un accompagnement adapté aux entreprises",
+            paragraphs: paragraphs.slice(0, 2),
+          },
+          {
+            title: "Les principales composantes du droit des affaires",
+            paragraphs: paragraphs.slice(2),
+          },
+        ]}
       >
-        {/* Composants chargés de manière différée */}
-        <Affairfinal />
-        <Affair />
-        {/* Conteneur principal */}
-        <AffairesContainer>
-          <ContentWrapper>
-            {/* Titre de la section avec animation */}
-            <SectionTitle data-aos="fade-down">
-              L’importance des contrats en affaires
-            </SectionTitle>
-            {/* Carte d'article avec animation */}
-            <ArticleCard data-aos="fade-up">
-              <MediaWrapper>
-                {/* Image de l'article avec chargement différé */}
-                <img
-                  src={images.avoc3}
-                  alt="Contrats en affaires - Expertise juridique"
-                  data-aos="zoom-in"
-                  loading="lazy"
-                />
-              </MediaWrapper>
-              <ArticleContent>
-                {/* Titre de l'article avec animation */}
-                <ArticleTitle data-aos="fade-down">
-                  Les contrats : une fondation pour les affaires
-                </ArticleTitle>
-                {/* Description de l'article avec animation */}
-                <ArticleDescription data-aos="fade-up">
-                  Les contrats occupent une place centrale dans le
-                  fonctionnement et le développement du monde des affaires.
-                  Voici pourquoi leur importance ne peut être sous-estimée :
-                  <ul>
-                    <h3 data-aos="fade-down">
-                      Un outil juridique indispensable
-                    </h3>
-                    <li>
-                      Définition des droits et obligations : Les contrats
-                      définissent clairement les engagements des parties.
-                    </li>
-                    <li>
-                      Base légale pour résoudre les différends : Ils servent de
-                      preuve en cas de conflits.
-                    </li>
-                    <li>
-                      Respect des normes légales : Garantit la conformité avec
-                      les lois.
-                    </li>
-                  </ul>
-                  <ul>
-                    <h3 data-aos="fade-down">
-                      Un outil stratégique pour les entreprises
-                    </h3>
-                    <li>
-                      Sécurisation des relations commerciales : Renforce la
-                      confiance entre les parties.
-                    </li>
-                    <li>
-                      Gestion des risques : Permet d’anticiper et limiter les
-                      problèmes potentiels.
-                    </li>
-                    <li>
-                      Flexibilité et adaptabilité : Inclut des clauses
-                      ajustables pour faire face aux changements.
-                    </li>
-                  </ul>
-                  <ul>
-                    <h3 data-aos="fade-down">Des applications variées</h3>
-                    <li>
-                      Droit des sociétés : Contrats d’association, partenariats.
-                    </li>
-                    <li>Droit commercial : Vente, distribution, franchise.</li>
-                    <li>
-                      Propriété intellectuelle : Licence, cession, exploitation.
-                    </li>
-                  </ul>
-                </ArticleDescription>
-                {/* Bouton "Lire plus" avec animation */}
-                <ReadMoreButton
-                  href="https://aurelienbamde.com/2020/10/15/les-conditions-de-la-gestion-daffaires/"
-                  data-aos="fade-down"
-                  aria-label="En savoir plus sur les contrats en affaires"
-                >
-                  Lire plus
-                </ReadMoreButton>
-              </ArticleContent>
-            </ArticleCard>
-          </ContentWrapper>
-        </AffairesContainer>
-        {/* Pied de page */}
-        <Footer />
-      </Suspense>
-    </div>
+        <ContractCard>
+          <ContractImage
+            src={images.avoc3}
+            alt="Documents juridiques illustrant les contrats d’affaires"
+            loading="lazy"
+          />
+          <ContractContent>
+            <h2>Les contrats, un cadre pour les relations d’affaires</h2>
+            <p>
+              Un contrat formalise les engagements des parties et précise les
+              conditions de leur relation. Sa rédaction doit tenir compte du
+              contexte et des règles applicables.
+            </p>
+            <h3>Les principaux enjeux</h3>
+            <ul>
+              <li>Clarifier les droits et obligations de chaque partie.</li>
+              <li>Prévoir les modalités d’exécution et de suivi.</li>
+              <li>
+                Identifier les risques et les conditions de résolution des
+                différends.
+              </li>
+            </ul>
+            <ContactLink to="/contact">Parler à un avocat</ContactLink>
+          </ContractContent>
+        </ContractCard>
+      </ExpertiseDetailPage>
+    </>
   );
-};
-
-// Exportation du composant avec memo pour optimiser les rendus
-export default React.memo(Affairee);
+}

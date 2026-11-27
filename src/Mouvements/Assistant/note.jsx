@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import rightImage from "../../assets/Image/photo-accueil.avif";
 import BardeNavigationpublic from "../Navigatpublic/BardeNavigationPublic";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 //pour les frappe
 
@@ -538,28 +538,29 @@ const NoResultsMessage = styled.div`
   grid-column: 1 / -1;
   text-align: center;
   padding: 3rem;
-  background: #;
-  border-radius: 1px;
-  border: 1px solid rgba(255, 255, 255, 0.01);
+  background: rgba(16, 42, 67, 0.9);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(242, 201, 76, 0.25);
 
   p {
-    color: #ff6b6b;
+    color: #fff;
     font-size: 1.1rem;
     margin-bottom: 1rem;
   }
 
   span {
-    color: #4a90e2;
+    color: var(--aod-gold);
     font-style: italic;
   }
 `;
 //cest bon
 const QuestionCard = styled.div`
   background: linear-gradient(
-    145deg rgba(26, 38, 52, 0.95),
+    145deg,
+    rgba(26, 38, 52, 0.95),
     rgba(16, 28, 42, 0.95)
   );
-  border-radius: 1px;
+  border-radius: 0.75rem;
   padding: 1.5rem;
   transition: all 0.2s ease;
   border: 1px solid rgba(74, 144, 226, 0.05);

@@ -1,53 +1,203 @@
-// src/prerender.jsx
-import React from "react";
-import { renderToString } from "react-dom/server";
-import EquipeCabinetPage from "./pages/EquipeCabinetPage";
+import { articleShareMetadata } from "./Mouvements/Article/articleShareMetadata";
+import {
+  TEAM_MEMBERS,
+  TEAM_PAGE_DESCRIPTION,
+  TEAM_PAGE_IMAGE,
+  TEAM_PAGE_PATH,
+  TEAM_PAGE_TITLE,
+  TEAM_SITE_URL,
+} from "./Mouvements/Equipe/teamData";
+import {
+  ABOUT_PAGE_DESCRIPTION,
+  ABOUT_PAGE_IMAGE,
+  ABOUT_PAGE_IMAGE_ALT,
+  ABOUT_PAGE_KEYWORDS,
+  ABOUT_PAGE_PATH,
+  ABOUT_PAGE_TITLE,
+} from "./Mouvements/Apropos/aboutData";
 
-const SITE_URL = "https://www.aod-avocats.com";
+const SITE_URL = TEAM_SITE_URL;
+const DEFAULT_IMAGE = "https://www.aod-avocats.com/img/aodurl.png";
 
-export async function prerender({ url }) {
-  // Ici on pré-rend /equipe-cabinet (mais le plugin peut en gérer d'autres)
-  const html = renderToString(<EquipeCabinetPage />);
+const homeMetadata = {
+  title: "AOD AVOCATS | Cabinet d’avocats à Conakry",
+  description:
+    "Cabinet d’avocats à Conakry spécialisé en droit des affaires, civil, pénal, fiscal, minier et autres. Équipe expérimentée offrant conseils et solutions sur mesure.",
+  keywords:
+    "cabinet avocat, droit des affaires, droit civil, droit pénal, droit fiscal, droit minier, conseil juridique, Conakry, Guinée, AOD Avocats",
+  url: `${SITE_URL}/`,
+  image: DEFAULT_IMAGE,
+  imageAlt: "AOD Avocats, cabinet d’avocats à Conakry",
+  imageType: "image/png",
+  type: "website",
+};
 
-  const pageUrl = `${SITE_URL}${url}`;
-  const title =
-    "Notre Équipe | AOD AVOCATS — Avocats & Juristes à Conakry (Guinée)";
-  const description =
-    "Découvrez l’équipe AOD AVOCATS à Conakry : avocats et juristes orientés résultats, confidentialité, rigueur et qualité d’exécution.";
-  const keywords =
-    "AOD AVOCATS,AOD AVOCATS SCPA, avocat Conakry,avocat en guinée Conakry,avocat en guinée,avocat à Conakry, cabinet d’avocats Conakry, cabinet d’avocats à guinée Conakry, avocat Guinée, meilleur avocat Conakry, cabinet d’avocats avis Conakry, droit des affaires Conakry, contentieux Conakry, droit pénal Conakry, droit minier Guinée";
+const escapeHtml = (value) =>
+  value.replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[character];
+  });
+
+const createHead = ({
+  title,
+  description,
+  keywords,
+  url,
+  image,
+  imageAlt,
+  imageType,
+  imageWidth,
+  imageHeight,
+  type,
+  noIndex = false,
+}) => {
+  const elements = [
+    { type: "meta", props: { name: "description", content: description } },
+    { type: "meta", props: { name: "keywords", content: keywords } },
+    {
+      type: "meta",
+      props: {
+        name: "robots",
+        content: noIndex
+          ? "noindex, nofollow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+    },
+    { type: "link", props: { rel: "canonical", href: url } },
+    { type: "meta", props: { property: "og:type", content: type } },
+    { type: "meta", props: { property: "og:title", content: title } },
+    {
+      type: "meta",
+      props: { property: "og:description", content: description },
+    },
+    { type: "meta", props: { property: "og:url", content: url } },
+    { type: "meta", props: { property: "og:image", content: image } },
+    {
+      type: "meta",
+      props: { property: "og:image:secure_url", content: image },
+    },
+    {
+      type: "meta",
+      props: { property: "og:image:type", content: imageType },
+    },
+    { type: "meta", props: { property: "og:image:alt", content: imageAlt } },
+    { type: "meta", props: { property: "og:site_name", content: "AOD AVOCATS" } },
+    { type: "meta", props: { property: "og:locale", content: "fr_FR" } },
+    {
+      type: "meta",
+      props: { name: "twitter:card", content: "summary_large_image" },
+    },
+    { type: "meta", props: { name: "twitter:title", content: title } },
+    {
+      type: "meta",
+      props: { name: "twitter:description", content: description },
+    },
+    { type: "meta", props: { name: "twitter:image", content: image } },
+    { type: "meta", props: { name: "twitter:image:alt", content: imageAlt } },
+  ];
+
+  if (imageWidth) {
+    elements.push({
+      type: "meta",
+      props: { property: "og:image:width", content: imageWidth },
+    });
+  }
+
+  if (imageHeight) {
+    elements.push({
+      type: "meta",
+      props: { property: "og:image:height", content: imageHeight },
+    });
+  }
 
   return {
-    html,
-    head: {
-      lang: "fr",
-      title,
-      elements: new Set([
-        { type: "meta", props: { name: "description", content: description } },
-        { type: "meta", props: { name: "keywords", content: keywords } },
-        {
-          type: "meta",
-          props: {
-            name: "robots",
-            content:
-              "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-          },
-        },
-        { type: "link", props: { rel: "canonical", href: pageUrl } },
+    lang: "fr",
+    title,
+    elements: new Set(elements),
+  };
+};
 
-        // OpenGraph minimal
-        { type: "meta", props: { property: "og:title", content: title } },
-        { type: "meta", props: { property: "og:description", content: description } },
-        { type: "meta", props: { property: "og:url", content: pageUrl } },
-        { type: "meta", props: { property: "og:type", content: "website" } },
-        { type: "meta", props: { property: "og:site_name", content: "AOD AVOCATS" } },
-        { type: "meta", props: { property: "og:locale", content: "fr_FR" } },
+export async function prerender({ url }) {
+  if (url === "/") {
+    return {
+      html: "",
+      head: createHead(homeMetadata),
+    };
+  }
 
-        // Twitter minimal
-        { type: "meta", props: { name: "twitter:card", content: "summary" } },
-        { type: "meta", props: { name: "twitter:title", content: title } },
-        { type: "meta", props: { name: "twitter:description", content: description } },
-      ]),
-    },
+  if (url === TEAM_PAGE_PATH) {
+    const members = TEAM_MEMBERS.map(
+      (member) =>
+        `<li><a href="${TEAM_PAGE_PATH}/${encodeURIComponent(
+          member.slug
+        )}">${escapeHtml(member.fullName)}</a> — ${escapeHtml(
+          member.title || member.role
+        )}</li>`
+    ).join("");
+
+    return {
+      html: `<main><h1>${escapeHtml(
+        TEAM_PAGE_TITLE
+      )}</h1><p>${escapeHtml(
+        TEAM_PAGE_DESCRIPTION
+      )}</p><ul>${members}</ul></main>`,
+      head: createHead({
+        title: TEAM_PAGE_TITLE,
+        description: TEAM_PAGE_DESCRIPTION,
+        keywords: "AOD AVOCATS, équipe, avocats et juristes à Conakry",
+        url: `${TEAM_SITE_URL}${TEAM_PAGE_PATH}`,
+        image: TEAM_PAGE_IMAGE,
+        imageAlt: "L’équipe AOD AVOCATS à Conakry",
+        imageType: "image/jpeg",
+        type: "website",
+      }),
+    };
+  }
+
+  if (url === ABOUT_PAGE_PATH) {
+    return {
+      html: `<main><h1>La rigueur du droit. La justesse du conseil.</h1><p>${escapeHtml(
+        ABOUT_PAGE_DESCRIPTION
+      )}</p><section><h2>Notre histoire</h2><p>Un cabinet indépendant, attentif aux enjeux de ses clients, fondé à Conakry en 2022.</p></section><section><h2>Nos engagements</h2><ul><li>Loyauté et franchise</li><li>Conseil indépendant</li><li>Éthique et intégrité</li><li>Exigence professionnelle</li><li>Accompagnement personnalisé</li><li>Confidentialité</li></ul></section></main>`,
+      head: createHead({
+        title: ABOUT_PAGE_TITLE,
+        description: ABOUT_PAGE_DESCRIPTION,
+        keywords: ABOUT_PAGE_KEYWORDS,
+        url: `${SITE_URL}${ABOUT_PAGE_PATH}`,
+        image: ABOUT_PAGE_IMAGE,
+        imageAlt: ABOUT_PAGE_IMAGE_ALT,
+        imageType: "image/jpeg",
+        type: "website",
+      }),
+    };
+  }
+
+  const article = Object.values(articleShareMetadata).find(
+    ({ path }) => path === url
+  );
+
+  if (!article) {
+    return null;
+  }
+
+  return {
+    html: `<main><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(
+      article.description
+    )}</p></main>`,
+    head: createHead({
+      ...article,
+      image: article.shareImage,
+      imageType: "image/jpeg",
+      imageWidth: "1200",
+      imageHeight: "630",
+      type: "article",
+    }),
   };
 }

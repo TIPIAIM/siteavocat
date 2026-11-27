@@ -1,13 +1,17 @@
 //  /Contact/Contact.jsx
-import { useEffect, memo, lazy, useState, Suspense } from "react";
+import { useEffect, memo, lazy, useState, useRef, Suspense } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { Mail, Phone, MapPin, Clock, Send, ShieldCheck } from "lucide-react";
 import { images } from "../../assets/images";
 import AccesTerminalPage from "../màpping/AccesTerminalPage";
 import { colors } from "../../Styles/colors";
+
+const emailjsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const emailjsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const emailjsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const Headercontact = lazy(() => import("./Headercontact"));
 const Footer = lazy(() => import("../Accueil/Footerr"));
@@ -17,17 +21,20 @@ const MemoFooter = memo(Footer);
 
 export default function Contact() {
   const [errors, setErrors] = useState({});
+  const [isSending, setIsSending] = useState(false);
+  const [sendStatus, setSendStatus] = useState(null);
+  const sendingRef = useRef(false);
 
   useEffect(() => {
     AOS.init({ duration: 900, once: true });
   }, []);
 
   const validateForm = (event) => {
-    const form = event.target;
+    const form = event.currentTarget;
 
-    const name = (form.name.value || "").trim();
-    const email = (form.email.value || "").trim();
-    const message = (form.message.value || "").trim();
+    const name = (form.elements.namedItem("name").value || "").trim();
+    const email = (form.elements.namedItem("email").value || "").trim();
+    const message = (form.elements.namedItem("message").value || "").trim();
 
     const newErrors = {};
 
@@ -56,10 +63,58 @@ export default function Contact() {
     return true;
   };
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sendingRef.current) return;
+    setSendStatus(null);
+    if (!validateForm(event)) return;
+
+    if (!emailjsServiceId || !emailjsTemplateId || !emailjsPublicKey) {
+      setSendStatus({ type: "error", message: "Le formulaire est temporairement indisponible. Veuillez contacter le cabinet par email ou par téléphone." });
+      return;
+    }
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    sendingRef.current = true;
+    setIsSending(true);
+    try {
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: emailjsServiceId,
+          template_id: emailjsTemplateId,
+          user_id: emailjsPublicKey,
+          template_params: {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            message: String(formData.get("message") || "").trim(),
+          },
+        }),
+      });
+      if (!response.ok) {
+        const detail = await response.text();
+        console.error("[EmailJS] Envoi refusé", {
+          status: response.status,
+          detail,
+        });
+        throw new Error("EmailJS request failed");
+      }
+      form.reset();
+      setSendStatus({ type: "success", message: "Votre message a bien été envoyé. Le cabinet vous répondra dès que possible." });
+    } catch {
+      setSendStatus({ type: "error", message: "L’envoi n’a pas pu être confirmé. Veuillez réessayer plus tard ou contacter le cabinet par email." });
+    } finally {
+      sendingRef.current = false;
+      setIsSending(false);
+    }
+  };
+
   return (
     <Page>
       <Helmet>
-        <title>Contact — AOD AVOCATS</title>
+        <title>Contact — AOD AVOCATS </title>
         <meta
           name="description"
           content="Contactez AOD AVOCATS : conseil, contentieux, droit des affaires, droit pénal, droit minier. Formulaire, téléphone, email et localisation à Conakry."
@@ -72,21 +127,21 @@ export default function Contact() {
 
       <Main>
         {/* Section Formulaire */}
-        <Section id="contact-form">
+        <FormSection id="contact-form">
           <Container>
-            <SectionHead data-aos="fade-up">
-              <Kicker>
+            <FormSectionHead data-aos="fade-up">
+              <FormKicker>
                 <ShieldCheck size={16} />
-                <span>Confidentialité & traitement prioritaire</span>
-              </Kicker>
+                <span>Confidentialité et écoute attentive</span>
+              </FormKicker>
 
-              <H2>Envoyez-nous un message</H2>
+              <H2>Parlons de votre besoin juridique</H2>
               <Lead>
                 Décrivez brièvement votre situation. Nous vous orientons vers la
                 démarche la plus adaptée et revenons vers vous dans les
                 meilleurs délais.
               </Lead>
-            </SectionHead>
+            </FormSectionHead>
 
             <CardGrid>
               {/* Visuel */}
@@ -132,18 +187,18 @@ export default function Contact() {
               </VisualCard>
 
               {/* Formulaire */}
-              <FormCard data-aos="fade-left">
-                <FormTitle>Contact</FormTitle>
+              <FormCard data-aos="fade-left" aria-labelledby="contact-form-title">
+                <FormTitle id="contact-form-title">Écrivez au cabinet</FormTitle>
                 <FormSubtitle>
                   Remplissez les informations ci-dessous. Nous vous répondrons
                   dès que possible.
                 </FormSubtitle>
 
                 <Form
-                  action={import.meta.env.VITE_fo}
-                  method="POST"
-                  onSubmit={validateForm}
+                  onSubmit={handleSubmit}
+                  aria-busy={isSending}
                   noValidate
+                  autoComplete="on"
                 >
                   <Row2>
                     <Field>
@@ -153,10 +208,16 @@ export default function Contact() {
                         type="text"
                         name="name"
                         placeholder="Votre nom"
+                        autoComplete="name"
+                        maxLength={50}
+                        required
                         aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "contact-name-error" : undefined}
                       />
                       {errors.name ? (
-                        <Error role="alert">{errors.name}</Error>
+                        <Error id="contact-name-error" role="alert">
+                          {errors.name}
+                        </Error>
                       ) : null}
                     </Field>
 
@@ -167,10 +228,16 @@ export default function Contact() {
                         type="email"
                         name="email"
                         placeholder="Votre email"
+                        autoComplete="email"
+                        maxLength={120}
+                        required
                         aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "contact-email-error" : undefined}
                       />
                       {errors.email ? (
-                        <Error role="alert">{errors.email}</Error>
+                        <Error id="contact-email-error" role="alert">
+                          {errors.email}
+                        </Error>
                       ) : null}
                     </Field>
                   </Row2>
@@ -182,17 +249,25 @@ export default function Contact() {
                       name="message"
                       rows="6"
                       placeholder="Expliquez votre besoin (contexte, objectif, urgence éventuelle)…"
+                      minLength={10}
+                      maxLength={1200}
+                      required
                       aria-invalid={Boolean(errors.message)}
+                      aria-describedby={
+                        errors.message ? "contact-message-error" : undefined
+                      }
                     />
                     {errors.message ? (
-                      <Error role="alert">{errors.message}</Error>
+                      <Error id="contact-message-error" role="alert">
+                        {errors.message}
+                      </Error>
                     ) : null}
                   </Field>
 
                   <Actions>
-                    <Primary type="submit">
+                    <Primary type="submit" disabled={isSending}>
                       <Send size={18} />
-                      Envoyer
+                      {isSending ? "Envoi en cours…" : "Envoyer"}
                     </Primary>
 
                     <Ghost
@@ -201,25 +276,22 @@ export default function Contact() {
                       title="Appeler le cabinet"
                     >
                       <Phone size={18} />
-                      Appeler (+622 253 536)
+                      Appeler +224 622 25 35 36
                     </Ghost>
                     <Ghost
                       as="a"
-                      href="tel:+224625292599"
-                      title="Appeler le cabinet"
-                    >
-                      <Phone size={18} />
-                      Appeler
-                    </Ghost>
-                    <Ghost
-                      as="a"
-                      href="mailto:contact.info@aod-avocats.net"
+                      href="mailto:contact@aod-avocats.com"
                       title="Envoyer un email"
                     >
                       <Mail size={18} />
                       Email
                     </Ghost>
                   </Actions>
+                  {sendStatus && (
+                    <p role={sendStatus.type === "error" ? "alert" : "status"}>
+                      {sendStatus.message}
+                    </p>
+                  )}
                   <FinePrint>
                     Vos informations sont utilisées uniquement pour répondre à
                     votre demande.
@@ -228,7 +300,7 @@ export default function Contact() {
               </FormCard>
             </CardGrid>
           </Container>
-        </Section>
+        </FormSection>
 
         {/* Section Map (intégration propre) */}
         <Section id="contact-map">
@@ -265,7 +337,7 @@ const Page = styled.div`
   min-height: 100vh;
   background: radial-gradient(
       1200px 520px at 15% 10%,
-      rgba(135, 206, 235, 0.14),
+      rgba(242, 201, 76, 0.08),
       transparent 60%
     ),
     radial-gradient(
@@ -294,13 +366,55 @@ const Section = styled.section`
   }
 `;
 
+const FormSection = styled(Section)`
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.75rem, 7vw, 6rem) 0;
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      rgba(242, 201, 76, 0.1),
+      transparent 24rem
+    ),
+    var(--aod-surface);
+  color: var(--aod-ink);
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    top: 5rem;
+    right: -12rem;
+    width: 31rem;
+    height: 31rem;
+    border: 1px solid rgba(242, 201, 76, 0.18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+`;
+
 const Container = styled.div`
+  position: relative;
+  z-index: 1;
   width: min(1200px, calc(100% - 32px));
   margin: 0 auto;
 `;
 
 const SectionHead = styled.div`
   margin-bottom: 16px;
+`;
+
+const FormSectionHead = styled(SectionHead)`
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+
+  h2 {
+    color: var(--aod-navy);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+  }
+
+  p {
+    color: var(--aod-muted);
+  }
 `;
 
 const Kicker = styled.div`
@@ -317,15 +431,47 @@ const Kicker = styled.div`
   font-size: 13px;
 
   svg {
-    color: ${colors.skyBlue};
+    color: var(--aod-gold);
+  }
+`;
+
+const FormKicker = styled(Kicker)`
+  border-color: rgba(146, 116, 29, 0.28);
+  background: rgba(242, 201, 76, 0.14);
+  color: var(--aod-navy);
+  backdrop-filter: none;
+
+  svg {
+    color: #80651a;
   }
 `;
 
 const H2 = styled.h2`
   margin: 12px 0 0;
+  color: inherit;
+  font-family: var(--aod-display);
   font-size: clamp(22px, 3vw, 30px);
   letter-spacing: -0.02em;
   font-weight: 900;
+
+  &::before {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    margin: 0 0.7rem 0.25rem 0;
+    background: var(--aod-gold);
+    content: "";
+  }
+
+  &::after {
+    display: inline-block;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin: 0 0 0.12rem 0.55rem;
+    border: 1px solid var(--aod-gold);
+    border-radius: 50%;
+    content: "";
+  }
 `;
 
 const Lead = styled.p`
@@ -337,10 +483,10 @@ const Lead = styled.p`
 `;
 
 const CardGrid = styled.div`
-  margin-top: 16px;
+  margin-top: 1.5rem;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
 
   @media (max-width: 980px) {
     grid-template-columns: 1fr;
@@ -349,6 +495,7 @@ const CardGrid = styled.div`
 
 const VisualCard = styled.div`
   position: relative;
+  isolation: isolate;
   border-radius: 12px 0 12px 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -358,6 +505,30 @@ const VisualCard = styled.div`
   min-height: 520px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
 
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: -7rem;
+    right: -6rem;
+    width: 24rem;
+    height: 24rem;
+    border: 1px solid rgba(242, 201, 76, 0.5);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 34%;
+    width: 3.5rem;
+    border-top: 1px dashed rgba(242, 201, 76, 0.75);
+    content: "";
+    pointer-events: none;
+  }
+
   @media (max-width: 980px) {
     min-height: 360px;
   }
@@ -365,10 +536,11 @@ const VisualCard = styled.div`
 
 const VisualOverlay = styled.div`
   position: absolute;
+  z-index: 0;
   inset: 0;
   background: radial-gradient(
       900px 420px at 15% 10%,
-      rgba(135, 206, 235, 0.2),
+      rgba(242, 201, 76, 0.08),
       transparent 60%
     ),
     radial-gradient(
@@ -386,6 +558,7 @@ const VisualOverlay = styled.div`
 
 const VisualContent = styled.div`
   position: absolute;
+  z-index: 2;
   inset: 0;
   padding: 18px;
   display: flex;
@@ -395,9 +568,20 @@ const VisualContent = styled.div`
 `;
 
 const VisualTitle = styled.div`
+  color: #fff;
+  font-family: var(--aod-display);
   font-weight: 900;
   font-size: 18px;
   letter-spacing: 0.02em;
+
+  &::before {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    margin: 0 0.6rem 0.25rem 0;
+    background: var(--aod-gold);
+    content: "";
+  }
 `;
 
 const VisualText = styled.div`
@@ -414,7 +598,7 @@ const MiniList = styled.div`
 `;
 
 const MiniItem = styled.div`
-  height: 42px;
+  min-height: 42px;
   padding: 0 12px;
   border-radius: 12px 0 12px 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -425,38 +609,66 @@ const MiniItem = styled.div`
   gap: 10px;
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  cursor: pointer;
   transition: transform 0.12s ease, background 0.12s ease;
 
   svg {
-    color: ${colors.skyBlue};
+    flex: 0 0 auto;
+    color: var(--aod-gold);
   }
-  &:hover {
+
+  &:is(a, button) {
+    cursor: pointer;
+  }
+
+  &:is(a, button):hover {
     transform: translateY(-1px);
     background: rgba(255, 255, 255, 0.07);
   }
 `;
 
 const FormCard = styled.div`
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(16, 18, 36, 0.55);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-  padding: 18px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--aod-border);
+  border-top: 3px solid var(--aod-gold);
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 3rem rgba(16, 42, 67, 0.08);
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    top: -8rem;
+    right: -7rem;
+    width: 22rem;
+    height: 22rem;
+    border: 1px solid rgba(242, 201, 76, 0.23);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 `;
 
-const FormTitle = styled.div`
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+const FormTitle = styled.h3`
+  margin: 0;
+  color: var(--aod-navy);
+  font-family: var(--aod-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 650;
 `;
 
-const FormSubtitle = styled.div`
-  margin-top: 8px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 13.8px;
-  line-height: 1.6;
+const FormSubtitle = styled.p`
+  margin: 0.5rem 0 0;
+  color: var(--aod-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
 `;
 
 const Form = styled.form`
@@ -481,25 +693,33 @@ const Field = styled.div`
 `;
 
 const Label = styled.label`
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--aod-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
 `;
 
 const baseInput = `
   width: 100%;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(16,18,36,0.35);
-  color: ${colors.white};
-  padding: 12px 12px;
+  min-height: 48px;
+  border-radius: 0.35rem;
+  border: 1px solid var(--aod-border);
+  background: #fff;
+  color: var(--aod-ink);
+  padding: 0.75rem 0.85rem;
   outline: none;
-  transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
 
-  &::placeholder { color: rgba(255,255,255,0.55); }
+  &::placeholder {
+    color: #718294;
+  }
 
   &:focus {
-    border-color: rgba(135,206,235,0.35);
-    box-shadow: 0 0 0 4px rgba(135,206,235,0.16);
+    border-color: #92741d;
+    box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.24);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: #b42318;
   }
 `;
 
@@ -510,16 +730,16 @@ const Input = styled.input`
 const Textarea = styled.textarea`
   ${baseInput}
   resize: vertical;
-  min-height: 140px;
+  min-height: 10rem;
 `;
 
 const Error = styled.div`
-  font-size: 12.5px;
-  color: #ffb4b4;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.28);
-  border-radius: 12px 0 12px 0;
-  padding: 10px 10px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(180, 35, 24, 0.22);
+  border-radius: 0.35rem;
+  background: rgba(180, 35, 24, 0.06);
+  color: #8f1d14;
+  font-size: 0.8rem;
 `;
 
 const Actions = styled.div`
@@ -530,73 +750,80 @@ const Actions = styled.div`
 `;
 
 const Primary = styled.button`
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(135, 206, 235, 0.22);
-  background: linear-gradient(
-    135deg,
-    ${colors.blueMarine},
-    ${colors.bgSecondary}
-  );
-  color: ${colors.white};
-  font-weight: 900;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--aod-gold);
+  border-radius: 0.35rem;
+  background: var(--aod-gold);
+  color: var(--aod-navy);
+  font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  justify-content: center;
+  gap: 0.6rem;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
 
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    transform: translateY(-2px);
+    border-color: var(--aod-navy);
+    background: var(--aod-navy);
+    color: #fff;
   }
+
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.18),
-      0 22px 60px rgba(0, 0, 0, 0.45);
+    outline: 3px solid var(--aod-navy);
+    outline-offset: 3px;
   }
 `;
 
 const Ghost = styled.a`
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.92);
-  font-weight: 900;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--aod-border);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--aod-navy);
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  transition: transform 0.15s ease, background 0.15s ease;
+  justify-content: center;
+  gap: 0.55rem;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
 
   &:hover {
     transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(146, 116, 29, 0.5);
+    background: var(--aod-surface);
   }
+
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.16);
+    outline: 3px solid var(--aod-gold);
+    outline-offset: 3px;
   }
 `;
 
 const FinePrint = styled.div`
-  margin-top: 4px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.4;
+  margin-top: 0.25rem;
+  color: var(--aod-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
 `;
 
 const MapSurface = styled.div`
   margin-top: 14px;
   border-radius: 12px 0 12px 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(242, 201, 76, 0.3);
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
 `;
 
 const FooterWrap = styled.div`

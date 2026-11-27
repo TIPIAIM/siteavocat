@@ -1,5 +1,5 @@
 // src/pages/Contact/Headercontact.jsx
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import styled, { keyframes } from "styled-components";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MapPin, Mail, Phone, ArrowDown, Compass } from "lucide-react";
@@ -98,7 +98,7 @@ export default function Headercontact() {
           animate={reduceMotion ? false : { opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.05 }}
         >
-          Contactez <Gradient>Nous</Gradient>
+          Contactez-<Gradient>nous</Gradient>
           <Dot aria-hidden="true" />
         </Title>
 
@@ -180,12 +180,37 @@ export default function Headercontact() {
 
 const Hero = styled.section`
   position: relative;
+  isolation: isolate;
   min-height: clamp(520px, 72vh, 820px);
   display: grid;
   place-items: center;
   overflow: hidden;
   color: ${colors.white};
   padding: 110px 16px 56px;
+
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: -12rem;
+    right: -8rem;
+    width: 36rem;
+    height: 36rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 22%;
+    width: 8rem;
+    border-top: 1px dashed rgba(242, 201, 76, 0.72);
+    content: "";
+    pointer-events: none;
+  }
 `;
 
 const BgWrap = styled.div`
@@ -209,15 +234,15 @@ const BgOverlay = styled.div`
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(1100px 520px at 15% 10%, rgba(135,206,235,0.02), transparent 58%),
-    radial-gradient(900px 520px at 85% 15%, rgba(242,201,76,0.01), transparent 60%),
+    radial-gradient(1100px 520px at 15% 10%, rgba(242,201,76,0.08), transparent 58%),
+    radial-gradient(900px 520px at 85% 15%, rgba(242,201,76,0.08), transparent 60%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.60) 0%, rgba(16, 42, 67, 0.28) 45%, ${colors.bgDark} 98%);
 `;
 
 const GlowA = styled.div`
   position: absolute;
   inset: -80px;
-  background: radial-gradient(540px 320px at 20% 30%, rgba(135,206,235,0.20), transparent 60%);
+  background: radial-gradient(540px 320px at 20% 30%, rgba(242,201,76,0.11), transparent 60%);
   filter: blur(12px);
   animation: ${floatSoft} 9s ease-in-out infinite;
   pointer-events: none;
@@ -253,20 +278,23 @@ const TopPill = styled.div`
   font-size: 13px;
   color: rgba(255,255,255,0.90);
 
-  svg { color: ${colors.skyBlue}; }
+  svg { color: var(--aod-gold); }
 `;
 
 const Title = styled(motion.h1)`
   margin: 0;
+  color: #fff;
+  font-family: var(--aod-display);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.08;
   font-size: clamp(32px, 5vw, 56px);
   text-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  text-wrap: balance;
 `;
 
 const Gradient = styled.span`
-  background: linear-gradient(90deg, ${colors.skyBlue}, ${colors.goldenYellow});
+  background: linear-gradient(90deg, #fff, var(--aod-gold));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -278,8 +306,8 @@ const Dot = styled.span`
   height: 9px;
   margin-left: 10px;
   border-radius: 999px;
-  background: ${colors.white};
-  box-shadow: 0 0 0 7px rgba(242,201,76,0.12);
+  background: var(--aod-gold);
+  box-shadow: 0 0 0 7px rgba(242,201,76,0.16);
 `;
 
 const Sub = styled(motion.p)`
@@ -317,7 +345,7 @@ const PrimaryBtn = styled.button`
   height: 46px;
   padding: 0 14px;
   border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(135,206,235,0.22);
+  border: 1px solid var(--aod-gold);
   background: linear-gradient(135deg, ${colors.blueMarine}, ${colors.bgSecondary});
   color: ${colors.white};
   font-weight: 900;
@@ -329,7 +357,7 @@ const PrimaryBtn = styled.button`
   transition: transform .15s ease, box-shadow .15s ease;
 
   &:hover { transform: translateY(-1px); box-shadow: 0 22px 60px rgba(0,0,0,0.45); }
-  &:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(135,206,235,0.18), 0 22px 60px rgba(0,0,0,0.45); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(242,201,76,0.22), 0 22px 60px rgba(0,0,0,0.45); }
 `;
 
 const GhostBtn = styled.button`
@@ -374,7 +402,7 @@ const InfoChip = styled.div`
   text-decoration: none;
   transition: transform .12s ease, background .12s ease;
 
-  svg { color: ${colors.skyBlue}; }
+  svg { color: var(--aod-gold); }
   &:hover { transform: translateY(-1px); background: rgba(255,255,255,0.07); }
-  &:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(135,206,235,0.16); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(242,201,76,0.2); }
 `;

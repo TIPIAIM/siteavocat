@@ -1,10 +1,8 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Importation du CSS pour AOS
- import { Hand, LandPlot } from "lucide-react";
-import { images } from "../../assets/images";
-const Footer = React.lazy(() => import("../Accueil/Footerr"));
+import { Hand, LandPlot } from "lucide-react";
 
 // Initialisation de AOS
 AOS.init({
@@ -14,88 +12,41 @@ AOS.init({
 
 // Variables CSS pour les couleurs et espacements
 const colors = {
-  primary: "#00b4d8",
-  secondary: "#90e0ef",
-  background: "#1a1a1a",
-  text: "#caf0f8",
+  primary: "#102a43",
+  secondary: "#486581",
+  text: "#20364b",
 };
 
-// Conteneur principal avec fond fixe
 const BackgroundContainer = styled.div`
   position: relative;
-  min-height: 100vh;
-  background-image: url(${images.logoAODnoir});
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   color: ${colors.text};
-
-  @media (max-width: 768px) {
-    background-attachment: scroll;
-    
-  }
 `;
 
-// Overlay pour assombrir l'arrière-plan
 const Overlay = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(250, 250, 250, 0.); /* Fond noir semi-transparent */
+  display: none;
 `;
 
-// Conteneur du contenu
 const ContentWrapper = styled.main`
   position: relative;
-  z-index: 10;
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background-color: rgba(0, 0, 0, 0.9); /* Fond semi-transparent */
-  
-
-  @media (max-width: 1024px) {
-    padding: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 2rem;
-  }
-
-  @media (max-width: 480px) {
-    padding: 1.6rem;
-  }
+  padding: clamp(0.25rem, 2vw, 1rem) 0;
 `;
 
-// Titre principal
-const Title = styled.h1`
+const Title = styled.h2`
   font-size: 2rem;
   font-weight: 700;
   color: ${colors.primary};
-  text-align: center;
+  text-align: left;
   margin-bottom: 1.5rem;
-
-  @media (max-width: 1024px) {
-    font-size: 2.5rem;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 2rem;
-    padding: 0rem 1rem;
-  }
 
   @media (max-width: 480px) {
     font-size: 1.8rem;
   }
 `;
 
-// Sous-titres
 const Subtitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 500;
-  color: ${colors.secondary};
+  color: ${colors.primary};
   margin-top: 2rem;
   margin-bottom: 1rem;
 
@@ -109,32 +60,21 @@ const Subtitle = styled.h2`
 
   @media (max-width: 480px) {
     font-size: 1.2rem;
-    padding: 0 1rem;
   }
 `;
 
-// Paragraphe avec espacement et lisibilité
 const Paragraph = styled.p`
-  font-size: 1.2rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: ${colors.text};
   margin-bottom: 1.5rem;
- 
 
   @media (max-width: 768px) {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    padding: 0rem 2rem;
-  }
-
-  @media (max-width: 480px) {
     font-size: 1rem;
-    line-height: 1.5;
-    padding: 0 1rem;
+    line-height: 1.6;
   }
 `;
 
-// Liste stylisée
 const List = styled.ul`
   list-style-type: disc;
   padding-left: 2rem;
@@ -148,12 +88,11 @@ const List = styled.ul`
 
 const ListItem = styled.li`
   font-size: 1.1rem;
-  color: ${colors.primary};
+  color: ${colors.text};
   margin-bottom: 0.5rem;
 
   @media (max-width: 768px) {
     font-size: 1rem;
-     padding: 0rem 1rem;
   }
 `;
 
@@ -184,28 +123,29 @@ const Fiscalitee2 = () => {
               entreprises, influençant leur rentabilité, leur compétitivité, et
               leur capacité d’innovation. Pour approfondir ce sujet, consultez
               ces articles :
-              <div className="  flex">
-
-              
-              <a className=" ml-8 animate-pulse "
+            </Paragraph>
+            <div className="mt-4 flex items-center gap-6">
+              <a
+                className="animate-pulse"
+                aria-label="Direction générale des impôts de Guinée"
                 href="https://dgi.gov.gn/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: colors.primary, textDecoration: "none" }}
               >
-                < LandPlot/>
+                <LandPlot />
               </a>
-               
-              <a className="animate-pulse ml-8 "
+              <a
+                className="animate-pulse"
+                aria-label="Direction générale des impôts de Guinée sur GovServ"
                 href="https://www.govserv.org/GN/Conakry/1074407922579444/Direction-G%C3%A9n%C3%A9rale-des-Imp%C3%B4ts-de-la-R%C3%A9publique-de-Guin%C3%A9e"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: colors.primary, textDecoration: "none" }}
               >
-                < Hand/>
+                <Hand />
               </a>
-              </div>
-            </Paragraph>
+            </div>
             <Paragraph>
               Nos objectifs sont de fournir des conseils juridiques précis et
               efficaces dans le cadre fiscal afin d’aider les entreprises à :
@@ -261,7 +201,6 @@ const Fiscalitee2 = () => {
           </section>
         </ContentWrapper>
       </BackgroundContainer>{" "}
-      <Footer />
     </div>
   );
 };

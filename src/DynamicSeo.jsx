@@ -1,4 +1,5 @@
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
+import PropTypes from "prop-types";
 function SEO({ title, description, keywords }) {
   return (
     <Helmet>
@@ -9,3 +10,9 @@ function SEO({ title, description, keywords }) {
   );
 }
 export default SEO;
+
+SEO.propTypes = {
+  title: PropTypes.string,
+  description: PropTypes.string,
+  keywords: PropTypes.string,
+};

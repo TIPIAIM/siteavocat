@@ -6,56 +6,26 @@ import { images } from "../../assets/images";
  
 // Chargement différé du composant Securite
 const Securite = React.lazy(() => import("./Securite"));
-const BardeNavigationpublic = React.lazy(() => import("../Navigatpublic/BardeNavigationPublic"));
 
 // Styles
 const BackgroundContainer = styled.section`
   position: relative;
-  min-height: 100vh;
-  background-image: url(${images.logoAODnoir});
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-
-  @media (max-width: 768px) {
-    background-attachment: scroll;
-  }
+  min-width: 0;
 `;
 
 const Overlay = styled.div`
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.3);
+  display: none;
 `;
 
 const ContentContainer = styled.article`
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 4rem;
-  background-color: rgba(0, 0, 0, 0.9);
-
-  @media (max-width: 1024px) {
-    padding: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 2rem;
-  }
+  padding: 0 0 1.5rem;
 `;
 
 const Paragraph = styled.p`
-  font-size: 1.2rem;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #caf0f8;
+  color: #465e73;
   margin-bottom: 1.5rem;
-
-  @media (max-width: 768px) {
-    font-size: 1.1rem;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 1rem;
-  }
 `;
 
 const FallbackContainer = styled.div`
@@ -105,8 +75,6 @@ export default function TravSecuritee() {
           }
         >
           <Overlay data-aos-delay="500" />
-          <BardeNavigationpublic />
-
           <ContentContainer>
             <Paragraph data-aos="fade-up">
               Nous restons constamment à jour sur les évolutions des lois

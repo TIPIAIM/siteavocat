@@ -1,8 +1,9 @@
 // src/components/maps/TerminalAccessMap.jsx
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styled, { keyframes } from "styled-components";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { colors } from "../Styles/colors"; // Importation nommée
+import PropTypes from "prop-types";
 
 // ---------- Helpers palette (fallbacks si une clé n'existe pas) ----------
 const c = (key, fallback) => (colors && colors[key] ? colors[key] : fallback);
@@ -101,6 +102,7 @@ export default function TerminalAccessMap({
       setToast({ type: "error", msg: "Copie impossible sur ce navigateur." });
       return false;
     }
+
   };
 
   const copyAddress = () => safeCopy(address, "Adresse copiée.");
@@ -266,7 +268,7 @@ export default function TerminalAccessMap({
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyAddress}>
-              Copier l'adresse
+              Copier l&apos;adresse
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyCoords}>
@@ -274,7 +276,7 @@ export default function TerminalAccessMap({
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyDirectionsLink}>
-              Copier le lien d'itinéraire
+              Copier le lien d&apos;itinéraire
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyEmbedSrc} title="Copie l'URL embed (src de l'iframe)">
@@ -283,7 +285,7 @@ export default function TerminalAccessMap({
           </Actions>
 
           <Hint>
-            Conseil : autorise "Me localiser" pour que l'itinéraire s'ouvre depuis ta position.
+            Conseil : autorise &quot;Me localiser&quot; pour que l&apos;itinéraire s&apos;ouvre depuis ta position.
           </Hint>
         </SideCard>
       </Grid>
@@ -307,6 +309,21 @@ export default function TerminalAccessMap({
     </Shell>
   );
 }
+
+TerminalAccessMap.propTypes = {
+  title: PropTypes.string,
+  subtitle: PropTypes.string,
+  destination: PropTypes.shape({
+    lat: PropTypes.number.isRequired,
+    lng: PropTypes.number.isRequired,
+  }),
+  address: PropTypes.string,
+  phone: PropTypes.string,
+  hours: PropTypes.string,
+  embedSrc: PropTypes.string,
+  defaultTravelMode: PropTypes.string,
+  showDistance: PropTypes.bool,
+};
 
 // ---------------- styled-components ----------------
 const Shell = styled.section`

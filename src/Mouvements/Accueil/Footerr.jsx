@@ -1,79 +1,50 @@
-// src/pages/Accueil/Footerr.jsx
-import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import styled, { keyframes } from "styled-components";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  ArrowUp,
-  Check,
-  Facebook,
-  Instagram,
-  Scale,
-  Shield,
-  FileText,
-  X,
-} from "lucide-react";
-import { colors } from "../../Styles/colors"; // ✅ IMPORTANT: import nommé
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import styled from "styled-components";
+import { Link } from "react-router-dom";
+import { ArrowUp, FileText, Mail, MapPin, Phone, Scale, Shield, X } from "lucide-react";
 
-// Breakpoints
 const bp = {
-  phone: 480,
-  tablet: 768,
-  laptop: 1024,
+  tablet: 900,
+  phone: 560,
 };
-
-const glowShift = keyframes`
-  0%, 100% { transform: translate3d(0,0,0); opacity: .55; }
-  50% { transform: translate3d(14px,-10px,0); opacity: .85; }
-`;
-
-const shimmer = keyframes`
-  0% { background-position: -220px 0; }
-  100% { background-position: 220px 0; }
-`;
 
 export default function Footerr() {
   const [modalKey, setModalKey] = useState(null);
   const dialogRef = useRef(null);
+  const bodyOverflowRef = useRef("");
+  const previousFocusRef = useRef(null);
 
   const legalContent = useMemo(
     () => ({
       mentions: {
         title: "Mentions légales",
-        icon: <Scale size={20} />,
+        icon: <Scale size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
-              <strong>Cabinet d'Avocats AOD AVOCATS</strong>
+              <strong>Cabinet d&apos;Avocats AOD AVOCATS</strong>
             </p>
-            <p>Société civile Professionnelle d'Avocats</p>
+            <p>Société civile Professionnelle d&apos;Avocats</p>
             <p>Immatriculée au registre de commerce : GN.TCC.2022.B.14430</p>
-
             <Highlight>
               <p>
-                <strong>Siège social :</strong>
+                <strong>Siège social</strong>
               </p>
               <p>
                 Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn,
                 Conakry, République de Guinée
               </p>
             </Highlight>
-
             <p>
-              <strong>Directeur de la publication :</strong>
+              <strong>Directeur de la publication</strong>
             </p>
             <p>Maître Amadou DIALLO, Avocat au Barreau de Guinée</p>
-
             <p>
-              <strong>Hébergement :</strong>
+              <strong>Hébergement</strong>
             </p>
-            <p>OVH SAS</p>
-            <p>2 rue Kellermann - 59100 Roubaix - France</p>
-
+            <p>OVH SAS, 2 rue Kellermann - 59100 Roubaix - France</p>
             <p>
-              <strong>Propriété intellectuelle :</strong>
+              <strong>Propriété intellectuelle</strong>
             </p>
             <p>
               Toute reproduction totale ou partielle, sans autorisation expresse,
@@ -82,10 +53,9 @@ export default function Footerr() {
           </>
         ),
       },
-
       confidentialite: {
         title: "Politique de confidentialité",
-        icon: <Shield size={20} />,
+        icon: <Shield size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
@@ -93,10 +63,9 @@ export default function Footerr() {
               LOI N*L/2016/037/AN relative à la cybersécurité et à la protection
               des données à caractère personnel en République de Guinée.
             </p>
-
             <Highlight>
               <p>
-                <strong>Collecte :</strong>
+                <strong>Collecte</strong>
               </p>
               <ul>
                 <li>Nom, prénom, coordonnées professionnelles</li>
@@ -104,9 +73,8 @@ export default function Footerr() {
                 <li>Données de navigation (cookies strictement nécessaires)</li>
               </ul>
             </Highlight>
-
             <p>
-              <strong>Finalités :</strong>
+              <strong>Finalités</strong>
             </p>
             <ul>
               <li>Répondre à vos demandes</li>
@@ -116,20 +84,18 @@ export default function Footerr() {
           </>
         ),
       },
-
       conditions: {
         title: "Conditions générales",
-        icon: <FileText size={20} />,
+        icon: <FileText size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
               <strong>Article 1 - Objet</strong>
             </p>
             <p>
-              Les présentes conditions régissent l'utilisation du site et des
-              services du Cabinet AOD AVOCATS.
+              Les présentes conditions régissent l&apos;utilisation du site et
+              des services du Cabinet AOD AVOCATS.
             </p>
-
             <Highlight>
               <p>
                 <strong>Article 2 - Consultation</strong>
@@ -140,7 +106,6 @@ export default function Footerr() {
                 avocat-client n’est créée par la simple consultation du site.
               </p>
             </Highlight>
-
             <p>
               <strong>Litiges</strong>
             </p>
@@ -155,610 +120,496 @@ export default function Footerr() {
     []
   );
 
-  const openModal = useCallback((key) => {
+  const closeModal = useCallback(() => setModalKey(null), []);
+
+  const openModal = (key) => {
+    bodyOverflowRef.current = document.body.style.overflow;
+    previousFocusRef.current = document.activeElement;
     setModalKey(key);
+  };
+
+  useEffect(() => {
+    if (!modalKey) return undefined;
+
     document.body.style.overflow = "hidden";
-  }, []);
-
-  const closeModal = useCallback(() => {
-    setModalKey(null);
-    document.body.style.overflow = "auto";
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") closeModal();
+    const focusTimer = window.setTimeout(() => dialogRef.current?.focus(), 0);
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closeModal();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [closeModal]);
 
-  useEffect(() => {
-    if (!modalKey) return;
-    const t = setTimeout(() => dialogRef.current?.focus?.(), 50);
-    return () => clearTimeout(t);
-  }, [modalKey]);
+    window.addEventListener("keydown", handleKeyDown);
 
-  const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = bodyOverflowRef.current;
+      previousFocusRef.current?.focus?.();
+    };
+  }, [closeModal, modalKey]);
 
   const current = modalKey ? legalContent[modalKey] : null;
 
   return (
     <FooterContainer>
       <TopLine aria-hidden="true" />
-      <BgGlow aria-hidden="true" />
-
       <Inner>
         <Grid>
-          {/* Brand */}
-          <Card>
-            <BrandRow>
-              <BrandName>AOD AVOCATS</BrandName>
-              <BrandTag>Cabinet d’avocats</BrandTag>
-            </BrandRow>
-
+          <BrandColumn>
+            <BrandName>AOD AVOCATS</BrandName>
+            <BrandTag>Cabinet d’avocats à Conakry</BrandTag>
             <BrandText>
-              Conseil, contentieux et accompagnement stratégique. Une pratique
-              fondée sur la rigueur, la confidentialité et la performance.
+              Conseil juridique, contentieux et accompagnement des entreprises.
             </BrandText>
+          </BrandColumn>
 
-            <Social>
-              {/* Remplace les # par tes vrais liens */}
-              <IconLink href="#" aria-label="Facebook" target="_blank" rel="noreferrer">
-                <Facebook size={18} />
-              </IconLink>
-              <IconLink href="#" aria-label="Instagram" target="_blank" rel="noreferrer">
-                <Instagram size={18} />
-              </IconLink>
-              <IconLink href="#" aria-label="X (Twitter)" target="_blank" rel="noreferrer">
-                <X size={18} />
-              </IconLink>
-            </Social>
+          <Column>
+            <Title>Le cabinet</Title>
+            <NavList aria-label="Navigation de pied de page">
+              <li>
+                <FooterLink to="/savoir-faire">Savoir-faire</FooterLink>
+              </li>
+              <li>
+                <FooterLink to="/nosexpertises">Expertises</FooterLink>
+              </li>
+              <li>
+                <FooterLink to="/apropos">À propos</FooterLink>
+              </li>
+              <li>
+                <FooterLink to="/equipe-cabinet">Équipe</FooterLink>
+              </li>
+              <li>
+                <FooterLink to="/contact">Contact</FooterLink>
+              </li>
+            </NavList>
+          </Column>
 
-            <MiniHint>Votre satisfaction est notre mission.</MiniHint>
-          </Card>
-
-          {/* Services */}
-          <Card>
-            <Title>Nos services</Title>
-            <List>
-              <Row>
-                <Check size={18} />
-                <span>Consultation juridique</span>
-              </Row>
-              <Row>
-                <Check size={18} />
-                <span>Représentation en justice</span>
-              </Row>
-              <Row>
-                <Check size={18} />
-                <span>Rédaction d’actes</span>
-              </Row>
-              <Row>
-                <Check size={18} />
-                <span>Conseil aux entreprises</span>
-              </Row>
-            </List>
-          </Card>
-
-          {/* Engagement */}
-          <Card>
-            <Title>Engagement</Title>
-            <Text>
-              Nous nous engageons à délivrer un service juridique de haut niveau,
-              en respectant le secret professionnel et les exigences de conformité.
-            </Text>
-
-            <Pills>
-              <Pill>Confidentialité</Pill>
-              <Pill>Rigueur</Pill>
-              <Pill>Disponibilité</Pill>
-              <Pill>Clarté</Pill>
-            </Pills>
-          </Card>
-
-          {/* Contact */}
-          <Card>
-            <Title>Contact</Title>
-
+          <Column>
+            <Title>Coordonnées</Title>
             <ContactLine>
-              <MapPin size={18} />
-              <div>
-                <strong>Siège social</strong>
-                <br />
-                Minière Cité 2ème Etage, Immeuble Yansané,
-                <br />
-                Commune de Dixinn, Conakry, République de Guinée
-              </div>
+              <MapPin size={17} aria-hidden="true" />
+              <address>
+                Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn,
+                Conakry, République de Guinée
+              </address>
             </ContactLine>
-
             <ContactLine>
-              <Phone size={18} />
+              <Phone size={17} aria-hidden="true" />
               <a href="tel:+224622253536">+224 622 253 536</a>
             </ContactLine>
-
             <ContactLine>
-              <Mail size={18} />
+              <Mail size={17} aria-hidden="true" />
               <EmailStack>
                 <a href="mailto:amadou.diallo@aod-avocats.com">
                   amadou.diallo@aod-avocats.com
                 </a>
-                <a href="mailto:aodialloavocat@gmail.com">aodialloavocat@gmail.com</a>
+                <a href="mailto:aodialloavocat@gmail.com">
+                  aodialloavocat@gmail.com
+                </a>
               </EmailStack>
             </ContactLine>
+          </Column>
 
-            <TopBtn type="button" onClick={goTop}>
-              Retour en haut <ArrowUp size={16} />
-            </TopBtn>
-          </Card>
+          <Column>
+            <Title>Informations légales</Title>
+            <LegalList>
+              <li>
+                <LegalButton onClick={() => openModal("mentions")}>
+                  Mentions légales
+                </LegalButton>
+              </li>
+              <li>
+                <LegalButton onClick={() => openModal("confidentialite")}>
+                  Politique de confidentialité
+                </LegalButton>
+              </li>
+              <li>
+                <LegalButton onClick={() => openModal("conditions")}>
+                  Conditions générales
+                </LegalButton>
+              </li>
+            </LegalList>
+          </Column>
         </Grid>
 
-        <Divider />
-
-        <LegalBar>
-          <LegalBtn type="button" onClick={() => openModal("mentions")}>
-            <Scale size={16} /> Mentions légales
-          </LegalBtn>
-          <LegalBtn type="button" onClick={() => openModal("confidentialite")}>
-            <Shield size={16} /> Politique de confidentialité
-          </LegalBtn>
-          <LegalBtn type="button" onClick={() => openModal("conditions")}>
-            <FileText size={16} /> Conditions générales
-          </LegalBtn>
-        </LegalBar>
-
-        <Copyright>
-          © {new Date().getFullYear()} AOD AVOCATS — Tous droits réservés
-        </Copyright>
+        <BottomBar>
+          <Copyright>
+            © {new Date().getFullYear()} AOD AVOCATS. Tous droits réservés.
+          </Copyright>
+          <BackToTop
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            Retour en haut <ArrowUp size={15} aria-hidden="true" />
+          </BackToTop>
+        </BottomBar>
       </Inner>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {current && (
-          <Overlay
-            as={motion.div}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeModal}
+      {current && (
+        <Overlay onClick={closeModal}>
+          <Dialog
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="footer-dialog-title"
+            tabIndex={-1}
+            ref={dialogRef}
+            onClick={(event) => event.stopPropagation()}
           >
-            <Dialog
-              as={motion.div}
-              role="dialog"
-              aria-modal="true"
-              tabIndex={-1}
-              ref={dialogRef}
-              initial={{ opacity: 0, y: 14, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.98 }}
-              transition={{ duration: 0.18 }}
-              onClick={(e) => e.stopPropagation()}
+            <CloseButton
+              type="button"
+              onClick={closeModal}
+              aria-label="Fermer"
             >
-              <Close type="button" onClick={closeModal} aria-label="Fermer">
-                <X size={18} />
-              </Close>
-
-              <DialogTitle>
-                {current.icon}
-                {current.title}
-              </DialogTitle>
-
-              <DialogBody>{current.content}</DialogBody>
-            </Dialog>
-          </Overlay>
-        )}
-      </AnimatePresence>
+              <X size={18} />
+            </CloseButton>
+            <DialogTitle id="footer-dialog-title">
+              {current.icon}
+              {current.title}
+            </DialogTitle>
+            <DialogBody>{current.content}</DialogBody>
+          </Dialog>
+        </Overlay>
+      )}
     </FooterContainer>
   );
 }
 
-/* =========================
-   STYLES (100% palette)
-========================= */
-
 const FooterContainer = styled.footer`
   position: relative;
-  overflow: hidden;
-  padding: 48px 0 26px;
-  color: ${colors.white};
-  background:
-    radial-gradient(1000px 420px at 12% 0%, rgba(135, 206, 235, 0.12), transparent 60%),
-    radial-gradient(900px 420px at 85% 0%, rgba(242, 201, 76, 0.10), transparent 62%),
-    linear-gradient(180deg, ${colors.blueMarine} 0%, ${colors.bgDark} 60%, ${colors.bgDark} 100%);
+  padding: 3rem 0 1.25rem;
+  background: #102a43;
+  color: rgba(255, 255, 255, 0.82);
 `;
 
 const TopLine = styled.div`
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(114, 164, 189, 0.35),
-    rgba(242, 201, 76, 0.22),
-    transparent
-  );
-`;
-
-const BgGlow = styled.div`
-  position: absolute;
-  inset: -40px;
-  pointer-events: none;
-  background:
-    radial-gradient(520px 320px at 15% 10%, rgba(114, 164, 189, 0.16), transparent 62%),
-    radial-gradient(520px 320px at 90% 20%, rgba(242, 201, 76, 0.12), transparent 64%);
-  filter: blur(10px);
-  animation: ${glowShift} 8s ease-in-out infinite;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--aod-gold);
 `;
 
 const Inner = styled.div`
-  width: min(1200px, calc(100% - 32px));
+  width: min(var(--aod-content-width), calc(100% - 2.5rem));
   margin: 0 auto;
 `;
 
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  grid-template-columns: 1.15fr 0.8fr 1.3fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
 
-  @media (min-width: ${bp.tablet}px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+  @media (max-width: ${bp.tablet}px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
   }
 
-  @media (min-width: ${bp.laptop}px) {
-    grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
-    gap: 18px;
+  @media (max-width: ${bp.phone}px) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 `;
 
-const Card = styled.div`
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(
-    180deg,
-    rgba(16, 42, 67, 0.55),
-    rgba(23, 25, 43, 0.35)
-  );
-  backdrop-filter: blur(10px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  padding: 16px;
+const BrandColumn = styled.section`
+  min-width: 0;
 `;
 
-const BrandRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+const BrandName = styled.h2`
+  margin: 0;
+  color: #fff;
+  font-family: var(--aod-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 `;
 
-const BrandName = styled.div`
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  font-size: 16px;
-`;
-
-const BrandTag = styled.div`
-  font-size: 12px;
-  padding: 7px 10px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(242, 201, 76, 0.22);
-  background: rgba(242, 201, 76, 0.10);
-  color: rgba(255, 255, 255, 0.92);
+const BrandTag = styled.p`
+  margin: 0.45rem 0 0;
+  color: var(--aod-gold);
+  font-size: 0.86rem;
+  font-weight: 650;
 `;
 
 const BrandText = styled.p`
-  margin: 12px 0 0;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 13.5px;
-  line-height: 1.65;
-  max-width: 62ch;
-`;
-
-const Social = styled.div`
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-`;
-
-const IconLink = styled.a`
-  width: 40px;
-  height: 40px;
-  border-radius: 12px 0 12px 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.92);
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: rgba(135, 206, 235, 0.10);
-    border-color: rgba(135, 206, 235, 0.28);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.18);
-  }
-`;
-
-const MiniHint = styled.div`
-  margin-top: 10px;
+  max-width: 33ch;
+  margin: 1rem 0 0;
   color: rgba(255, 255, 255, 0.74);
-  font-size: 12.5px;
-`;
-
-const Title = styled.h3`
-  margin: 0 0 12px;
-  font-weight: 900;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.95);
-  padding-bottom: 10px;
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 2px;
-    width: 54px;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, ${colors.skyBlue}, ${colors.accent});
-    opacity: 0.85;
-  }
-`;
-
-const List = styled.div`
-  display: grid;
-  gap: 10px;
-`;
-
-const Row = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.86);
-
-  svg {
-    color: ${colors.success};
-    flex-shrink: 0;
-  }
-`;
-
-const Text = styled.p`
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 13.5px;
+  font-size: 0.87rem;
   line-height: 1.7;
 `;
 
-const Pills = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+const Column = styled.section`
+  min-width: 0;
 `;
 
-const Pill = styled.span`
-  font-size: 12px;
-  padding: 7px 10px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.88);
+const Title = styled.h3`
+  margin: 0 0 1rem;
+  color: #fff;
+  font-family: var(--aod-body);
+  font-size: 0.9rem;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+`;
+
+const NavList = styled.ul`
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+const FooterLink = styled(Link)`
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 140ms ease;
+
+  &:hover {
+    color: var(--aod-gold);
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--aod-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 `;
 
 const ContactLine = styled.div`
   display: flex;
-  gap: 10px;
   align-items: flex-start;
-  margin-bottom: 10px;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 13.5px;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.82rem;
   line-height: 1.6;
 
   svg {
-    margin-top: 2px;
-    color: ${colors.skyBlue};
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    margin-top: 0.12rem;
+    color: var(--aod-gold);
+  }
+
+  address {
+    font-style: normal;
   }
 
   a {
-    color: rgba(255, 255, 255, 0.90);
+    overflow-wrap: anywhere;
+    color: inherit;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color 140ms ease;
 
     &:hover {
-      color: ${colors.skyBlue};
+      color: var(--aod-gold);
+    }
+
+    &:focus-visible {
+      border-radius: 2px;
+      outline: 2px solid var(--aod-gold);
+      outline-offset: 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
     }
   }
 `;
 
-const EmailStack = styled.div`
+const EmailStack = styled.span`
   display: grid;
-  gap: 6px;
+  gap: 0.35rem;
+  min-width: 0;
 `;
 
-const TopBtn = styled.button`
-  margin-top: 10px;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(114, 164, 189, 0.28);
-  background: linear-gradient(135deg, ${colors.blueMarine}, ${colors.bgSecondary});
-  color: ${colors.white};
-  font-weight: 900;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.32);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.40);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.16),
-      0 20px 60px rgba(0, 0, 0, 0.40);
-  }
+const LegalList = styled.ul`
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 `;
 
-const Divider = styled.div`
-  margin: 18px 0 14px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.12),
-    transparent
-  );
-`;
-
-const LegalBar = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-`;
-
-const LegalBtn = styled.button`
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(23, 25, 43, 0.35);
-  color: rgba(255, 255, 255, 0.92);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: transform 0.12s ease, background 0.12s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.07);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.14);
-  }
-`;
-
-const Copyright = styled.div`
-  margin-top: 14px;
-  text-align: center;
-  font-size: 12.5px;
+const LegalButton = styled.button`
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  transition: color 140ms ease;
+
+  &:hover {
+    color: var(--aod-gold);
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--aod-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 `;
 
-/* Modal */
+const BottomBar = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+
+  @media (max-width: ${bp.phone}px) {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+`;
+
+const Copyright = styled.p`
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
+`;
+
+const BackToTop = styled.button`
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  transition: color 140ms ease;
+
+  &:hover {
+    color: var(--aod-gold);
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--aod-gold);
+    outline-offset: 3px;
+  }
+
+  svg {
+    color: var(--aod-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
 
 const Overlay = styled.div`
   position: fixed;
-  inset: 0;
   z-index: 9999;
+  inset: 0;
   display: grid;
   place-items: center;
-  padding: 14px;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(6px);
+  padding: 1rem;
+  background: rgba(7, 21, 34, 0.78);
 `;
 
 const Dialog = styled.div`
-  width: min(860px, 100%);
-  max-height: 88vh;
-  overflow: auto;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(16, 42, 67, 0.92);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-  padding: 18px;
   position: relative;
+  width: min(52rem, 100%);
+  max-height: min(88vh, 52rem);
+  overflow: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 3px solid var(--aod-gold);
+  border-radius: 0.35rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
+  color: var(--aod-ink);
 
   &:focus {
     outline: none;
   }
 `;
 
-const Close = styled.button`
+const CloseButton = styled.button`
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.92);
-  cursor: pointer;
+  top: 0.8rem;
+  right: 0.8rem;
   display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
   place-items: center;
-  transition: transform 0.12s ease, background 0.12s ease;
+  border: 1px solid var(--aod-border);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--aod-navy);
+  cursor: pointer;
 
   &:hover {
-    transform: rotate(6deg);
-    background: rgba(135, 206, 235, 0.10);
+    border-color: var(--aod-gold);
+    background: var(--aod-surface);
   }
 
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.16);
+    outline: 3px solid var(--aod-gold);
+    outline-offset: 2px;
   }
 `;
 
-const DialogTitle = styled.h3`
-  margin: 0 0 12px;
-  padding-right: 48px;
+const DialogTitle = styled.h2`
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 900;
-  color: rgba(255, 255, 255, 0.95);
+  gap: 0.6rem;
+  margin: 0 3rem 1.25rem 0;
+  color: var(--aod-navy);
+  font-size: 1.4rem;
 
   svg {
-    color: ${colors.skyBlue};
+    flex: 0 0 auto;
+    color: #92741d;
   }
 `;
 
 const DialogBody = styled.div`
-  color: rgba(255, 255, 255, 0.86);
-  line-height: 1.8;
-  font-size: 13.8px;
+  color: #45596d;
+  font-size: 0.92rem;
+  line-height: 1.75;
 
   p {
-    margin: 0 0 12px;
+    margin: 0 0 0.75rem;
   }
 
   ul {
-    margin: 10px 0 12px;
-    padding-left: 18px;
+    margin: 0.5rem 0 0.75rem;
+    padding-left: 1.25rem;
   }
 
-  li {
-    margin: 0 0 6px;
+  li + li {
+    margin-top: 0.3rem;
   }
 
   strong {
-    color: rgba(255, 255, 255, 0.94);
+    color: var(--aod-navy);
   }
 `;
 
 const Highlight = styled.div`
-  margin: 12px 0 14px;
-  padding: 12px;
-  border-radius: 12px 0 12px 0;
-  border: 1px solid rgba(135, 206, 235, 0.18);
-  background: rgba(135, 206, 235, 0.08);
+  margin: 0.9rem 0 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--aod-gold);
+  background: var(--aod-surface);
 `;

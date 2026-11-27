@@ -1,214 +1,210 @@
-import React, { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import styled from "styled-components";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  BookOpenCheck,
+  Compass,
+  Handshake,
+  HeartHandshake,
+  LockKeyhole,
+  Scale,
+} from "lucide-react";
 
-// Styles
 const Container = styled.section`
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(to bottom, #0369a1, #0f172a);
-  color: white;
-  padding: 60px 20px;
-  box-sizing: border-box;
+  padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      rgba(242, 201, 76, 0.1),
+      transparent 24rem
+    ),
+    var(--aod-surface);
 `;
 
-const Title = styled.h1`
-  font-size: 2.5rem;
-  font-weight: bold;
-  margin-bottom: 40px;
-  margin-top: 4rem;
-  color: #;
-  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.9);
-  text-align: center;
+const Heading = styled.div`
+  display: grid;
+  width: min(100%, var(--aod-content-width));
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  margin: 0 auto 2.75rem;
 
-  @media (max-width: 768px) {
-    font-size: 2.1rem;
+  h2 {
+    max-width: 18ch;
+    margin: 0.9rem 0 0;
   }
-`;
 
-const SubTitle = styled.h2`
-  font-size: 1.4rem;
-  margin-bottom: 30px;
-  text-align: center;
-  max-width: 800px;
-  line-height: 1.3;
-  color: #;
+  p {
+    margin: 0;
+    color: var(--aod-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
 
-  @media (max-width: 768px) {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    padding: 2rem;
-    text-align: left;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 `;
 
 const Grid = styled.div`
+  width: min(100%, var(--aod-content-width));
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  width: 100%;
-  max-width: 1200px;
-  margin-bottom: 60px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 auto;
 
-  @media (max-width: 768px) {
-    gap: 40px;
-    margin: 2rem;
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const Card = styled.div`
-  background: #023047;
-  border-radius: 1px;
-  padding: 20px;
-  text-align: left;
-  box-shadow: 0 2px 4px #caf0f8;
-  overflow: hidden;
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
+const Card = styled(motion.article)`
+  min-height: 15rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(16, 42, 67, 0.1);
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 0.6rem 1.75rem rgba(16, 42, 67, 0.035);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 
   &:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transform: translateY(-4px);
+    border-color: rgba(146, 116, 29, 0.42);
+    box-shadow: 0 1rem 2.2rem rgba(16, 42, 67, 0.09);
   }
 
-  @media (max-width: 768px) {
-    padding: 1.2rem;
+  h3 {
+    margin: 1.15rem 0 0.6rem;
+    color: var(--aod-navy);
+    font-size: 1.3rem;
   }
-`;
 
-const CardTitle = styled.h3`
-  font-size: 1.6rem;
-  font-weight: bold;
-  margin-bottom: 10px;
-  color: #90e0ef;
-  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4);
-  text-align: center;
-
-  @media (max-width: 768px) {
-    font-size: 1.4rem;
+  p {
+    margin: 0;
+    color: var(--aod-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
   }
-`;
 
-const CardDescription = styled.p`
-  font-size: 1rem;
-  color: white;
-  line-height: 1.6;
-  margin-bottom: 15px;
-  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
 
-  @media (max-width: 768px) {
-    font-size: 1rem;
-    padding: 1rem;
+    &:hover {
+      transform: none;
+    }
   }
 `;
 
-const ContactInfo = styled.div`
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-
-  & > span {
-    display: block;
-    margin-top: 5px;
-  }
+const CardTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 `;
 
-// Données des valeurs
+const ValueIcon = styled.div`
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid rgba(146, 116, 29, 0.35);
+  border-radius: 50%;
+  background: rgba(242, 201, 76, 0.12);
+  color: #80651a;
+`;
+
+const ValueNumber = styled.span`
+  color: rgba(16, 42, 67, 0.38);
+  font-family: var(--aod-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+`;
+
 const values = [
   {
-    title: "NOS VALEURS",
+    title: "Loyauté et franchise",
+    icon: Handshake,
     description:
-      "Dans un esprit de loyauté, de franchise, nous travaillons régulièrement à offrir à nos clients des solutions adaptées à leurs besoins et à leur situation.",
-    email: "Offrir des solutions adaptées",
-    city: "Conakry",
-    phone: "123456789",
+      "Nous travaillons avec transparence pour proposer à nos clients des solutions adaptées à leurs besoins et à leur situation.",
   },
   {
-    title: "CONSEIL",
+    title: "Conseil indépendant",
+    icon: Compass,
     description:
-      "Nous apportons une valeur ajoutée dans le traitement des demandes de nos clients tout en les conseillant avec indépendance, objectivité, et ce, dès la première rencontre.",
-    email:
-      "Conseiller nos clients en toute indépendance, objectivité, efficacité et rigueur",
-    city: "Conakry",
-    phone: "987654321",
+      "Nous apportons une valeur ajoutée à chaque dossier en conseillant nos clients avec indépendance, objectivité et rigueur.",
   },
   {
-    title: "IDENTITE",
+    title: "Éthique et intégrité",
+    icon: Scale,
     description:
-      "Notre identité est également marquée par notre engagement envers l’éthique et l’intégrité. Les Avocats veillent à respecter les normes déontologiques les plus strictes, tout en offrant des services juridiques de qualité.",
-    email: "Engagement envers l’éthique et l’intégrité",
-    city: "Conakry",
-    phone: "456123789",
+      "Notre pratique s’inscrit dans le respect des règles déontologiques et des lois applicables.",
   },
   {
-    title: "TRAVAIL",
+    title: "Exigence professionnelle",
+    icon: BookOpenCheck,
     description:
-      "Nous travaillons constamment à améliorer nos compétences et nos avocats suivent régulièrement des formations professionnelles pour se maintenir à la fine pointe du droit.",
-    email:
-      "Excellence de notre travail et le désir constant de nous perfectionner",
-    city: "Conakry",
-    phone: "789321456",
+      "Nous entretenons et développons nos compétences afin d’accompagner nos clients avec sérieux et professionnalisme.",
   },
   {
-    title: "NOTRE MISSION",
+    title: "Accompagnement personnalisé",
+    icon: HeartHandshake,
     description:
-      "Le cabinet AOD Avocats adopte de manière à répondre efficacement aux préoccupations de ses clients, une approche personnalisée en fournissant des solutions sur mesure et des conseils juridiques novateurs.",
-    email: "La perfection",
-    city: "Conakry",
-    phone: "789321456",
+      "Nous privilégions une approche adaptée aux préoccupations et aux objectifs propres à chaque client.",
   },
   {
-    title: "NOS SERVICES",
+    title: "Confidentialité",
+    icon: LockKeyhole,
     description:
-      "Dévoué à fournir des services juridiques spécialisés dans les domaines spécifiques du droit du travail et la sécurité sociale, droit des affaires, droit minier et de l’environnement, droit fiscal, droit du sport.",
-    email: "Excellence dans le travail",
-    city: "Conakry",
-    phone: "789321456",
+      "Nous accordons une attention particulière à la discrétion et au respect du secret professionnel dans le traitement des dossiers.",
   },
 ];
 
-// Composant réutilisable pour les cartes
-const ValueCard = React.memo(({ title, description, email }) => (
-  <Card data-aos="fade-up">
-    <CardTitle>{title}</CardTitle>
-    <CardDescription>{description}</CardDescription>
-    <ContactInfo>
-      <span>{email}</span>
-    </ContactInfo>
-  </Card>
-));
-
-// Composant principal
-const Aproposzeo = () => {
-  // Initialisation de AOS
-  useEffect(() => {
-    AOS.init({ duration: 1000 });
-  }, []);
+export default function Aproposzeo() {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <Container>
-      <Title>À PROPOS DE NOUS</Title>
-      <SubTitle>
-        Avant d’être des avocats, nous nous revendiquons de valeurs personnelles
-        qui nous permettent d`accomplir notre mission avec dignité,
-        indépendance, et probité.
-      </SubTitle>
+    <Container id="engagements" aria-labelledby="about-values-title">
+      <Heading>
+        <div>
+          <span className="aod-eyebrow">Nos engagements</span>
+          <h2 id="about-values-title" className="aod-section-title">
+            Les principes qui guident chaque dossier.
+          </h2>
+        </div>
+        <p>
+          Ils structurent notre manière d’écouter, de conseiller et d’agir,
+          avec dignité, indépendance et probité.
+        </p>
+      </Heading>
       <Grid>
-        {values.map((value, index) => (
-          <ValueCard
-            key={index}
-            title={value.title}
-            description={value.description}
-            email={value.email}
-          />
+        {values.map(({ title, description, icon: Icon }, index) => (
+          <Card
+            key={title}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.35,
+              delay: reduceMotion ? 0 : (index % 3) * 0.06,
+            }}
+          >
+            <CardTop>
+              <ValueIcon>
+                <Icon size={20} aria-hidden="true" />
+              </ValueIcon>
+              <ValueNumber>{String(index + 1).padStart(2, "0")}</ValueNumber>
+            </CardTop>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </Card>
         ))}
       </Grid>
     </Container>
   );
-};
-
-export default Aproposzeo;
+}

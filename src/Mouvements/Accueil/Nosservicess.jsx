@@ -1,256 +1,218 @@
-import React, { useEffect, useState, useRef } from "react";
+import React from "react";
 import styled from "styled-components";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { images } from '../../assets/images'// Import des images depuis le fichier images.js
+import { images } from "../../assets/images";
 
-// Styles optimisés
-const Container = styled.div`
+const Container = styled.section`
   position: relative;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  padding: 20px;
-  box-sizing: border-box;
+  isolation: isolate;
   overflow: hidden;
+  width: 100%;
+  padding: clamp(4rem, 8vw, 7rem) max(1.25rem, calc((100% - 76rem) / 2));
+  box-sizing: border-box;
+  background: var(--aod-surface);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 5rem;
+    right: -12rem;
+    width: 28rem;
+    height: 28rem;
+    border: 1px solid rgba(242, 201, 76, 0.22);
+    border-radius: 50%;
+    content: "";
+  }
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 0;
+    width: 5rem;
+    border-top: 1px dashed rgba(242, 201, 76, 0.65);
+    content: "";
+  }
+`;
+
+const SectionIntro = styled.div`
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  margin: 0 auto 2.5rem;
   text-align: center;
 `;
 
-const Title = styled.h1`
-  font-size: 2rem;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 20px;
-  color: #0f172a;
-  font-family: "Helvetica55Roman", Arial, sans-serif;
-
-  @media (max-width: 768px) {
-    font-size: 1.5rem;
-  }
+const Title = styled.h2`
+  margin: 0;
+  color: var(--aod-navy);
+  font-family: var(--aod-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
 `;
 
 const Description = styled.p`
-  font-size: 1.2rem;
-  text-align: center;
-  margin-bottom: 25px;
-  max-width: 900px;
-  line-height: 1.5;
-  color: #0f172a;
-  font-weight: 400;
-
-  @media (max-width: 768px) {
-    font-size: 1rem;
-    text-align: left;
-    padding: 0 20px 20px 20px;
-  }
+  max-width: 66ch;
+  margin: 1rem auto 0;
+  color: var(--aod-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
 `;
 
 const Grid = styled.div`
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 colonnes par ligne */
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
   width: 100%;
-  max-width: 1200px;
-  padding: 0 20px;
   box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr; /* 1 colonne sur mobile */
-  }
 `;
 
-const Card = styled.div`
-  background: rgba(10, 34, 64, 0.9);
-  border-radius: 1px;
-  padding: 0px;
-  text-align: center;
-  overflow: hidden;
-  cursor: pointer;
+const Card = styled.details`
   position: relative;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  min-width: 0;
+  border: 1px solid var(--aod-border);
+  border-radius: 0.5rem;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.05);
+  transition: box-shadow 180ms ease, transform 180ms ease;
 
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 2px 2px 6px #00b4d8;
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(16, 42, 67, 0.12);
+  }
+
+  &[open] {
+    border-color: rgba(242, 201, 76, 0.75);
   }
 `;
 
 const CardImage = styled.img`
   width: 100%;
-  height: 250px;
+  height: 12rem;
   object-fit: cover;
-  border-radius: 1px;
-  background: #f8f9fa;
-  opacity: ${({ loaded }) => (loaded ? 1 : 0)};
-  transition: opacity 0.3s ease;
-
-  @media (max-width: 768px) {
-    max-height: 150px;
-  }
+  background: var(--aod-surface-alt);
 `;
 
-const CardTitle = styled.h3`
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #00b4d8;
-  margin: 15px 0;
+const CardTitle = styled.summary`
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--aod-navy);
+  cursor: pointer;
+  font-family: var(--aod-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+  text-transform: none;
 
-  @media (max-width: 768px) {
-    font-size: 1.3rem;
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    flex: 0 0 auto;
+    color: var(--aod-blue-soft);
+    content: "+";
+    font-family: var(--aod-body);
+    font-size: 1.5rem;
+  }
+
+  ${Card}:not([open]) &:hover {
+    color: var(--aod-blue);
+  }
+
+  ${Card}[open] &::after {
+    content: "−";
   }
 `;
 
 const CardDescription = styled.p`
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.5;
-  font-weight: 300;
-  text-align: left;
-  padding: 0 20px 20px 20px;
-  max-height: ${({ expanded }) => (expanded ? "1000px" : "4.3em")};
-  overflow: hidden;
-  transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
+  margin: 0;
+  padding: 0 1.25rem 1.5rem;
+  color: var(--aod-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
 `;
-
-// Placeholder SVG pour les images
-const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 250'%3E%3C/svg%3E";
-
-// Composant ServiceCard optimisé
-const ServiceCard = React.memo(({ title, description, image }) => {
-  const [expanded, setExpanded] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const imgRef = useRef();
-  const cardRef = useRef();
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "100px 0px" }
-    );
-
-    if (cardRef.current) observer.observe(cardRef.current);
-
-    return () => {
-      if (cardRef.current) observer.unobserve(cardRef.current);
-    };
-  }, []);
-
-  return (
-    <Card
-      ref={cardRef}
-      data-aos="fade-up"
-      onClick={() => setExpanded(!expanded)}
-      aria-expanded={expanded}
-    >
-      <CardImage
-        ref={imgRef}
-        src={isVisible ? image : placeholder}
-        alt={title}
-        loading="lazy"
-        decoding="async"
-        width="300"
-        height="250"
-        loaded={isLoaded}
-        onLoad={() => setIsLoaded(true)}
-      />
-      <CardTitle data-aos="fade-down">{title}</CardTitle>
-      <CardDescription expanded={expanded}>{description}</CardDescription>
-    </Card>
-  );
-});
 
 // Données complètes des services
 const services = [
   {
-    title: "L’ESSENTIEL DANS LES CONTRATS",
-    description: `
-    Dans l’élaboration et la rédaction de contrats, l’intervention d’un avocat est essentielle pour sécuriser les intérêts de chaque partie. Cela permet de garantir une rédaction rigoureuse, d’anticiper les risques de conflits et d’envisager des solutions adaptées en cas de litige. Le rôle du Cabinet est de veiller à une rédaction claire et précise, en protégeant les droits de ses clients tout en leur offrant une tranquillité d’esprit.
-    `,
+    title: "Contrats",
+    description:
+      "Relecture, rédaction et négociation de contrats pour clarifier les engagements, répartir les risques et prévenir les différends.",
     image: images.maitre4,
   },
   {
-    title: "DROIT PENAL",
-    description: `Le cabinet peut vous assister et vous représenter devant les juridictions pénales en toute matières pénales concernant les délits et les crimes. A ce titre, il dispose d’avocats spécialisés en droit pénal et en droit pénal des affaires, qui dominent ce domaine et qui s’investissent totalement en se rapprochant du client dont ils ont en charge le dossier, en le visitant, en l’écoutant, et en prenant à bras le corps sa défense en y mettant toute la force et l’énergie nécessaires.`,
+    title: "Droit pénal",
+    description:
+      "Assistance et représentation dans les procédures pénales, avec une attention portée aux droits de la personne et au respect de la procédure.",
     image: images.affaire,
   },
   {
-    title: "DROIT DES AFFAIRES",
-    description: `
-    Au sein de notre cabinet, nous comprenons que le droit des affaires ne se résume pas simplement à la rédaction de contrats ou à la résolution de litiges. Il s'agit d'un levier essentiel pour la réussite de votre entreprise. Notre rôle est de mettre notre expertise juridique au service de votre savoir-faire pour vous fournir des solutions pratiques et stratégiques. Que vous cherchiez à nouer de nouveaux partenariats, à élaborer des projets ambitieux ou à sécuriser vos contrats, nous vous accompagnons à chaque étape avec des conseils éclairés et personnalisés. Notre objectif est de vous offrir une sécurité juridique optimale, tout en vous permettant de vous concentrer sur la croissance de votre activité.
-    `,
+    title: "Droit des affaires",
+    description:
+      "Accompagnement des entreprises lors de leur création, dans la rédaction et la négociation des contrats et dans la gestion des litiges commerciaux.",
     image: images.moe0384,
   },
   {
-    title: "DROIT DU TRAVAIL ET SÉCURITÉ SOCIALE",
-    description: `
-    Le droit du travail est un domaine complexe et en constante évolution. Mon objectif est de vous offrir des conseils clairs, adaptés à votre situation, pour sécuriser vos démarches et préserver vos intérêts, quelle que soit votre position. Pour les Employeurs : Nous vous aidons à prévenir les litiges en mettant en place des pratiques conformes à la loi. En cas de conflit, nous vous représentons avec détermination. Pour les Salariés : nous sommes votre défenseur face à des situations de licenciement abusif, de harcèlement ou d’injustice, pour faire valoir vos droits. Dans le monde du travail, chaque droit compte. Nous sommes là pour nous assurer qu’ils soient respectés.
-    En tant qu’avocat, nous nous efforçons de défendre ces principes, que ce soit en conseillant nos clients, en négociant pour eux ou en plaidant en leur nom devant les juridictions compétentes. 
-    Ces branches du droit, dynamiques et en constante évolution, reflètent notre engagement collectif pour une société où chacun a droit à la dignité et à la sécurité. Notre mission est de garantir que ces droits soient respectés et appliqués avec rigueur et humanité.
-    `,
-    image:images.securitesocial,
+    title: "Droit du travail et sécurité sociale",
+    description:
+      "Conseil aux employeurs et aux salariés sur leurs relations de travail, la conformité de leurs pratiques et la résolution de différends.",
+    image: images.securitesocial,
   },
   {
-    title: "DROIT MINIER ET ENVIRONNEMENTAL",
-    description: `En matière de droit minier, nous intervenons pour : Assister les entreprises minières dans l'obtention des permis et autorisations nécessaires pour l'exploration et l'exploitation des ressources naturelles. Rédiger et négocier des contrats miniers, en garantissant leur conformité avec les lois nationales et internationales. Conseiller sur les obligations réglementaires, notamment en matière de fiscalité minière et de partage des bénéfices. Du côté environnemental, notre rôle est d'assurer : La conformité avec les lois environnementales. La gestion des litiges environnementaux. Nous sommes là pour vous guider.`,
+    title: "Droit minier et environnement",
+    description:
+      "Accompagnement sur les autorisations, les contrats et les obligations réglementaires liés aux activités minières et aux enjeux environnementaux.",
     image: images.mine,
   },
   {
-    title: "DROIT FISCAL",
-    description: `
-    Le Code Général des Impôts évolue sans cesse avec de nouvelles dispositions. Il concerne tout particulier et toute entreprise, et il faut être au fait de ces différents changements pour conseiller et assister tout contribuable pour tout ce qui concerne le côté imposable en cas de cession d’un bien immeuble ou d’un fonds de commerce, en cas de redressement fiscal, ou d’une imposition que le contribuable ne trouve pas légitime, en cas de besoin d’un quitus fiscal pour les expatriés, ou autres. Le cabinet AOD AVOCATS peut vous conseiller efficacement, vous assister auprès de la Direction des Impôts directs et indirects, en clair, vous faciliter la tâche, en vous trouvant des solutions rapides et appropriées.
-    `,
+    title: "Droit fiscal",
+    description:
+      "Conseil sur les obligations fiscales, assistance lors d’un contrôle ou d’un redressement et accompagnement dans la contestation d’une imposition.",
     image: images.confience,
   },
 ];
 
-// Initialisation unique de AOS
-let aosInitialized = false;
-
-const Nosservicess = () => {
-  useEffect(() => {
-    if (!aosInitialized) {
-      AOS.init({
-        duration: 800,
-        once: true,
-        offset: 100,
-        easing: "ease-out-quad",
-      });
-      aosInitialized = true;
-    }
-    return () => AOS.refresh();
-  }, []);
-
-  return (
-    <Container>
-      <Title data-aos="zoom-in">Services</Title>
-      <Description data-aos="fade-up" data-aos-delay="150">
-        Notre cabinet offre des services juridiques de qualité dans divers
-        domaines, avec une expertise reconnue et une approche humaine.
+const Nosservicess = () => (
+  <Container>
+    <SectionIntro>
+      <span className="aod-eyebrow">Notre champ d’action</span>
+      <Title style={{ marginTop: "1rem" }}>
+        Six domaines d’intervention
+      </Title>
+      <Description>
+        Du contrat au droit pénal, du travail à la fiscalité : ouvrez une
+        rubrique pour découvrir les domaines dans lesquels le cabinet
+        intervient.
       </Description>
-
-      <Grid>
-        {services.map((service, index) => (
-          <ServiceCard
-            key={index}
-            title={service.title}
-            description={service.description}
-            image={service.image}
+    </SectionIntro>
+    <Grid>
+      {services.map((service) => (
+        <Card key={service.title}>
+          <CardImage
+            src={service.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="240"
           />
-        ))}
-      </Grid>
-    </Container>
-  );
-};
+          <CardTitle>{service.title}</CardTitle>
+          <CardDescription>{service.description.trim()}</CardDescription>
+        </Card>
+      ))}
+    </Grid>
+  </Container>
+);
 
 export default React.memo(Nosservicess);

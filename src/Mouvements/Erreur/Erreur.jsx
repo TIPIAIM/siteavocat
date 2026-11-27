@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { images } from "../../assets/images";
 
+const texts = ["RIGUEUR", "LOYAUTÉ", "INTÉGRITÉ", "JUSTICE", "EXCELLENCE"];
+
 const BackButton = styled(Link)`
   display: flex;
   align-items: center;
@@ -96,7 +98,6 @@ export default function Erreur() {
 }
 
 const MarqueeText = () => {
-  const texts = ["RIGUEUR", "LOYAUTÉ", "INTÉGRITÉ", "JUSTICE", "EXCELLENCE"];
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
   useEffect(() => {

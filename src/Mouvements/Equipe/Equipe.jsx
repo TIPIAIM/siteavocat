@@ -16,6 +16,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { images } from "../../assets/images";
 
 import { colors } from "../../Styles/colors";
 import Footer from "../Accueil/Footerr";
@@ -289,7 +290,7 @@ export default function EquipeCabinetPage() {
 
             <HeroFigure>
               <HeroImage
-                src={TEAM_PAGE_IMAGE}
+                src={images.jurid1}
                 alt="L’équipe AOD AVOCATS à Conakry"
               />
               <HeroImageCaption>
@@ -297,7 +298,7 @@ export default function EquipeCabinetPage() {
                   <Users size={20} />
                 </HeroImageIcon>
                 <span>
-                  <small>AOD AVOCATS · CONAKRY</small>
+                  <small>AOD AVOCATS SCPA · CONAKRY</small>
                   <strong>Une équipe à vos côtés</strong>
                 </span>
               </HeroImageCaption>

@@ -559,6 +559,7 @@ const Articles = () => {
                 />
                 <FeaturedLabel>À la une</FeaturedLabel>
               </FeaturedMedia>
+              
               <FeaturedContent>
                 <CategoryLabel>{featuredArticle.category}</CategoryLabel>
                 <h3>{featuredArticle.title}</h3>

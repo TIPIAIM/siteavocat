@@ -22,7 +22,7 @@ export const TEAM_MEMBERS = [
   {
     id: "m-1",
     slug: "me-amadou-oury-diallo",
-    fullName: "Me Amadou Oury Diallo",
+    fullName: "Me Amadou Oury DIALLO",
     role: "Avocat",
     title: "Avocat au Barreau",
     practiceAreas: ["Droit des affaires", "Contentieux", "Contrats"],
@@ -32,12 +32,14 @@ export const TEAM_MEMBERS = [
     bioLong: "",
     credentials: [],
   },
-  {
+  {//TEAM_PAGE_IMAGE
     id: "m-4",
     slug: "djeinabou-soumah",
-    fullName: "Djeinabou M. Soumah",
+    fullName: "Djeinabou M. SOUMAH",
     role: "Juriste",
     title: "Juriste-conseil",
+        photoUrl: images.logoAODnoir,
+
     practiceAreas: [
       "Droit des affaires",
       "Droit social",
@@ -53,10 +55,11 @@ export const TEAM_MEMBERS = [
       "Master en droit des affaires en cours",
     ],
   },
+  
   {
     id: "m-2",
     slug: "abdoulaye-bangoura",
-    fullName: "Abdoulaye Bangoura",
+    fullName: "Abdoulaye BANGOURA",
     role: "Juriste",
     title: "Juriste-conseil",
     practiceAreas: ["Veille juridique", "Rédaction", "Conformité"],
@@ -73,7 +76,7 @@ export const TEAM_MEMBERS = [
   {
     id: "m-3",
     slug: "paul-asterix-lamah",
-    fullName: "Paul Astérix Lamah",
+    fullName: "Paul Astérix LAMAH",
     role: "Juriste",
     title: "Juriste-conseil",
     practiceAreas: [
@@ -98,7 +101,7 @@ export const TEAM_MEMBERS = [
   {
     id: "m-5",
     slug: "kadiatou-camara",
-    fullName: "Kadiatou Camara",
+    fullName: "me Kadiatou CAMARA",
     role: "Stagiaire",
     title: "Juriste stagiaire",
     practiceAreas: [
@@ -109,14 +112,14 @@ export const TEAM_MEMBERS = [
     ],
     languages: ["Français", "Anglais (niveau intermédiaire)"],
     location: "Conakry, Guinée",
-    photoUrl: images.keitaseul2,
+    photoUrl: images.logoAODnoir,
     bioLong: "",
     credentials: ["Diplômée en droit — spécialisation carrières judiciaires"],
   },
   {
     id: "m-6",
     slug: "fatoumata-keita",
-    fullName: "Fatoumata Keita",
+    fullName: "Fatoumata KEITA",
     role: "Administration",
     title: "Accueil et coordination",
     practiceAreas: ["Accueil", "Organisation", "Relation client"],
@@ -125,18 +128,5 @@ export const TEAM_MEMBERS = [
     photoUrl: Fatoumata,
     bioLong: "",
     credentials: [],
-  },
-  {
-    id: "m-7",
-    slug: "naromba-keita",
-    fullName: "Naromba Keita",
-    role: "Secrétariat",
-    title: "Secrétaire",
-    practiceAreas: ["Accueil", "Organisation", "Relation client"],
-    languages: ["Français"],
-    location: "Conakry, Guinée",
-    photoUrl: images.naroumb,
-    bioLong: "",
-    credentials: [],
-  },
+  }
 ];

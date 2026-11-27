@@ -1,6 +1,6 @@
 // src/assets/images.js
 // Image7
-export const images = {
+export const images = {//kad
   affair:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718543/affair_jwhz3j.avif",
   affaire:
@@ -37,7 +37,7 @@ export const images = {
   keitaseul2:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718564/keitaseul2_vwys3r.avif",
   keitaseul22:
-    "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718565/keitaseul22_t3u58o.avif",
+    "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718564/keitaseul2_vwys3r.avif",
   logoAODnoir:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718566/logoAODnoir_nvvoao.avif",
   fisc: "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718559/fisc_qepbqy.avif",

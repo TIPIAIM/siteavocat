@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import PropTypes from "prop-types";
 import styled, { keyframes } from "styled-components";
+import { useLanguage } from "../../LanguageContext";
 
 const BardeNavigationpublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -531,31 +532,33 @@ export default function ExpertiseDetailPage({
   sections,
   children,
 }) {
+  const { language } = useLanguage();
+  const english = language === "en";
   return (
     <>
-      <Suspense fallback={<PageFallback role="status">Chargement…</PageFallback>}>
+      <Suspense fallback={<PageFallback role="status">{english ? "Loading…" : "Chargement…"}</PageFallback>}>
         <BardeNavigationpublic />
       </Suspense>
       <PageShell>
         <Hero>
           <HeroGrid>
             <HeroCopy>
-              <Breadcrumb aria-label="Fil d’Ariane">
-                <Link to="/">Accueil</Link>
+              <Breadcrumb aria-label={english ? "Breadcrumb" : "Fil d’Ariane"}>
+                <Link to="/">{english ? "Home" : "Accueil"}</Link>
                 <ChevronRight aria-hidden="true" size={14} />
-                <Link to="/nosexpertises">Nos expertises</Link>
+                <Link to="/nosexpertises">{english ? "Our expertise" : "Nos expertises"}</Link>
               </Breadcrumb>
               <Category>{category}</Category>
               <Title>{title}</Title>
               <Intro>{description}</Intro>
               <HeroActions>
                 <ContactButton to="/contact">
-                  Échanger avec le cabinet
+                  {english ? "Speak to the firm" : "Échanger avec le cabinet"}
                   <ArrowRight aria-hidden="true" size={17} />
                 </ContactButton>
                 <BackLink to="/nosexpertises">
                   <ArrowLeft aria-hidden="true" size={15} />
-                  Toutes les expertises
+                  {english ? "All areas of expertise" : "Toutes les expertises"}
                 </BackLink>
               </HeroActions>
             </HeroCopy>
@@ -565,7 +568,7 @@ export default function ExpertiseDetailPage({
                 <IconSeal>
                   <Icon aria-hidden="true" />
                 </IconSeal>
-                <span>Une approche juridique attentive et engagée</span>
+                <span>{english ? "A thoughtful and committed legal approach" : "Une approche juridique attentive et engagée"}</span>
               </ImageCaption>
             </ImageFrame>
           </HeroGrid>
@@ -573,20 +576,20 @@ export default function ExpertiseDetailPage({
         <Content>
           <ContentGrid>
             <Sidebar>
-              <SidebarLabel>Dans cette page</SidebarLabel>
-              <ChapterNav aria-label="Sommaire de la page">
+              <SidebarLabel>{english ? "On this page" : "Dans cette page"}</SidebarLabel>
+              <ChapterNav aria-label={english ? "Page contents" : "Sommaire de la page"}>
                 {sections.map((section, index) => (
                   <ChapterLink key={section.title} href={`#${toId(index)}`}>
                     {section.title}
                   </ChapterLink>
                 ))}
-                {children && <ChapterLink href="#expertise-reading">Ressources complémentaires</ChapterLink>}
+                {children && <ChapterLink href="#expertise-reading">{english ? "Further resources" : "Ressources complémentaires"}</ChapterLink>}
               </ChapterNav>
               <SidebarContact>
                 <BookOpen aria-hidden="true" size={20} />
-                <p>Chaque situation mérite une analyse adaptée à ses enjeux.</p>
+                <p>{english ? "Every situation deserves an analysis tailored to its particular issues." : "Chaque situation mérite une analyse adaptée à ses enjeux."}</p>
                 <Link to="/contact">
-                  Nous contacter
+                  {english ? "Contact us" : "Nous contacter"}
                   <ArrowRight aria-hidden="true" size={15} />
                 </Link>
               </SidebarContact>
@@ -610,11 +613,11 @@ export default function ExpertiseDetailPage({
                 <FurtherReading id="expertise-reading">
                   <h2>
                     <BookOpen aria-hidden="true" size={21} />
-                    Ressources complémentaires
+                    {english ? "Further resources" : "Ressources complémentaires"}
                   </h2>
                   <ResponsiveMedia>
                     <Suspense
-                      fallback={<PageFallback role="status">Chargement…</PageFallback>}
+                      fallback={<PageFallback role="status">{english ? "Loading…" : "Chargement…"}</PageFallback>}
                     >
                       {children}
                     </Suspense>

@@ -13,7 +13,8 @@ import {
   Play,
 } from "lucide-react";
 import styled, { css, keyframes } from "styled-components";
-import { expertiseAreas } from "./expertiseReaderContent";
+import { expertiseAreas, expertiseAreasEnglish } from "./expertiseReaderContent";
+import { useLanguage } from "../../LanguageContext";
 
 const AUTO_ADVANCE_STORAGE_KEY = "aod-expertise-auto-advance";
 
@@ -602,11 +603,14 @@ const FinishedMessage = styled.p`
 `;
 
 export default function ExpertiseReader() {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const areas = english ? expertiseAreasEnglish : expertiseAreas;
   const [searchParams, setSearchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(() => {
     const topicId = searchParams.get("expertise");
-    const index = expertiseAreas.findIndex((area) => area.id === topicId);
+    const index = areas.findIndex((area) => area.id === topicId);
 
     return index >= 0 ? index : 0;
   });
@@ -617,16 +621,16 @@ export default function ExpertiseReader() {
   const [preferenceStorageWarning, setPreferenceStorageWarning] =
     useState(false);
   const panelRef = useRef(null);
-  const activeArea = expertiseAreas[activeIndex];
-  const nextArea = expertiseAreas[activeIndex + 1];
+  const activeArea = areas[activeIndex];
+  const nextArea = areas[activeIndex + 1];
   const ActiveIcon = activeArea.Icon;
   const overallProgress = Math.round(
-    ((activeIndex + topicProgress / 100) / expertiseAreas.length) * 100
+    ((activeIndex + topicProgress / 100) / areas.length) * 100
   );
 
   const selectArea = useCallback(
     (index, { replace = false } = {}) => {
-      const selectedArea = expertiseAreas[index];
+      const selectedArea = areas[index];
 
       if (!selectedArea || index === activeIndex) {
         return;
@@ -635,7 +639,7 @@ export default function ExpertiseReader() {
       setActiveIndex(index);
       setSearchParams({ expertise: selectedArea.id }, { replace });
     },
-    [activeIndex, setSearchParams]
+    [activeIndex, areas, setSearchParams]
   );
 
   useEffect(() => {
@@ -671,7 +675,7 @@ export default function ExpertiseReader() {
       return undefined;
     }
 
-    const requestedIndex = expertiseAreas.findIndex(
+    const requestedIndex =     areas.findIndex(
       (area) => area.id === topicId
     );
 
@@ -687,7 +691,7 @@ export default function ExpertiseReader() {
     }
 
     return undefined;
-  }, [activeIndex, searchParams, setSearchParams]);
+  }, [activeIndex, areas, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!isAtEnd || !autoAdvanceEnabled || autoAdvancePaused || !nextArea) {
@@ -761,14 +765,14 @@ export default function ExpertiseReader() {
   };
 
   return (
-    <ReaderLayout aria-label="Lecteur des domaines d’expertise">
-      <Sidebar aria-label="Choisir une expertise">
+    <ReaderLayout aria-label={english ? "Expertise area reader" : "Lecteur des domaines d’expertise"}>
+    <Sidebar aria-label={english ? "Choose an area of expertise" : "Choisir une expertise"}>
         <SidebarHeader>
-          <span>Explorer les domaines</span>
-          <span>{String(expertiseAreas.length).padStart(2, "0")} sujets</span>
+          <span>{english ? "Explore the areas" : "Explorer les domaines"}</span>
+          <span>{String(areas.length).padStart(2, "0")} {english ? "topics" : "sujets"}</span>
         </SidebarHeader>
         <TopicList>
-          {expertiseAreas.map(({ id, title, Icon }, index) => {
+          {areas.map(({ id, title, Icon }, index) => {
             const isActive = index === activeIndex;
 
             return (
@@ -800,17 +804,17 @@ export default function ExpertiseReader() {
         <ProgressHeader>
           <ProgressMeta>
             <span>
-              Expertise {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(expertiseAreas.length).padStart(2, "0")}
+              {english ? "Area" : "Expertise"} {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(areas.length).padStart(2, "0")}
             </span>
             <AutoAdvanceToggle
               type="button"
               $enabled={autoAdvanceEnabled}
               aria-pressed={autoAdvanceEnabled}
-              aria-label={`Avance automatique ${
-                autoAdvanceEnabled ? "activée" : "désactivée"
-              }. Cliquer pour ${
-                autoAdvanceEnabled ? "désactiver" : "activer"
+              aria-label={`${english ? "Auto-advance" : "Avance automatique"} ${
+                autoAdvanceEnabled ? (english ? "on" : "activée") : (english ? "off" : "désactivée")
+              }. ${english ? "Click to turn it" : "Cliquer pour"} ${
+                autoAdvanceEnabled ? (english ? "off" : "désactiver") : (english ? "on" : "activer")
               }.`}
               onClick={handleAutoAdvanceToggle}
             >
@@ -820,31 +824,30 @@ export default function ExpertiseReader() {
                 <Play aria-hidden="true" size={14} />
               )}
               <span>
-                Auto {autoAdvanceEnabled ? "activée" : "désactivée"}
+                {english ? "Auto-advance" : "Auto"} {autoAdvanceEnabled ? (english ? "on" : "activée") : (english ? "off" : "désactivée")}
               </span>
             </AutoAdvanceToggle>
           </ProgressMeta>
           <ProgressDetails>
-            <span>{topicProgress}% de cette expertise</span>
-            <span>Parcours : {overallProgress}%</span>
+            <span>{topicProgress}% {english ? "of this area" : "de cette expertise"}</span>
+            <span>{english ? "Overall:" : "Parcours :"} {overallProgress}%</span>
             <span className="keyboard-hint">
-              Flèches ← et → pour naviguer dans le lecteur
+              {english ? "Use ← and → to navigate the reader" : "Flèches ← et → pour naviguer dans le lecteur"}
             </span>
           </ProgressDetails>
           <ProgressTrack
             role="progressbar"
-            aria-label="Progression du parcours des expertises"
+            aria-label={english ? "Progress through the expertise areas" : "Progression du parcours des expertises"}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={overallProgress}
-            aria-valuetext={`Expertise ${activeIndex + 1} sur ${expertiseAreas.length}, ${topicProgress} % de cette expertise`}
+            aria-valuetext={`${english ? "Area" : "Expertise"} ${activeIndex + 1} ${english ? "of" : "sur"} ${areas.length}, ${topicProgress}% ${english ? "of this area" : "de cette expertise"}`}
           >
             <ProgressValue $value={overallProgress} />
           </ProgressTrack>
           {preferenceStorageWarning && (
             <PreferenceNote role="status">
-              Le navigateur ne permet pas de mémoriser ce réglage. Il restera
-              actif uniquement pendant cette visite.
+              {english ? "Your browser cannot save this setting. It will remain active only for this visit." : "Le navigateur ne permet pas de mémoriser ce réglage. Il restera actif uniquement pendant cette visite."}
             </PreferenceNote>
           )}
         </ProgressHeader>
@@ -855,7 +858,7 @@ export default function ExpertiseReader() {
           ref={panelRef}
           tabIndex={0}
           role="region"
-          aria-label={`Lecture : ${activeArea.title}`}
+          aria-label={`${english ? "Reading:" : "Lecture :"} ${activeArea.title}`}
           aria-keyshortcuts="ArrowLeft ArrowRight"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -896,8 +899,10 @@ export default function ExpertiseReader() {
             ))}
 
             <Notice>
+              {english ? "These general pointers are not a substitute for an individual assessment based on the facts and applicable law." : <>
               Ces repères sont généraux et ne remplacent pas une analyse
               personnalisée selon les faits et le droit applicable.
+              </>}
             </Notice>
             <Actions>
               <PreviousButton
@@ -906,14 +911,14 @@ export default function ExpertiseReader() {
                 onClick={() => selectArea(activeIndex - 1)}
               >
                 <ArrowLeft aria-hidden="true" size={17} />
-                Précédent
+                {english ? "Previous" : "Précédent"}
               </PreviousButton>
               <ActionLink to={activeArea.path}>
-                Découvrir la page complète
+                {english ? "Explore the full page" : "Découvrir la page complète"}
                 <ArrowUpRight aria-hidden="true" size={17} />
               </ActionLink>
               <ContactLink to="/contact">
-                Parler au cabinet
+                {english ? "Speak to the firm" : "Parler au cabinet"}
                 <MessageCircle aria-hidden="true" size={17} />
               </ContactLink>
               {nextArea && (
@@ -921,16 +926,16 @@ export default function ExpertiseReader() {
                   type="button"
                   onClick={() => selectArea(activeIndex + 1)}
                 >
-                  Suivant : {nextArea.title}
+                  {english ? "Next:" : "Suivant :"} {nextArea.title}
                   <ArrowRight aria-hidden="true" size={17} />
                 </NextButton>
               )}
             </Actions>
             {!nextArea && (
               <FinishedMessage>
-                Vous avez parcouru les domaines présentés. Vous pouvez
+                {english ? "You have explored the areas presented. You can select another topic from the list or contact the firm about your situation." : <>Vous avez parcouru les domaines présentés. Vous pouvez
                 sélectionner un autre sujet dans la liste ou contacter le
-                cabinet pour votre situation.
+                cabinet pour votre situation.</>}
               </FinishedMessage>
             )}
           </ArticleBody>
@@ -950,13 +955,13 @@ export default function ExpertiseReader() {
                   size={16}
                   style={{ verticalAlign: "text-bottom", marginRight: "0.4rem" }}
                 />
-                Fin de lecture — le domaine suivant s’ouvre automatiquement.
+                {english ? "End of section — the next area will open automatically." : "Fin de lecture — le domaine suivant s’ouvre automatiquement."}
               </span>
               <button
                 type="button"
                 onClick={() => setAutoAdvancePaused(true)}
               >
-                Rester ici
+                {english ? "Stay here" : "Rester ici"}
               </button>
             </AutoAdvanceNotice>
           )}
@@ -975,10 +980,10 @@ export default function ExpertiseReader() {
                         marginRight: "0.4rem",
                       }}
                     />
-                    Avance en pause.
+                    {english ? "Auto-advance paused." : "Avance en pause."}
                   </>
                 ) : (
-                  <>Avance automatique désactivée.</>
+                  <>{english ? "Auto-advance is off." : "Avance automatique désactivée."}</>
                 )}
               </span>
               <button
@@ -992,8 +997,8 @@ export default function ExpertiseReader() {
                 }}
               >
                 {autoAdvancePaused && autoAdvanceEnabled
-                  ? "Reprendre"
-                  : "Sujet suivant"}
+                  ? (english ? "Resume" : "Reprendre")
+                  : (english ? "Next topic" : "Sujet suivant")}
                 <ChevronRight aria-hidden="true" size={16} />
               </button>
             </AutoAdvanceNotice>

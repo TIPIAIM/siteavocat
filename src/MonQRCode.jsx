@@ -2,6 +2,7 @@ import  { useRef } from "react";
 import QRCode from "react-qr-code";
 import styled from "styled-components";
 import { toPng } from "html-to-image";
+import { useLanguage } from "./LanguageContext";
 
 // -------------------- Styles -------------------------
 const QRContainer = styled.div`
@@ -61,6 +62,8 @@ const ScanText = styled.p`
 
 // -------------------- Composant -------------------------
 const MonQRCode = () => {
+  const { language } = useLanguage();
+  const en = language === "en";
   const ref = useRef();
 
   const handleDownload = () => {
@@ -72,7 +75,11 @@ const MonQRCode = () => {
         link.click();
       })
       .catch((err) => {
-        alert("Impossible de télécharger le QR code.");
+        alert(
+          en
+            ? "Unable to download the QR code."
+            : "Impossible de télécharger le QR code."
+        );
         console.error(err);
       });
   };
@@ -96,12 +103,17 @@ const MonQRCode = () => {
             ]}
           />
           {/* Remplace le chemin du logo ici */}
-          <Logo src="/CaptureAOD.avif" alt="Logo" />
+          <Logo
+            src="/CaptureAOD.avif"
+            alt={en ? "AOD Avocats logo" : "Logo"}
+          />
         </QRContainer>
       </div>
-      <ScanText>Scannez-moi pour accéder au site !</ScanText>
+      <ScanText>
+        {en ? "Scan to visit our website!" : "Scannez-moi pour accéder au site !"}
+      </ScanText>
       <DownloadBtn onClick={handleDownload}>
-        Télécharger le QR code
+        {en ? "Download QR code" : "Télécharger le QR code"}
       </DownloadBtn>
     </div>
   );

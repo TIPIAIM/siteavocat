@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { useLanguage } from "../../../LanguageContext";
 
 const PublicationMeta = styled.p`
   color: var(--aod-muted) !important;
@@ -22,6 +23,77 @@ const ResourceCard = styled.div`
 `;
 
 export default function ArticleDroitSocial() {
+  const { language } = useLanguage();
+  if (language === "en") {
+    return (
+      <>
+        <section id="reglement-interieur">
+          <h2>Commentary on Article 211.10 of the Labour Code</h2>
+          <PublicationMeta>
+            9 April 2025: Paul Lamah, legal adviser at AOD-AVOCATS
+          </PublicationMeta>
+          <p><strong>The article provides that:</strong></p>
+          <blockquote>
+            “The adoption of workplace rules is mandatory in all businesses and
+            establishments that regularly employ at least twenty-five
+            employees.”
+          </blockquote>
+          <p>
+            This provision prompts consideration of the need for, the issues
+            surrounding and the practical arrangements for introducing
+            workplace rules in Guinean businesses, particularly in relation to
+            workers’ rights and employers’ obligations.
+          </p>
+          <p>
+            <strong>The obligation to draw up workplace rules</strong> is
+            intended to regulate working relationships within businesses by
+            providing a clear legal framework for managing relations between
+            employers and employees.
+          </p>
+          <p>
+            As an internal contractual document, workplace rules play a
+            fundamental role in setting out:
+          </p>
+          <ul>
+            <li>Disciplinary rules</li>
+            <li>Safety standards</li>
+            <li>Hygiene requirements</li>
+            <li>Discipline within the business</li>
+          </ul>
+          <p>
+            This requirement also sets a threshold: it applies only to
+            businesses that regularly employ at least 25 employees.
+          </p>
+          <p>
+            This is justified because managing working relationships becomes
+            more complex in larger businesses and requires a formal framework
+            to:
+          </p>
+          <ul>
+            <li>Prevent disputes</li>
+            <li>Organise discipline</li>
+            <li>Ensure consistent practices</li>
+          </ul>
+          <p>
+            The aim is therefore to <strong>protect employees’ rights</strong>{" "}
+            while ensuring the smooth running of the business.
+          </p>
+        </section>
+
+        <section id="complementary-articles">
+          <h2>Further reading</h2>
+          <ResourceCard>
+            <h3>The latest reforms to contract law</h3>
+            <p>
+              An overview of recent changes to contract law and their
+              implications for businesses.
+            </p>
+            <PublicationMeta>15 March 2024</PublicationMeta>
+          </ResourceCard>
+        </section>
+      </>
+    );
+  }
   return (
     <>
       <section id="reglement-interieur">

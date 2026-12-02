@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import styled from "styled-components";
 import ExpertiseReader from "./ExpertiseReader";
+import { useLanguage } from "../../LanguageContext";
 
 const BardeNavigationpublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -163,6 +164,8 @@ const HeroNote = styled.aside`
 `;
 
 export default function Nosexpertise() {
+  const { language } = useLanguage();
+  const english = language === "en";
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -178,19 +181,18 @@ export default function Nosexpertise() {
           }}
         >
           <div>
-            <span className="aod-eyebrow">Domaines d’intervention</span>
-            <h1>Des repères pour mieux orienter vos démarches</h1>
+            <span className="aod-eyebrow">{english ? "Areas of practice" : "Domaines d’intervention"}</span>
+            <h1>{english ? "Guidance to help you plan your next steps" : "Des repères pour mieux orienter vos démarches"}</h1>
             <p>
-              Du droit des affaires au droit de la famille, parcourez les
+              {english ? "Explore the firm’s areas of practice, from business law to family law, and review key topics before opening the detailed pages." : <>Du droit des affaires au droit de la famille, parcourez les
               domaines du cabinet et consultez les principaux sujets avant
-              d’accéder aux fiches détaillées.
+              d’accéder aux fiches détaillées.</>}
             </p>
           </div>
           <HeroNote>
-            <strong>Commencez par votre domaine</strong>
+            <strong>{english ? "Start with your area" : "Commencez par votre domaine"}</strong>
             <span>
-              Choisissez un sujet pour parcourir ses repères, puis consultez
-              la page détaillée ou contactez le cabinet.
+              {english ? "Choose a topic to explore the key points, then visit the detailed page or contact the firm." : "Choisissez un sujet pour parcourir ses repères, puis consultez la page détaillée ou contactez le cabinet."}
             </span>
           </HeroNote>
         </Hero>

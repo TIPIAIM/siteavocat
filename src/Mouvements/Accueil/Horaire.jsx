@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Clock, HandCoins, Info, Scale } from "lucide-react";
 import styled from "styled-components";
+import { useLanguage } from "../../LanguageContext";
 
 const Container = styled.section`
   position: relative;
@@ -146,48 +147,56 @@ const CardDescription = styled.p`
 const feeOptions = [
   {
     title: "Au temps passé",
+    titleEn: "Hourly rate",
     description:
       "Un taux horaire est convenu au début de la mission. Le montant final dépend du temps consacré au dossier.",
+    descriptionEn: "An hourly rate is agreed at the outset of the engagement. The final amount depends on the time spent on the matter.",
     icon: Clock,
   },
   {
     title: "Au forfait",
+    titleEn: "Fixed fee",
     description:
       "Pour une prestation définie, un montant global peut être fixé à l’avance. Toute intervention supplémentaire est discutée avec le client.",
+    descriptionEn: "A fixed fee may be agreed for a defined service. Any additional work is discussed with the client.",
     icon: Scale,
   },
   {
     title: "Une part liée au résultat",
+    titleEn: "A results-based element",
     description:
       "Elle peut compléter un honoraire de base si les règles applicables le permettent et si une convention préalable le prévoit.",
+    descriptionEn: "This may supplement a base fee where permitted by applicable rules and provided for in a prior fee agreement.",
     icon: HandCoins,
   },
   {
     title: "Frais de procédure",
+    titleEn: "Legal costs",
     description:
       "Les dépens et les frais liés à l’intervention d’autres professionnels peuvent s’ajouter aux honoraires.",
+    descriptionEn: "Court costs and fees for other professionals may be additional to the legal fees.",
     icon: Info,
   },
 ];
 
 export default function Horaire() {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
 
   return (
     <Container aria-labelledby="fees-title">
       <Content>
         <Header>
-          <Kicker>Transparence des honoraires</Kicker>
-          <Title id="fees-title">Des honoraires définis avec vous</Title>
+          <Kicker>{t("Transparence des honoraires", "Transparent fees")}</Kicker>
+          <Title id="fees-title">{t("Des honoraires définis avec vous", "Fees agreed with you")}</Title>
           <Description>
-            Le montant et le mode de rémunération sont discutés avec vous avant
-            le début de la mission. Les frais liés à la procédure peuvent être
-            distincts des honoraires.
+            {t("Le montant et le mode de rémunération sont discutés avec vous avant le début de la mission. Les frais liés à la procédure peuvent être distincts des honoraires.", "The amount and basis of remuneration are discussed with you before the engagement begins. Costs associated with proceedings may be separate from legal fees.")}
           </Description>
         </Header>
 
         <Grid>
-          {feeOptions.map(({ title, description, icon: Icon }, index) => (
+          {feeOptions.map(({ title, titleEn, description, descriptionEn, icon: Icon }, index) => (
             <Card
               as={motion.article}
               key={title}
@@ -201,9 +210,9 @@ export default function Horaire() {
             >
               <CardTitle>
                 <Icon size={20} aria-hidden="true" />
-                <span>{title}</span>
+                <span>{language === "en" ? titleEn : title}</span>
               </CardTitle>
-              <CardDescription>{description}</CardDescription>
+              <CardDescription>{language === "en" ? descriptionEn : description}</CardDescription>
             </Card>
           ))}
         </Grid>

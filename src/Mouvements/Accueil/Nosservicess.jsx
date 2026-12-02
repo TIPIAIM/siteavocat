@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 
 const Container = styled.section`
   position: relative;
@@ -147,53 +148,73 @@ const CardDescription = styled.p`
 const services = [
   {
     title: "Contrats",
+    titleEn: "Contracts",
     description:
       "Relecture, rédaction et négociation de contrats pour clarifier les engagements, répartir les risques et prévenir les différends.",
+    descriptionEn:
+      "Reviewing, drafting and negotiating contracts to clarify obligations, allocate risks and prevent disputes.",
     image: images.maitre4,
   },
   {
     title: "Droit pénal",
+    titleEn: "Criminal law",
     description:
       "Assistance et représentation dans les procédures pénales, avec une attention portée aux droits de la personne et au respect de la procédure.",
+    descriptionEn:
+      "Assistance and representation in criminal proceedings, with careful attention to individual rights and due process.",
     image: images.affaire,
   },
   {
     title: "Droit des affaires",
+    titleEn: "Business law",
     description:
       "Accompagnement des entreprises lors de leur création, dans la rédaction et la négociation des contrats et dans la gestion des litiges commerciaux.",
+    descriptionEn:
+      "Supporting businesses with their formation, contract drafting and negotiation, and the management of commercial disputes.",
     image: images.moe0384,
   },
   {
     title: "Droit du travail et sécurité sociale",
+    titleEn: "Labour and social security law",
     description:
       "Conseil aux employeurs et aux salariés sur leurs relations de travail, la conformité de leurs pratiques et la résolution de différends.",
+    descriptionEn:
+      "Advising employers and employees on employment relationships, compliance and dispute resolution.",
     image: images.securitesocial,
   },
   {
     title: "Droit minier et environnement",
+    titleEn: "Mining and environmental law",
     description:
       "Accompagnement sur les autorisations, les contrats et les obligations réglementaires liés aux activités minières et aux enjeux environnementaux.",
+    descriptionEn:
+      "Support with permits, contracts and regulatory obligations relating to mining activities and environmental matters.",
     image: images.mine,
   },
   {
     title: "Droit fiscal",
+    titleEn: "Tax law",
     description:
       "Conseil sur les obligations fiscales, assistance lors d’un contrôle ou d’un redressement et accompagnement dans la contestation d’une imposition.",
+    descriptionEn:
+      "Advice on tax obligations, assistance during audits or reassessments, and support in challenging tax assessments.",
     image: images.confience,
   },
 ];
 
-const Nosservicess = () => (
+const Nosservicess = () => {
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
+
+  return (
   <Container>
     <SectionIntro>
-      <span className="aod-eyebrow">Notre champ d’action</span>
+      <span className="aod-eyebrow">{t("Notre champ d’action", "Our areas of practice")}</span>
       <Title style={{ marginTop: "1rem" }}>
-        Six domaines d’intervention
+        {t("Six domaines d’intervention", "Six areas of practice")}
       </Title>
       <Description>
-        Du contrat au droit pénal, du travail à la fiscalité : ouvrez une
-        rubrique pour découvrir les domaines dans lesquels le cabinet
-        intervient.
+        {t("Du contrat au droit pénal, du travail à la fiscalité : ouvrez une rubrique pour découvrir les domaines dans lesquels le cabinet intervient.", "From contracts and criminal law to labour law and taxation: open a section to explore the areas in which the firm practises.")}
       </Description>
     </SectionIntro>
     <Grid>
@@ -207,12 +228,15 @@ const Nosservicess = () => (
             width="480"
             height="240"
           />
-          <CardTitle>{service.title}</CardTitle>
-          <CardDescription>{service.description.trim()}</CardDescription>
+          <CardTitle>{language === "en" ? service.titleEn : service.title}</CardTitle>
+          <CardDescription>
+            {(language === "en" ? service.descriptionEn : service.description).trim()}
+          </CardDescription>
         </Card>
       ))}
     </Grid>
   </Container>
-);
+  );
+};
 
 export default React.memo(Nosservicess);

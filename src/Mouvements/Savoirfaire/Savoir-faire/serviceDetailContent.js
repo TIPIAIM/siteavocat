@@ -55,3 +55,53 @@ export const corePracticeFeatures = [
     alt: "Échange confidentiel entre un avocat et un client",
   },
 ];
+
+export const corePracticeFeaturesEnglish = [
+  {
+    title: "In-depth strategic analysis",
+    description: "Our team reviews legal documents, including contracts, articles of association, partnership agreements and internal policies. This analysis identifies areas requiring attention and risks to consider.",
+    image: images.jurid1,
+    alt: "Legal documents being reviewed as part of an analysis",
+  },
+  {
+    title: "Multidisciplinary expertise",
+    description: "The firm works across several areas of law, including business, employment, tax and commercial law, to clarify the legal issues relevant to your circumstances.",
+    image: images.affaire,
+    alt: "Professional discussion about a legal matter",
+  },
+  {
+    title: "Compliance and changing rules",
+    description: "Applicable rules may change. Reviewing your practices and documents helps identify matters that may need updating or further analysis.",
+    image: images.conf,
+    alt: "Reviewing documents relating to compliance",
+  },
+  {
+    title: "Risk prevention",
+    description: "An early assessment helps identify potential difficulties and consider appropriate measures to protect your organisation’s interests.",
+    image: images.prev,
+    alt: "Preparing a risk-prevention strategy",
+  },
+  {
+    title: "Support tailored to your circumstances",
+    description: "Depending on your needs, the firm can assist with reviewing contracts, negotiating clauses or considering legal solutions.",
+    image: images.evol,
+    alt: "Support in considering legal solutions",
+  },
+  {
+    title: "Practical objectives for your organisation",
+    description: "Support is intended, in particular, to:",
+    items: [
+      "Identify risks arising from business activities more effectively.",
+      "Clarify obligations and internal procedures.",
+      "Facilitate discussions with business partners.",
+    ],
+    image: images.sttis,
+    alt: "Organisation and monitoring of legal procedures",
+  },
+  {
+    title: "A relationship built on trust",
+    description: "Transparency, discretion and attentive listening guide the handling of every matter.",
+    image: images.jurid,
+    alt: "Confidential discussion between a solicitor and a client",
+  },
+];

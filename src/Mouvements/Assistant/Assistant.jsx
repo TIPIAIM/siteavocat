@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { images } from "../../assets/images"; // Importation des images
+import { useLanguage } from "../../LanguageContext";
 
 const BardeNavigationpublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -138,6 +139,52 @@ const answers = {
   20: "Protections possibles :\n- Brevet (20 ans)\n- Certificat d'utilité (6 ans)\n- Secret industriel\n- Enveloppe Soleau",
   // Ajoute des réponses pour les autres questions en suivant ce modèle.
    
+};
+
+const englishQuestions = {
+  1: "How can I protect a trade mark?",
+  2: "Setting up a company step by step",
+  3: "Dismissal procedure",
+  4: "Shareholders’ rights",
+  5: "Managing company taxes",
+  6: "Drafting an employment contract",
+  7: "Protecting personal data under the GDPR",
+  8: "Resolving a commercial dispute",
+  9: "Intellectual property law",
+  10: "A director’s social security status",
+  11: "Annual accounting obligations",
+  12: "Transfer of shares",
+  13: "Writing a business plan",
+  14: "Non-compete clause",
+  15: "Employing a foreign national",
+  16: "Directors’ civil liability",
+  17: "Setting up a SASU",
+  18: "Mutual termination agreement",
+  19: "VAT return",
+  20: "Protecting inventions",
+};
+
+const englishAnswers = {
+  1: "To protect a trade mark, file an application with the INPI. Protection lasts for 10 years and may be renewed.",
+  2: "1. Choose the legal form\n2. Draft the articles of association\n3. Register the company\n4. Open a bank account",
+  3: "A dismissal must follow a strict procedure: a preliminary meeting, written notice and compliance with the notice periods.",
+  4: "Shareholders are entitled to vote, receive dividends and obtain information. Their obligations depend on the articles of association.",
+  5: "Companies are subject to corporation tax (IS) at 25% or income tax (IR), depending on the chosen status.",
+  6: "An employment contract should include:\n- The parties’ identities\n- The position\n- Remuneration\n- Working hours\n- The applicable collective agreement\n- The probationary period",
+  7: "GDPR obligations include:\n1. A record of processing activities\n2. Explicit consent\n3. The right to erasure\n4. Notification of data breaches\n5. A data protection officer (DPO), where required",
+  8: "Recommended procedure:\n- Formal notice\n- Mediation\n- Arbitration\n- Court proceedings (Commercial Court)",
+  9: "Protect your creations through:\n- Patents (inventions)\n- Copyright (works)\n- Trade marks (distinctive signs)\n- Designs",
+  10: "Possible options:\n- Self-employed worker (TNS)\n- Employee-equivalent status\n- A combination of salary and dividends\nSocial security contributions vary according to the applicable scheme.",
+  11: "Obligations include:\n- Annual balance sheet\n- Profit and loss account\n- Accounting notes\n- Filing with the registry\n- An audit if thresholds are exceeded",
+  12: "Key steps:\n- Approval at a general meeting\n- Shareholders’ agreement\n- Filing with the register\n- Publication of a notice\n- Pre-emption rights",
+  13: "Typical structure:\n1. Executive summary\n2. Market research\n3. Marketing strategy\n4. Operating plan\n5. Financial forecasts",
+  14: "Requirements for validity:\n- Limited duration\n- Geographical scope\n- Specific sector\n- Financial compensation",
+  15: "Procedure:\n- Work authorisation\n- Contract in French\n- Long-stay visa\n- URSSAF declaration\n- Compliance with the collective agreement",
+  16: "Potential grounds and obligations:\n- Criminal liability\n- Mismanagement\n- Misuse of company assets\n- Duty of vigilance\n- Professional indemnity insurance is recommended",
+  17: "Set-up in five steps:\n1. Draft the articles of association\n2. Deposit the share capital\n3. Publish a legal notice (JAL)\n4. Register with the Trade and Companies Register (RCS)\n5. Obtain the electronic Kbis extract",
+  18: "Requirements:\n- Mutual agreement\n- Statutory compensation\n- Withdrawal period\n- Approval by the DIRECCTE\n- Possible eligibility for unemployment benefits",
+  19: "Frequency:\n- Monthly (turnover above €4 million)\n- Quarterly\n- Annually\nSubmit the return using form CA3.",
+  20: "Possible protections:\n- Patent (20 years)\n- Utility certificate (6 years)\n- Trade secret\n- Soleau envelope",
 };
 
 const fadeIn = keyframes`
@@ -654,6 +701,8 @@ const ContentWrapper = styled.div`
   padding: 0.6rem;
 `;
 const Assistant = () => {
+  const { language } = useLanguage();
+  const en = language === "en";
   const [selectedQuestion, setSelectedQuestion] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -664,7 +713,8 @@ const Assistant = () => {
   // Ajoutez cet useEffect pour gérer l'animation
   useEffect(() => {
     if (selectedQuestion && showResponse) {
-      const answer = answers[selectedQuestion.id] || "";
+      const answer =
+        (en ? englishAnswers : answers)[selectedQuestion.id] || "";
       let currentText = "";
       let i = 0;
 
@@ -680,7 +730,10 @@ const Assistant = () => {
 
       return () => clearInterval(typingInterval);
     }
-  }, [selectedQuestion, showResponse]);
+  }, [selectedQuestion, showResponse, en]);
+
+  const questionText = (question) =>
+    en ? englishQuestions[question.id] : question.question;
 
   const handleQuestionClick = (question) => {
     setSelectedQuestion(question);
@@ -689,7 +742,7 @@ const Assistant = () => {
   };
 
   const filteredQuestions = questions.filter((q) =>
-    q.question.toLowerCase().includes(searchTerm.toLowerCase())
+    questionText(q).toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleCloseModal = () => {
@@ -700,18 +753,39 @@ const Assistant = () => {
   return (
     <ProfessionalContainer>
       <Helmet>
-        <title>Assistance AOD-Avocats</title>
-        <meta name="description" content="Posez votre question" />
+        <title>{en ? "AOD Avocats assistance" : "Assistance AOD-Avocats"}</title>
+        <meta
+          name="description"
+          content={en ? "Ask your question" : "Posez votre question"}
+        />
         <meta
           name="keywords"
-          content="juridique, entreprise, droit,assistance, comptabilité"
+          content={
+            en
+              ? "legal, business, law, assistance, accounting"
+              : "juridique, entreprise, droit,assistance, comptabilité"
+          }
         />
         <meta name="TIPTAMCode" content="TIPTAMCode" />
       </Helmet>
       <BardeNavigationpublic />
       <FloatingToggle
         $isOpen={isSidebarOpen}
+        role="button"
+        aria-label={
+          isSidebarOpen
+            ? en ? "Close legal assistance" : "Fermer l’assistance juridique"
+            : en ? "Open legal assistance" : "Ouvrir l’assistance juridique"
+        }
+        aria-expanded={isSidebarOpen}
+        tabIndex={0}
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setIsSidebarOpen((open) => !open);
+          }
+        }}
       >
         {isSidebarOpen ? <Scale /> : <HandshakeIcon />}
       </FloatingToggle>
@@ -728,7 +802,10 @@ const Assistant = () => {
             <Search />
             <input
               type="text"
-              placeholder="Rechercher une question..."
+              placeholder={
+                en ? "Search for a question..." : "Rechercher une question..."
+              }
+              aria-label={en ? "Search questions" : "Rechercher des questions"}
               onChange={(e) => setSearchTerm(e.target.value)}
               value={searchTerm}
             />
@@ -744,16 +821,25 @@ const Assistant = () => {
                   <div>
                     {q.category === "juridique" ? <Scale /> : <Building2 />}
                   </div>
-                  <h3>{q.question}</h3>
-                  <p className="category">{q.category.toUpperCase()}</p>
+                  <h3>{questionText(q)}</h3>
+                  <p className="category">
+                    {en
+                      ? q.category === "juridique" ? "LEGAL" : "BUSINESS"
+                      : q.category.toUpperCase()}
+                  </p>
                 </QuestionCard>
               ))
             ) : (
               <NoResultsMessage>
-                <p>Désolé, nous n`avons pas de réponse pour cette recherche.</p>
+                <p>
+                  {en
+                    ? "Sorry, we could not find an answer for this search."
+                    : "Désolé, nous n`avons pas de réponse pour cette recherche."}
+                </p>
                 <span>
-                  Veuillez essayer avec d`autres termes ou choisir une question
-                  dans notre liste.
+                  {en
+                    ? "Please try different search terms or choose a question from our list."
+                    : <>Veuillez essayer avec d`autres termes ou choisir une question dans notre liste.</>}
                 </span>
               </NoResultsMessage>
             )}
@@ -763,16 +849,18 @@ const Assistant = () => {
       {!isSidebarOpen && (
         <ClosedStateContent>
           <div className="welcome-message">
-            <h1>Expertise Juridique sur Mesure</h1>
+            <h1>{en ? "Tailored legal expertise" : "Expertise Juridique sur Mesure"}</h1>
             <hr/>  <p>
-              Vous avez des questions ? <br/> Accédez à notre intelligence juridique en un clic
+              {en
+                ? <>Have a question? <br /> Access our legal expertise with one click.</>
+                : <>Vous avez des questions ? <br/> Accédez à notre intelligence juridique en un clic</>}
             </p>
             <button
               className="cta-button"
               onClick={() => setIsSidebarOpen(true)}
             >
               <HandshakeIcon />
-              Ouvrir l`Assistant
+              {en ? "Open the assistant" : "Ouvrir l`Assistant"}
             </button>
           </div>
         </ClosedStateContent>
@@ -780,10 +868,21 @@ const Assistant = () => {
 
       {showResponse && (
    <ModalOverlay onClick={handleCloseModal}>
-      <ModalContent onClick={(e) => e.stopPropagation()}>
+      <ModalContent
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="assistant-answer-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <ModalHeader>
-          <h3>{selectedQuestion?.question}</h3>
-          <button onClick={handleCloseModal}>
+          <h3 id="assistant-answer-title">
+            {selectedQuestion && questionText(selectedQuestion)}
+          </h3>
+          <button
+            type="button"
+            onClick={handleCloseModal}
+            aria-label={en ? "Close answer" : "Fermer la réponse"}
+          >
             <X size={20} />
           </button>
         </ModalHeader>

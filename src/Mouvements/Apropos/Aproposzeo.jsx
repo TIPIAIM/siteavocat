@@ -8,6 +8,7 @@ import {
   LockKeyhole,
   Scale,
 } from "lucide-react";
+import { useLanguage } from "../../LanguageContext";
 
 const Container = styled.section`
   padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
@@ -129,61 +130,74 @@ const ValueNumber = styled.span`
 const values = [
   {
     title: "Loyauté et franchise",
+    titleEn: "Loyalty and candour",
     icon: Handshake,
     description:
       "Nous travaillons avec transparence pour proposer à nos clients des solutions adaptées à leurs besoins et à leur situation.",
+    descriptionEn: "We work transparently to offer our clients solutions suited to their needs and circumstances.",
   },
   {
     title: "Conseil indépendant",
+    titleEn: "Independent advice",
     icon: Compass,
     description:
       "Nous apportons une valeur ajoutée à chaque dossier en conseillant nos clients avec indépendance, objectivité et rigueur.",
+    descriptionEn: "We add value to every matter by advising our clients independently, objectively and diligently.",
   },
   {
     title: "Éthique et intégrité",
+    titleEn: "Ethics and integrity",
     icon: Scale,
     description:
       "Notre pratique s’inscrit dans le respect des règles déontologiques et des lois applicables.",
+    descriptionEn: "Our practice is guided by professional conduct rules and applicable law.",
   },
   {
     title: "Exigence professionnelle",
+    titleEn: "Professional excellence",
     icon: BookOpenCheck,
     description:
       "Nous entretenons et développons nos compétences afin d’accompagner nos clients avec sérieux et professionnalisme.",
+    descriptionEn: "We maintain and develop our expertise to support our clients with care and professionalism.",
   },
   {
     title: "Accompagnement personnalisé",
+    titleEn: "Personalised support",
     icon: HeartHandshake,
     description:
       "Nous privilégions une approche adaptée aux préoccupations et aux objectifs propres à chaque client.",
+    descriptionEn: "We favour an approach tailored to each client’s particular concerns and objectives.",
   },
   {
     title: "Confidentialité",
+    titleEn: "Confidentiality",
     icon: LockKeyhole,
     description:
       "Nous accordons une attention particulière à la discrétion et au respect du secret professionnel dans le traitement des dossiers.",
+    descriptionEn: "We take particular care to maintain discretion and professional secrecy when handling matters.",
   },
 ];
 
 export default function Aproposzeo() {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
 
   return (
     <Container id="engagements" aria-labelledby="about-values-title">
       <Heading>
         <div>
-          <span className="aod-eyebrow">Nos engagements</span>
+          <span className="aod-eyebrow">{t("Nos engagements", "Our commitments")}</span>
           <h2 id="about-values-title" className="aod-section-title">
-            Les principes qui guident chaque dossier.
+            {t("Les principes qui guident chaque dossier.", "The principles guiding every matter.")}
           </h2>
         </div>
         <p>
-          Ils structurent notre manière d’écouter, de conseiller et d’agir,
-          avec dignité, indépendance et probité.
+          {t("Ils structurent notre manière d’écouter, de conseiller et d’agir, avec dignité, indépendance et probité.", "They shape how we listen, advise and act, with dignity, independence and integrity.")}
         </p>
       </Heading>
       <Grid>
-        {values.map(({ title, description, icon: Icon }, index) => (
+        {values.map(({ title, titleEn, description, descriptionEn, icon: Icon }, index) => (
           <Card
             key={title}
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -200,8 +214,8 @@ export default function Aproposzeo() {
               </ValueIcon>
               <ValueNumber>{String(index + 1).padStart(2, "0")}</ValueNumber>
             </CardTop>
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <h3>{language === "en" ? titleEn : title}</h3>
+            <p>{language === "en" ? descriptionEn : description}</p>
           </Card>
         ))}
       </Grid>

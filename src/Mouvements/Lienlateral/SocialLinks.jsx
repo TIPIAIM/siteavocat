@@ -1,12 +1,15 @@
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { MdMessage } from "react-icons/md";
+import { useLanguage } from "../../LanguageContext";
 
 export default function SocialLinks() {
+  const { language } = useLanguage();
   //pour les quatitre lien gauche
   const links = [
     {
       //child es la proprio enfant qui sera un jsx il ya plusieur maniere
       id: 1,
+      label: language === "en" ? "Instagram" : "Instagram",
       child: (
         <>
           <FaInstagram size={25} />
@@ -18,6 +21,7 @@ export default function SocialLinks() {
     {
       //child es la proprio enfant qui sera un jsx il ya plusieur maniere
       id: 2,
+      label: language === "en" ? "Facebook" : "Facebook",
       child: (
         <>
           <FaFacebook size={25} />
@@ -28,6 +32,7 @@ export default function SocialLinks() {
     {
       //child es la proprio enfant qui sera un jsx il ya plusieur maniere
       id: 3,
+      label: language === "en" ? "Email the firm" : "Écrire au cabinet",
       child: (
         <>
           <MdMessage size={25} />
@@ -39,7 +44,7 @@ export default function SocialLinks() {
   return (
     <div className=" hidden lg:flex flex-col top-[40%] left-0 fixed">
       <ul>
-        {links.map(({ id, child, href, style, download }) => (
+        {links.map(({ id, child, href, style, download, label }) => (
           <li
             key={id}
             className={
@@ -50,6 +55,7 @@ export default function SocialLinks() {
           >
             <a
               href={href}
+              aria-label={label}
               className="flex justify-between items-center w-full text-cyan-600 font-bold hover:text-cyan-500 hover:underline transition-all duration-200"
               download={download}
               target="_blank"

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 //import Fond from "./Petitecranzero";
 import { images } from '../../assets/images'// Import des images depuis le fichier images.js
 import { lazy } from "react";
+import { useLanguage } from "../../LanguageContext";
 
 // Chargement paresseux des composants
 const Fond = lazy(() => import("./Petitecranzero"));
@@ -94,6 +95,8 @@ const AdditionalSection = styled.div`
 `;
 
 const Composantdeux = () => {
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
   return (
     <Container>
       {/* Overlay */}
@@ -104,7 +107,7 @@ const Composantdeux = () => {
         {/* Image ou contenu à gauche */}
         <motion.img
           src={images.affaire} // Remplacez par votre URL d'image
-          alt="ffàire"
+          alt={t("ffàire", "Business law")}
           style={{
             borderRadius: "50%",
             boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.2)",
@@ -124,11 +127,10 @@ const Composantdeux = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Nos prestations
+            {t("Nos prestations", "Our services")}
           </motion.h3>
           <p className="  text-center">
-            Notre cabinet d’avocats est spécialisé dans les services juridiques
-            complets et de haute qualité à nos clients...
+            {t("Notre cabinet d’avocats est spécialisé dans les services juridiques complets et de haute qualité à nos clients...", "Our law firm provides clients with comprehensive, high-quality legal services...")}
           </p>
         </RightContainer>
       </TopSection>

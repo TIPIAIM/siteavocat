@@ -15,7 +15,7 @@ import {
   Phone,
   ArrowUpRight,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { images } from "../../assets/images";
 
 import { colors } from "../../Styles/colors";
@@ -28,9 +28,12 @@ import {
   TEAM_PAGE_IMAGE,
   TEAM_PAGE_PATH,
   TEAM_PAGE_TITLE,
+  TEAM_PAGE_TITLE_EN,
+  TEAM_PAGE_DESCRIPTION_EN,
   TEAM_PUBLIC_CONTACT,
   TEAM_SITE_URL,
 } from "./teamData";
+import { useLanguage } from "../../LanguageContext";
 
 /* =========================================================
    UTILS
@@ -64,7 +67,22 @@ function slugify(input = "") {
 ========================================================= */
 export default function EquipeCabinetPage() {
   const reduceMotion = useReducedMotion();
-  const navigate = useNavigate();
+  const { language } = useLanguage();
+  const english = language === "en";
+  const t = (fr, en) => (english ? en : fr);
+  const memberRole = (member) => (english ? member.roleEn || member.role : member.role);
+  const memberTitle = (member) => (english ? member.titleEn || member.title : member.title);
+  const memberAreas = (member) => (english ? member.practiceAreasEn || member.practiceAreas || [] : member.practiceAreas || []);
+  const memberLanguages = (member) => (english ? member.languagesEn || member.languages || [] : member.languages || []);
+  const memberLocation = (member) => (english ? member.locationEn || member.location : member.location);
+  const memberBio = (member) => (english ? member.bioLongEn || member.bioLong : member.bioLong);
+  const memberCredentials = (member) => (english ? member.credentialsEn || member.credentials || [] : member.credentials || []);
+  const memberAreaName = (area) => {
+    if (!english) return area;
+    const member = TEAM_MEMBERS.find((item) => item.practiceAreas?.includes(area));
+    const index = member?.practiceAreas?.indexOf(area) ?? -1;
+    return member?.practiceAreasEn?.[index] || area;
+  };
 
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState("Tous");
@@ -90,7 +108,7 @@ export default function EquipeCabinetPage() {
     const employees = TEAM_MEMBERS.map((m) => ({
       "@type": "Person",
       name: m.fullName,
-      jobTitle: m.title || m.role,
+      jobTitle: english ? m.titleEn || m.title || m.roleEn || m.role : m.title || m.role,
       url: `${seoCanonicalUrl}/${m.slug || slugify(m.fullName)}`,
       image: m.photoUrl,
       worksFor: { "@id": `${TEAM_SITE_URL}/#legalservice` },
@@ -105,10 +123,10 @@ export default function EquipeCabinetPage() {
         telephone: TEAM_PUBLIC_CONTACT.phone,
         email: TEAM_PUBLIC_CONTACT.email,
         url: seoCanonicalUrl,
-        description: TEAM_PAGE_DESCRIPTION,
+        description: english ? TEAM_PAGE_DESCRIPTION_EN : TEAM_PAGE_DESCRIPTION,
         areaServed: [
           { "@type": "City", name: "Conakry" },
-          { "@type": "Country", name: "Guinée" },
+          { "@type": "Country", name: english ? "Guinea" : "Guinée" },
         ],
         image: TEAM_PAGE_IMAGE,
         employee: employees,
@@ -116,9 +134,9 @@ export default function EquipeCabinetPage() {
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        name: TEAM_PAGE_TITLE,
+        name: english ? TEAM_PAGE_TITLE_EN : TEAM_PAGE_TITLE,
         url: seoCanonicalUrl,
-        description: TEAM_PAGE_DESCRIPTION,
+        description: english ? TEAM_PAGE_DESCRIPTION_EN : TEAM_PAGE_DESCRIPTION,
         image: TEAM_PAGE_IMAGE,
         isPartOf: {
           "@type": "WebSite",
@@ -133,19 +151,19 @@ export default function EquipeCabinetPage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Accueil",
+            name: english ? "Home" : "Accueil",
             item: `${TEAM_SITE_URL}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Notre Équipe",
+            name: english ? "Our team" : "Notre Équipe",
             item: seoCanonicalUrl,
           },
         ],
       },
     ];
-  }, [seoCanonicalUrl]);
+  }, [seoCanonicalUrl, english]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -155,9 +173,14 @@ export default function EquipeCabinetPage() {
         !q ||
         m.fullName.toLowerCase().includes(q) ||
         (m.title || "").toLowerCase().includes(q) ||
+        (m.titleEn || "").toLowerCase().includes(q) ||
         (m.role || "").toLowerCase().includes(q) ||
+        (m.roleEn || "").toLowerCase().includes(q) ||
         (m.bioLong || "").toLowerCase().includes(q) ||
-        (m.practiceAreas || []).some((a) => a.toLowerCase().includes(q));
+        (m.bioLongEn || "").toLowerCase().includes(q) ||
+        [...(m.practiceAreas || []), ...(m.practiceAreasEn || [])].some((a) =>
+          a.toLowerCase().includes(q)
+        );
 
       const matchesRole = roleFilter === "Tous" || m.role === roleFilter;
       const matchesArea =
@@ -233,14 +256,15 @@ export default function EquipeCabinetPage() {
   return (
     <Page>
       <SEO
-        title={TEAM_PAGE_TITLE}
-        description={TEAM_PAGE_DESCRIPTION}
+        title={english ? TEAM_PAGE_TITLE_EN : TEAM_PAGE_TITLE}
+        description={english ? TEAM_PAGE_DESCRIPTION_EN : TEAM_PAGE_DESCRIPTION}
         canonicalUrl={seoCanonicalUrl}
         ogImage={TEAM_PAGE_IMAGE}
-        imageAlt="L’équipe AOD AVOCATS à Conakry"
+        imageAlt={t("L’équipe AOD AVOCATS à Conakry", "The AOD AVOCATS team in Conakry")}
         ogType="website"
         siteName="AOD AVOCATS"
-        lang="fr"
+        lang={language}
+        ogLocale={english ? "en_GB" : "fr_GN"}
         schema={seoSchema}
       />
 
@@ -259,39 +283,36 @@ export default function EquipeCabinetPage() {
             <HeroCopy>
               <HeroKicker>
                 <Scale size={16} />
-                <span>Les femmes et les hommes d’AOD AVOCATS</span>
+                <span>{t("Les femmes et les hommes d’AOD AVOCATS", "The people behind AOD AVOCATS")}</span>
               </HeroKicker>
               <HeroTitle>
-                Des compétences plurielles,
+                {t("Des compétences plurielles,", "Diverse expertise,")}
                 <br />
-                <em>un engagement commun.</em>
+                <em>{t("un engagement commun.", "a shared commitment.")}</em>
               </HeroTitle>
               <HeroSubtitle>
-                Avocats, juristes et équipe support réunissent leurs
-                compétences au sein du cabinet, à Conakry. Découvrez leurs
-                rôles, leurs domaines d’intervention et les moyens de nous
-                contacter.
+                {t("Avocats, juristes et équipe support réunissent leurs compétences au sein du cabinet, à Conakry. Découvrez leurs rôles, leurs domaines d’intervention et les moyens de nous contacter.", "Lawyers, legal advisers and support staff bring their expertise together at our firm in Conakry. Discover their roles, areas of practice and how to contact us.")}
               </HeroSubtitle>
               <HeroActions>
                 <HeroPrimary href="#equipe-directory">
-                  Découvrir les profils
+                  {t("Découvrir les profils", "Explore the profiles")}
                   <ArrowDown size={17} />
                 </HeroPrimary>
                 <HeroSecondary to="/contact">
-                  Contacter le cabinet
+                  {t("Contacter le cabinet", "Contact the firm")}
                   <ArrowUpRight size={17} />
                 </HeroSecondary>
               </HeroActions>
               <HeroValues>
                 <span />
-                Écoute, rigueur et confidentialité
+                {t("Écoute, rigueur et confidentialité", "Attentive listening, rigour and confidentiality")}
               </HeroValues>
             </HeroCopy>
 
             <HeroFigure>
               <HeroImage
                 src={images.jurid1}
-                alt="L’équipe AOD AVOCATS à Conakry"
+                alt={t("L’équipe AOD AVOCATS à Conakry", "The AOD AVOCATS team in Conakry")}
               />
               <HeroImageCaption>
                 <HeroImageIcon>
@@ -299,7 +320,7 @@ export default function EquipeCabinetPage() {
                 </HeroImageIcon>
                 <span>
                   <small>AOD AVOCATS SCPA · CONAKRY</small>
-                  <strong>Une équipe à vos côtés</strong>
+                  <strong>{t("Une équipe à vos côtés", "A team by your side")}</strong>
                 </span>
               </HeroImageCaption>
               <HeroFigureAccent aria-hidden="true" />
@@ -309,16 +330,15 @@ export default function EquipeCabinetPage() {
 
         <DirectoryIntro id="equipe-directory">
           <div>
-            <DirectoryEyebrow>Découvrir le cabinet</DirectoryEyebrow>
-            <DirectoryTitle>Les visages de notre équipe</DirectoryTitle>
+            <DirectoryEyebrow>{t("Découvrir le cabinet", "Discover the firm")}</DirectoryEyebrow>
+            <DirectoryTitle>{t("Les visages de notre équipe", "Meet our team")}</DirectoryTitle>
             <DirectoryDescription>
-              Parcourez les profils, filtrez par fonction ou par domaine, puis
-              ouvrez une présentation pour en savoir plus.
+              {t("Parcourez les profils, filtrez par fonction ou par domaine, puis ouvrez une présentation pour en savoir plus.", "Browse the profiles, filter by role or area of practice, then open a profile to learn more.")}
             </DirectoryDescription>
           </div>
-          <DirectoryCount aria-label={`${TEAM_MEMBERS.length} profils`}>
+          <DirectoryCount aria-label={`${TEAM_MEMBERS.length} ${t("profils", "profiles")}`}>
             <strong>{TEAM_MEMBERS.length}</strong>
-            <span>profils présentés</span>
+            <span>{t("profils présentés", "profiles presented")}</span>
           </DirectoryCount>
         </DirectoryIntro>
 
@@ -334,21 +354,21 @@ export default function EquipeCabinetPage() {
               <SearchInput
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Rechercher un membre, un rôle, un domaine…"
-                aria-label="Rechercher un membre"
+                placeholder={t("Rechercher un membre, un rôle, un domaine…", "Search by team member, role or area…")}
+                aria-label={t("Rechercher un membre", "Search team members")}
               />
               {query ? (
                 <IconButton
                   type="button"
                   onClick={() => setQuery("")}
-                  aria-label="Effacer la recherche"
+                  aria-label={t("Effacer la recherche", "Clear search")}
                 >
                   <X size={18} />
                 </IconButton>
               ) : null}
             </SearchWrap>
 
-            <SelectWrap aria-label="Filtrer par rôle">
+            <SelectWrap aria-label={t("Filtrer par rôle", "Filter by role")}>
               <Filter size={18} />
               <Select
                 value={roleFilter}
@@ -356,13 +376,13 @@ export default function EquipeCabinetPage() {
               >
                 {roles.map((r) => (
                   <option key={r} value={r}>
-                    {r}
+                    {r === "Tous" ? t("Tous", "All") : memberRole(TEAM_MEMBERS.find((member) => member.role === r) || { role: r })}
                   </option>
                 ))}
               </Select>
             </SelectWrap>
 
-            <SelectWrap aria-label="Filtrer par domaine">
+            <SelectWrap aria-label={t("Filtrer par domaine", "Filter by area of practice")}>
               <BriefcaseBusiness size={18} />
               <Select
                 value={areaFilter}
@@ -370,25 +390,24 @@ export default function EquipeCabinetPage() {
               >
                 {areas.map((a) => (
                   <option key={a} value={a}>
-                    {a}
+                    {a === "Tous" ? t("Tous", "All") : memberAreaName(a)}
                   </option>
                 ))}
               </Select>
             </SelectWrap>
 
             <ClearButton type="button" onClick={clearFilters}>
-              Réinitialiser
+              {t("Réinitialiser", "Reset filters")}
             </ClearButton>
           </ToolbarRow>
 
           <ToolbarMeta>
             <MetaPill>
-              <span>Résultats</span>
+              <span>{t("Résultats", "Results")}</span>
               <strong>{filtered.length}</strong>
             </MetaPill>
             <MetaHint>
-              Ouvrez un profil pour découvrir le parcours et les domaines
-              d’intervention de chaque membre.
+              {t("Ouvrez un profil pour découvrir le parcours et les domaines d’intervention de chaque membre.", "Open a profile to learn about each team member’s background and areas of practice.")}
             </MetaHint>
           </ToolbarMeta>
         </Toolbar>
@@ -403,13 +422,12 @@ export default function EquipeCabinetPage() {
             <EmptyIcon>
               <Users size={22} />
             </EmptyIcon>
-            <EmptyTitle>Aucun profil ne correspond aux filtres</EmptyTitle>
+            <EmptyTitle>{t("Aucun profil ne correspond aux filtres", "No profiles match your filters")}</EmptyTitle>
             <EmptyText>
-              Ajuste la recherche, ou réinitialise les filtres pour afficher
-              l’ensemble des membres.
+              {t("Ajuste la recherche, ou réinitialise les filtres pour afficher l’ensemble des membres.", "Adjust your search or reset the filters to show all team members.")}
             </EmptyText>
             <EmptyAction type="button" onClick={clearFilters}>
-              Réinitialiser
+              {t("Réinitialiser", "Reset filters")}
             </EmptyAction>
           </Empty>
         ) : (
@@ -446,22 +464,22 @@ export default function EquipeCabinetPage() {
 
                     <PhotoOverlay aria-hidden="true">
                       <OverlayTop>
-                        <OverlayRole>{m.role}</OverlayRole>
+                        <OverlayRole>{memberRole(m)}</OverlayRole>
                         <OverlayChip>
                           <MapPin size={14} />
-                          <span>{m.location || "—"}</span>
+                          <span>{memberLocation(m) || "—"}</span>
                         </OverlayChip>
                       </OverlayTop>
 
                       <OverlayBio>
-                        {m.bioLong ||
-                          (m.practiceAreas || []).slice(0, 3).join(" · ")}
+                        {memberBio(m) ||
+                          memberAreas(m).slice(0, 3).join(" · ")}
                       </OverlayBio>
 
                       <OverlayBottom>
                         <OverlayMini>
                           <Languages size={14} />
-                          <span>{(m.languages || []).join(", ") || "—"}</span>
+                          <span>{memberLanguages(m).join(", ") || "—"}</span>
                         </OverlayMini>
 
                       </OverlayBottom>
@@ -473,16 +491,16 @@ export default function EquipeCabinetPage() {
                   <CardContent>
                     <NameRow>
                       <Name>{m.fullName}</Name>
-                      <TitlePill>{m.title}</TitlePill>
+                      <TitlePill>{memberTitle(m)}</TitlePill>
                     </NameRow>
 
                     <TagsRow>
-                      {(m.practiceAreas || []).slice(0, 3).map((t) => (
+                      {memberAreas(m).slice(0, 3).map((t) => (
                         <Tag key={t}>{t}</Tag>
                       ))}
-                      {(m.practiceAreas || []).length > 3 ? (
+                      {memberAreas(m).length > 3 ? (
                         <TagMuted>
-                          +{(m.practiceAreas || []).length - 3}
+                          +{memberAreas(m).length - 3}
                         </TagMuted>
                       ) : null}
                     </TagsRow>
@@ -490,9 +508,9 @@ export default function EquipeCabinetPage() {
                       <ProfileButton
                         type="button"
                         onClick={() => openProfile(m)}
-                        aria-label={`Voir le profil de ${m.fullName}`}
+                        aria-label={t(`Voir le profil de ${m.fullName}`, `View ${m.fullName}'s profile`)}
                       >
-                        <span>Voir le profil</span>
+                        <span>{t("Voir le profil", "View profile")}</span>
                         <ArrowUpRight size={16} />
                       </ProfileButton>
                     </CardActions>
@@ -552,8 +570,8 @@ export default function EquipeCabinetPage() {
                       {selected.fullName}
                     </DialogName>
                     <DialogSub>
-                      <DialogPill>{selected.role}</DialogPill>
-                      <span>{selected.title}</span>
+                      <DialogPill>{memberRole(selected)}</DialogPill>
+                      <span>{memberTitle(selected)}</span>
                     </DialogSub>
                   </div>
                 </DialogIdentity>
@@ -561,7 +579,7 @@ export default function EquipeCabinetPage() {
                 <IconButton
                   type="button"
                   onClick={() => setSelected(null)}
-                  aria-label="Fermer le profil"
+                  aria-label={t("Fermer le profil", "Close profile")}
                 >
                   <X size={20} />
                 </IconButton>
@@ -569,35 +587,35 @@ export default function EquipeCabinetPage() {
 
               <DialogGrid>
                 <DialogSection>
-                  <SectionTitle as="h3">À propos</SectionTitle>
+                  <SectionTitle as="h3">{t("À propos", "About")}</SectionTitle>
                   <Paragraph id="team-dialog-bio">
-                    {selected.bioLong ||
-                      "La présentation détaillée de ce membre n’est pas encore publiée. Pour toute question sur son rôle ou les domaines d’intervention du cabinet, contactez notre équipe."}
+                    {memberBio(selected) ||
+                      t("La présentation détaillée de ce membre n’est pas encore publiée. Pour toute question sur son rôle ou les domaines d’intervention du cabinet, contactez notre équipe.", "A detailed profile for this team member has not yet been published. For questions about their role or the firm’s areas of practice, please contact our team.")}
                   </Paragraph>
                 </DialogSection>
 
                 <Side>
                   <SideCard>
-                    <SideTitle>Domaines</SideTitle>
+                    <SideTitle>{t("Domaines", "Areas of practice")}</SideTitle>
                     <SideTags>
-                      {(selected.practiceAreas || []).map((t) => (
+                      {memberAreas(selected).map((t) => (
                         <SideTag key={t}>{t}</SideTag>
                       ))}
                     </SideTags>
                   </SideCard>
 
                   <SideCard>
-                    <SideTitle>Langues</SideTitle>
+                    <SideTitle>{t("Langues", "Languages")}</SideTitle>
                     <Inline>
                       <Languages size={16} />
                       <span>
-                        {(selected.languages || []).join(", ") || "—"}
+                        {memberLanguages(selected).join(", ") || "—"}
                       </span>
                     </Inline>
                   </SideCard>
 
                   <SideCard>
-                    <SideTitle>Contacter le cabinet</SideTitle>
+                    <SideTitle>{t("Contacter le cabinet", "Contact the firm")}</SideTitle>
                     <ContactLine>
                       <Mail size={16} />
                       <a href={TEAM_PUBLIC_CONTACT.emailHref}>
@@ -612,15 +630,15 @@ export default function EquipeCabinetPage() {
                     </ContactLine>
                     <ContactLine>
                       <MapPin size={16} />
-                      <span>{selected.location || "—"}</span>
+                      <span>{memberLocation(selected) || "—"}</span>
                     </ContactLine>
                   </SideCard>
 
-                  {(selected.credentials || []).length ? (
+                  {memberCredentials(selected).length ? (
                     <SideCard>
-                      <SideTitle>Parcours & certifications</SideTitle>
+                      <SideTitle>{t("Parcours & certifications", "Education & qualifications")}</SideTitle>
                       <List>
-                        {selected.credentials.map((c) => (
+                        {memberCredentials(selected).map((c) => (
                           <li key={c}>{c}</li>
                         ))}
                       </List>
@@ -636,7 +654,7 @@ export default function EquipeCabinetPage() {
                   type="button"
                   onClick={() => setSelected(null)}
                 >
-                  Fermer
+                  {t("Fermer", "Close")}
                 </PrimaryButton>
               </DialogFooter>
             </Dialog>
@@ -1812,30 +1830,6 @@ const PrimaryButton = styled.button`
     background: var(--aod-gold);
     color: var(--aod-navy);
     transform: translateY(-1px);
-  }
-
-  &:focus-visible {
-    outline: 3px solid var(--aod-gold);
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 480px) {
-    flex: 1 1 100%;
-  }
-`;
-
-const SecondaryButton = styled.button`
-  min-height: 42px;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--aod-border);
-  border-radius: 0.35rem;
-  background: #fff;
-  color: var(--aod-navy);
-  font-weight: 750;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--aod-surface);
   }
 
   &:focus-visible {

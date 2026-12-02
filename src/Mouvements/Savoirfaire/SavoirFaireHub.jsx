@@ -14,6 +14,7 @@ import {
 import styled from "styled-components";
 import SEO from "./Seoglobale";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 
 const BardeNavigationpublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -36,6 +37,12 @@ const services = [
       "Démarches administratives et réglementaires",
       "Préparation et examen de documents",
     ],
+    en: {
+      title: "Legal assistance", category: "Listening and support",
+      alt: "Discussion about a request for legal assistance",
+      description: "Practical help to understand a legal question, prepare a step or review a document.",
+      focus: ["Consultations and one-off questions", "Administrative and regulatory procedures", "Preparing and reviewing documents"],
+    },
   },
   {
     id: "audit",
@@ -52,6 +59,12 @@ const services = [
       "Points de vigilance à examiner",
       "Périmètre adapté aux besoins de l’organisation",
     ],
+    en: {
+      title: "Legal audit", category: "Review and prevention",
+      alt: "Review of legal documents and practices",
+      description: "A focused review of an organisation’s contracts, documents and practices to identify matters for further consideration.",
+      focus: ["Contracts, documents and internal practices", "Issues requiring attention", "Scope tailored to the organisation’s needs"],
+    },
   },
   {
     id: "contentieux",
@@ -68,6 +81,12 @@ const services = [
       "Examiner les pièces et démarches déjà engagées",
       "Identifier les options de traitement du litige",
     ],
+    en: {
+      title: "Disputes", category: "Assessment and defence",
+      alt: "Preparing a dispute case file",
+      description: "Reviewing the documents and steps already taken, followed by support in considering available ways to address the dispute.",
+      focus: ["Understanding the context and chronology", "Reviewing documents and steps already taken", "Identifying options for dealing with the dispute"],
+    },
   },
   {
     id: "conseil",
@@ -84,6 +103,12 @@ const services = [
       "Examiner le contexte et les documents utiles",
       "Présenter les pistes à considérer",
     ],
+    en: {
+      title: "Legal advice", category: "Decisions and strategy",
+      alt: "Discussion of a legal question",
+      description: "Reviewing relevant facts and documents to clarify the situation and the options to consider.",
+      focus: ["Clarifying objectives and constraints", "Reviewing the context and relevant documents", "Setting out options to consider"],
+    },
   },
 ];
 
@@ -752,8 +777,20 @@ const methodSteps = [
       "Convenir avec le client de la suite et du périmètre de la mission.",
   },
 ];
+const methodStepsEnglish = [
+  { title: "Listen", description: "Understand the context, objectives and questions to be resolved." },
+  { title: "Review", description: "Examine the facts and documents relevant to the matter." },
+  { title: "Clarify", description: "Explain the options and steps to consider." },
+  { title: "Support", description: "Agree with the client on next steps and the scope of the engagement." },
+];
 
 export default function SavoirFaireHub() {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const localizedServices = english
+    ? services.map(({ en, ...service }) => ({ ...service, ...en }))
+    : services;
+  const localizedSteps = english ? methodStepsEnglish : methodSteps;
   const [searchParams, setSearchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
   const initialId = searchParams.get("service");
@@ -762,7 +799,7 @@ export default function SavoirFaireHub() {
     initialIndex >= 0 ? initialIndex : 0
   );
   const tabRefs = useRef([]);
-  const activeService = services[activeIndex];
+  const activeService = localizedServices[activeIndex];
   const ActiveIcon = activeService.Icon;
 
   useEffect(() => {
@@ -815,9 +852,9 @@ export default function SavoirFaireHub() {
   return (
     <>
       <SEO
-        title="Nos savoir-faire — AOD Avocats"
-        description="Découvrez les services d’assistance, d’audit, de contentieux et de conseil juridique du cabinet."
-        keywords="savoir-faire, assistance juridique, audit juridique, contentieux, conseil juridique"
+        title={english ? "Our services — AOD Avocats" : "Nos savoir-faire — AOD Avocats"}
+        description={english ? "Explore the firm’s legal assistance, audit, dispute and legal advice services." : "Découvrez les services d’assistance, d’audit, de contentieux et de conseil juridique du cabinet."}
+        keywords={english ? "legal services, legal assistance, legal audit, disputes, legal advice" : "savoir-faire, assistance juridique, audit juridique, contentieux, conseil juridique"}
         url="https://www.aod-avocats.com/savoir-faire"
         image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
@@ -834,37 +871,35 @@ export default function SavoirFaireHub() {
           }}
         >
           <div>
-            <span className="aod-eyebrow">Nos savoir-faire</span>
+            <span className="aod-eyebrow">{english ? "Our services" : "Nos savoir-faire"}</span>
             <h1 className="aod-section-title">
-              Un accompagnement juridique au plus près de vos enjeux
+              {english ? "Legal support focused on your priorities" : "Un accompagnement juridique au plus près de vos enjeux"}
             </h1>
             <p>
-              Assistance, audit, contentieux et conseil : découvrez comment le
-              cabinet peut vous accompagner, selon votre situation.
+              {english ? "Explore how the firm can assist you with legal support, audits, disputes and advice, according to your circumstances." : "Assistance, audit, contentieux et conseil : découvrez comment le cabinet peut vous accompagner, selon votre situation."}
             </p>
           </div>
           <HeroNote>
-            <strong>Des repères pour décider</strong>
+            <strong>{english ? "Guidance for informed decisions" : "Des repères pour décider"}</strong>
             <span>
-              Chaque intervention s’appuie sur l’analyse de votre situation,
-              des pièces disponibles et de vos objectifs.
+              {english ? "Every engagement is based on an assessment of your circumstances, the documents available and your objectives." : "Chaque intervention s’appuie sur l’analyse de votre situation, des pièces disponibles et de vos objectifs."}
             </span>
           </HeroNote>
         </Hero>
 
         <ServiceSection>
           <SectionHeading>
-            <h2>Des services adaptés à votre situation</h2>
+            <h2>{english ? "Services tailored to your situation" : "Des services adaptés à votre situation"}</h2>
             <span>
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(services.length).padStart(2, "0")}
+              {String(localizedServices.length).padStart(2, "0")}
             </span>
           </SectionHeading>
           <ServiceTabs
             role="tablist"
-            aria-label="Services juridiques du cabinet"
+            aria-label={english ? "The firm’s legal services" : "Services juridiques du cabinet"}
           >
-            {services.map((service, index) => {
+            {localizedServices.map((service, index) => {
               const isActive = index === activeIndex;
               const Icon = service.Icon;
 
@@ -919,7 +954,7 @@ export default function SavoirFaireHub() {
               <h2>{activeService.title}</h2>
               <p>{activeService.description}</p>
               <FocusBlock>
-                <h3>Points à examiner</h3>
+                <h3>{english ? "Points to consider" : "Points à examiner"}</h3>
                 <FocusList>
                   {activeService.focus.map((point) => (
                     <li key={point}>
@@ -931,11 +966,11 @@ export default function SavoirFaireHub() {
               </FocusBlock>
               <Actions>
                 <PrimaryLink to={activeService.path}>
-                  Voir le service
+                  {english ? "View service" : "Voir le service"}
                   <ArrowUpRight aria-hidden="true" size={17} />
                 </PrimaryLink>
                 <SecondaryLink to="/contact">
-                  Parler au cabinet
+                  {english ? "Speak to the firm" : "Parler au cabinet"}
                   <MessageCircle aria-hidden="true" size={17} />
                 </SecondaryLink>
               </Actions>
@@ -944,22 +979,22 @@ export default function SavoirFaireHub() {
                   type="button"
                   disabled={activeIndex === 0}
                   onClick={() => selectService(activeIndex - 1)}
-                  aria-label="Service précédent"
+                  aria-label={english ? "Previous service" : "Service précédent"}
                 >
                   <ArrowLeft aria-hidden="true" size={16} />
-                  Précédent
+                  {english ? "Previous" : "Précédent"}
                 </StepButton>
                 <span>
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(services.length).padStart(2, "0")}
+                  {String(localizedServices.length).padStart(2, "0")}
                 </span>
                 <StepButton
                   type="button"
-                  disabled={activeIndex === services.length - 1}
+                  disabled={activeIndex === localizedServices.length - 1}
                   onClick={() => selectService(activeIndex + 1)}
-                  aria-label="Service suivant"
+                  aria-label={english ? "Next service" : "Service suivant"}
                 >
-                  Suivant
+                  {english ? "Next" : "Suivant"}
                   <ArrowRight aria-hidden="true" size={16} />
                 </StepButton>
               </ServiceNav>
@@ -969,15 +1004,14 @@ export default function SavoirFaireHub() {
 
         <Method>
           <header>
-            <span className="aod-eyebrow">Notre cadre de travail</span>
-            <h2>Un accompagnement défini avec vous</h2>
+            <span className="aod-eyebrow">{english ? "How we work" : "Notre cadre de travail"}</span>
+            <h2>{english ? "Support agreed with you" : "Un accompagnement défini avec vous"}</h2>
             <p>
-              Les diligences sont établies en fonction de votre demande, des
-              éléments du dossier et du périmètre convenu ensemble.
+              {english ? "The work to be carried out is determined by your request, the information in the matter and the scope agreed together." : "Les diligences sont établies en fonction de votre demande, des éléments du dossier et du périmètre convenu ensemble."}
             </p>
           </header>
           <MethodSteps>
-            {methodSteps.map((step, index) => (
+            {localizedSteps.map((step, index) => (
               <MethodStep
                 key={step.title}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}

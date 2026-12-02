@@ -1,41 +1,46 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import PropTypes from "prop-types";
 import { Menu as MenuIcon, X as CloseIcon } from "lucide-react";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 
 const navigationGroups = [
   {
     id: "services",
     label: "Savoir-faire",
+    labelEn: "Services",
     links: [
-      { href: "/savoir-faire", label: "Vue d’ensemble" },
-      { href: "/assistance-juridique", label: "Assistance juridique" },
-      { href: "/audit", label: "Audit juridique" },
-      { href: "/contentieux", label: "Contentieux" },
-      { href: "/conseil", label: "Conseil juridique" },
+      { href: "/savoir-faire", label: "Vue d’ensemble", labelEn: "Overview" },
+      { href: "/assistance-juridique", label: "Assistance juridique", labelEn: "Legal assistance" },
+      { href: "/audit", label: "Audit juridique", labelEn: "Legal audit" },
+      { href: "/contentieux", label: "Contentieux", labelEn: "Litigation" },
+      { href: "/conseil", label: "Conseil juridique", labelEn: "Legal counsel" },
     ],
   },
   {
     id: "expertises",
     label: "Expertises",
+    labelEn: "Practice areas",
     links: [
-      { href: "/nosexpertises", label: "Nos expertises" },
-      { href: "/fiscalitee", label: "Droit fiscal" },
-      { href: "/affairee", label: "Droit des affaires" },
-      { href: "/minierr", label: "Droit minier et environnement" },
-      { href: "/travail", label: "Droit du travail et sécurité sociale" },
-      { href: "/sport", label: "Droit du sport" },
-      { href: "/arbitrage", label: "Arbitrage et médiation" },
-      { href: "/penall", label: "Défense pénale" },
+      { href: "/nosexpertises", label: "Nos expertises", labelEn: "Our practice areas" },
+      { href: "/fiscalitee", label: "Droit fiscal", labelEn: "Tax law" },
+      { href: "/affairee", label: "Droit des affaires", labelEn: "Business law" },
+      { href: "/minierr", label: "Droit minier et environnement", labelEn: "Mining and environmental law" },
+      { href: "/travail", label: "Droit du travail et sécurité sociale", labelEn: "Employment and social security law" },
+      { href: "/sport", label: "Droit du sport", labelEn: "Sports law" },
+      { href: "/arbitrage", label: "Arbitrage et médiation", labelEn: "Arbitration and mediation" },
+      { href: "/penall", label: "Défense pénale", labelEn: "Criminal defence" },
     ],
   },
   {
     id: "infos",
     label: "Contact et infos",
+    labelEn: "Contact & information",
     links: [
-      { href: "/article", label: "Blog" },
-      { href: "/contact", label: "Contact" },
+      { href: "/article", label: "Blog", labelEn: "Insights" },
+      { href: "/contact", label: "Contact", labelEn: "Contact" },
     ],
   },
 ];
@@ -52,7 +57,7 @@ const Nav = styled.nav`
   justify-content: space-between;
   padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
   background: ${({ $isScrolled }) =>
-    $isScrolled ? "rgba(16, 42, 67, 0.97)" : "rgba(16, 42, 67, 0.48)"};
+    $isScrolled ? "rgba(16, 42, 67, 0.97)" : "rgba(16, 42, 67)"};
   box-shadow: ${({ $isScrolled }) =>
     $isScrolled ? "0 4px 14px rgba(0, 0, 0, 0.18)" : "none"};
   transition: background-color 180ms ease, box-shadow 180ms ease;
@@ -202,6 +207,90 @@ const SubNavLink = styled(Link)`
   }
 `;
 
+const LanguageButton = styled.button`
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-left: 0.35rem;
+  padding: 0.55rem 0.8rem;
+   border-radius: 0.25rem;
+  background: rgba(16, 42, 67, 0.1);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &:hover {
+    background: var(--aod-gold);
+    color: #102a43;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1100px) {
+    width: 100%;
+    justify-content: flex-start;
+    margin: 0.5rem 0 0;
+    padding: 0.75rem 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+function LanguageFlag({ language }) {
+  if (language === "fr") {
+    return (
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        width="24"
+        height="16"
+        viewBox="0 0 60 30"
+      >
+        <rect width="20" height="30" fill="#002395" />
+        <rect x="20" width="20" height="30" fill="#fff" />
+        <rect x="40" width="20" height="30" fill="#ed2939" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="24"
+      height="16"
+      viewBox="0 0 60 30"
+    >
+      <defs>
+        <clipPath id="union-flag-clip">
+          <rect width="60" height="30" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#union-flag-clip)">
+        <rect width="60" height="30" fill="#012169" />
+        <path d="M0 0 60 30M60 0 0 30" stroke="#fff" strokeWidth="6" />
+        <path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" strokeWidth="2" />
+        <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
+        <path d="M30 0v30M0 15h60" stroke="#c8102e" strokeWidth="6" />
+      </g>
+    </svg>
+  );
+}
+
+LanguageFlag.propTypes = {
+  language: PropTypes.oneOf(["fr", "en"]).isRequired,
+};
+
 const HamburgerButton = styled.button`
   z-index: 1101;
   display: none;
@@ -223,6 +312,7 @@ const HamburgerButton = styled.button`
 `;
 
 export default function BardeNavigationPublic() {
+  const { language, toggleLanguage } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 0
@@ -262,13 +352,24 @@ export default function BardeNavigationPublic() {
   };
 
   return (
-    <Nav $isScrolled={isScrolled} aria-label="Navigation principale">
-      <LogoLink to="/" onClick={closeMenu} aria-label="AOD Avocats, accueil">
+    <Nav
+      $isScrolled={isScrolled}
+      aria-label={language === "fr" ? "Navigation principale" : "Main navigation"}
+    >
+      <LogoLink
+        to="/"
+        onClick={closeMenu}
+        aria-label={language === "fr" ? "AOD Avocats, accueil" : "AOD Avocats, home"}
+      >
         <img src={images.aodblanc} alt="" />
       </LogoLink>
       <HamburgerButton
         type="button"
-        aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-label={
+          language === "fr"
+            ? isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"
+            : isMenuOpen ? "Close menu" : "Open menu"
+        }
         aria-expanded={isMenuOpen}
         aria-controls="primary-navigation"
         onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
@@ -281,7 +382,7 @@ export default function BardeNavigationPublic() {
       </HamburgerButton>
       <Menu id="primary-navigation" $isOpen={isMenuOpen}>
         <NavLink to="/" onClick={closeMenu}>
-          Accueil
+          {language === "fr" ? "Accueil" : "Home"}
         </NavLink>
         {navigationGroups.map((group) => {
           const isOpen = openSubMenu === group.id;
@@ -299,13 +400,13 @@ export default function BardeNavigationPublic() {
                   )
                 }
               >
-                {group.label}
+                {language === "fr" ? group.label : group.labelEn}
                 <span aria-hidden="true">{isOpen ? "▲" : "▼"}</span>
               </GroupButton>
               <SubMenu id={submenuId} $isOpen={isOpen}>
                 {group.links.map((link) => (
                   <SubNavLink key={link.href} to={link.href} onClick={closeMenu}>
-                    {link.label}
+                    {language === "fr" ? link.label : link.labelEn}
                   </SubNavLink>
                 ))}
               </SubMenu>
@@ -313,11 +414,24 @@ export default function BardeNavigationPublic() {
           );
         })}
         <NavLink to="/equipe-cabinet" onClick={closeMenu}>
-          Équipe
+          {language === "fr" ? "Équipe" : "Our team"}
         </NavLink>
         <NavLink to="/apropos" onClick={closeMenu}>
-          À propos
+          {language === "fr" ? "À propos" : "About"}
         </NavLink>
+        <LanguageButton
+          type="button"
+          onClick={toggleLanguage}
+          aria-pressed={language === "en"}
+          aria-label={
+            language === "fr"
+              ? "Passer le site en anglais"
+              : "Switch the website to French"
+          }
+          title={language === "fr" ? "Passer en anglais" : "Switch to French"}
+        >
+          <LanguageFlag language={language === "fr" ? "en" : "fr"} />
+        </LanguageButton>
       </Menu>
     </Nav>
   );

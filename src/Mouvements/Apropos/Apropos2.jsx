@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { ArrowUpRight, Compass, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../LanguageContext";
 
 const Section = styled.section`
   padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
@@ -162,40 +163,35 @@ const Fact = styled.div`
 `;
 
 export default function Aproposdeux() {
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
   return (
     <Section id="histoire" aria-labelledby="about-story-title">
       <Layout>
         <Copy>
-          <span className="aod-eyebrow">Notre histoire</span>
+          <span className="aod-eyebrow">{t("Notre histoire", "Our history")}</span>
           <h2 id="about-story-title" className="aod-section-title">
-            Un cabinet indépendant, attentif à vos enjeux.
+            {t("Un cabinet indépendant, attentif à vos enjeux.", "An independent firm, attentive to your needs.")}
           </h2>
           <p>
-            Fondé en juillet 2022 et dirigé par Maître Amadou Oury Diallo,
-            AOD AVOCATS accompagne particuliers et entreprises en s’appuyant
-            sur l’expérience de son fondateur comme conseiller juridique dans
-            le secteur minier et comme collaborateur au sein de la SCPA Kabele
-            Law Group.
+            {t("Fondé en juillet 2022 et dirigé par Maître Amadou Oury Diallo, AOD AVOCATS accompagne particuliers et entreprises en s’appuyant sur l’expérience de son fondateur comme conseiller juridique dans le secteur minier et comme collaborateur au sein de la SCPA Kabele Law Group.", "Founded in July 2022 and led by Maître Amadou Oury Diallo, AOD AVOCATS supports individuals and businesses, drawing on its founder’s experience as a legal adviser in the mining sector and as an associate at SCPA Kabele Law Group.")}
           </p>
           <p>
-            Le cabinet intervient en droit des affaires, droit du travail et de
-            la sécurité sociale, droit minier et environnemental, droit fiscal
-            et droit du sport. Chaque mission est abordée avec indépendance,
-            écoute et recherche de solutions adaptées.
+            {t("Le cabinet intervient en droit des affaires, droit du travail et de la sécurité sociale, droit minier et environnemental, droit fiscal et droit du sport. Chaque mission est abordée avec indépendance, écoute et recherche de solutions adaptées.", "The firm practises business law, labour and social security law, mining and environmental law, tax law and sports law. Every engagement is approached with independence, attentive listening and a search for solutions tailored to the matter.")}
           </p>
-          <Facts aria-label="Repères sur le cabinet">
+          <Facts aria-label={t("Repères sur le cabinet", "Facts about the firm")}>
             <Fact>
               <Compass size={20} aria-hidden="true" />
               <span>
                 <strong>Depuis 2022</strong>
-                Un cabinet fondé à Conakry
+                {t("Un cabinet fondé à Conakry", "A firm founded in Conakry")}
               </span>
             </Fact>
             <Fact>
               <MapPin size={20} aria-hidden="true" />
               <span>
                 <strong>Conakry</strong>
-                République de Guinée
+                {t("République de Guinée", "Republic of Guinea")}
               </span>
             </Fact>
           </Facts>
@@ -204,16 +200,15 @@ export default function Aproposdeux() {
           <MissionIcon>
             <Compass size={22} aria-hidden="true" />
           </MissionIcon>
-          <MissionEyebrow>Notre mission</MissionEyebrow>
+          <MissionEyebrow>{t("Notre mission", "Our mission")}</MissionEyebrow>
           <MissionTitle id="about-mission-title">
-            Vous apporter un conseil clair, fiable et engagé.
+            {t("Vous apporter un conseil clair, fiable et engagé.", "Providing clear, reliable and committed legal advice.")}
           </MissionTitle>
           <MissionText>
-            Fournir des conseils juridiques adaptés, avec un engagement
-            constant envers l’excellence et la qualité de l’accompagnement.
+            {t("Fournir des conseils juridiques adaptés, avec un engagement constant envers l’excellence et la qualité de l’accompagnement.", "To provide tailored legal advice, with a constant commitment to excellence and high-quality support.")}
           </MissionText>
           <PracticeLink to="/savoir-faire">
-            Explorer nos savoir-faire
+            {t("Explorer nos savoir-faire", "Explore our expertise")}
             <ArrowUpRight size={17} aria-hidden="true" />
           </PracticeLink>
         </MissionPanel>

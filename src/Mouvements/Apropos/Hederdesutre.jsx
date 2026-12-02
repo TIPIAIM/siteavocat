@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { images } from "../../assets/images";
 import { ABOUT_PAGE_IMAGE_ALT } from "./aboutData";
+import { useLanguage } from "../../LanguageContext";
 
 const BardeNavigationPublic = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -257,6 +258,8 @@ const PortraitCaption = styled.figcaption`
 
 export default function Hederdesutre() {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
 
   return (
     <Hero>
@@ -270,31 +273,29 @@ export default function Hederdesutre() {
           <HeroContent>
             <Kicker>
               <Scale size={16} aria-hidden="true" />
-              Cabinet d’avocats · Conakry
+              {t("Cabinet d’avocats · Conakry", "Law firm · Conakry")}
             </Kicker>
             <Title>
-              La rigueur du droit.
+              {t("La rigueur du droit.", "Rigour in the law.")}
               <br />
-              <em>La justesse du conseil.</em>
+              <em>{t("La justesse du conseil.", "Soundness in our advice.")}</em>
             </Title>
             <Intro>
-              Depuis Conakry, AOD AVOCATS accompagne particuliers et entreprises
-              avec écoute, exigence et une attention constante portée à leurs
-              intérêts.
+              {t("Depuis Conakry, AOD AVOCATS accompagne particuliers et entreprises avec écoute, exigence et une attention constante portée à leurs intérêts.", "From Conakry, AOD AVOCATS supports individuals and businesses with attentive listening, diligence and a constant focus on their interests.")}
             </Intro>
             <Actions>
               <PrimaryAction href="#histoire">
-                Découvrir notre approche
+                {t("Découvrir notre approche", "Discover our approach")}
                 <ArrowDown size={17} aria-hidden="true" />
               </PrimaryAction>
               <SecondaryAction to="/equipe-cabinet">
-                Rencontrer l’équipe
+                {t("Rencontrer l’équipe", "Meet the team")}
                 <ArrowUpRight size={17} aria-hidden="true" />
               </SecondaryAction>
             </Actions>
             <Meta>
-              <span>Fondé en 2022</span>
-              <span>Conakry, République de Guinée</span>
+              <span>{t("Fondé en 2022", "Founded in 2022")}</span>
+              <span>{t("Conakry, République de Guinée", "Conakry, Republic of Guinea")}</span>
             </Meta>
           </HeroContent>
         </motion.div>
@@ -307,12 +308,12 @@ export default function Hederdesutre() {
           <PortraitFrame>
             <Portrait
               src={images.maitre13}
-              alt={ABOUT_PAGE_IMAGE_ALT}
+              alt={language === "en" ? "Maître Amadou Oury Diallo, founder of AOD AVOCATS" : ABOUT_PAGE_IMAGE_ALT}
               width="720"
               height="880"
             />
             <PortraitCaption>
-              <small>Fondateur · AOD AVOCATS</small>
+              <small>{t("Fondateur · AOD AVOCATS", "Founder · AOD AVOCATS")}</small>
               <strong>Maître Amadou Oury Diallo</strong>
             </PortraitCaption>
           </PortraitFrame>

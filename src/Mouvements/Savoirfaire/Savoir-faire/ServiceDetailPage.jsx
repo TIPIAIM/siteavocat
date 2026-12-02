@@ -16,7 +16,11 @@ import {
   ExpertiseTitle,
 } from "../ExpertiseLayout";
 import { images } from "../../../assets/images";
-import { corePracticeFeatures } from "./serviceDetailContent";
+import {
+  corePracticeFeatures,
+  corePracticeFeaturesEnglish,
+} from "./serviceDetailContent";
+import { useLanguage } from "../../../LanguageContext";
 
 const BardeNavigationpublic = lazy(() =>
   import("../../Navigatpublic/BardeNavigationPublic")
@@ -112,12 +116,17 @@ export default function ServiceDetailPage({
   introduction,
   features = corePracticeFeatures,
 }) {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const displayedFeatures = english && features === corePracticeFeatures
+    ? corePracticeFeaturesEnglish
+    : features;
   return (
     <>
       <SEO
-        title={`${title} — AOD Avocats`}
-        description={description}
-        keywords={keywords}
+        title={`${english ? title.en || title : title} — AOD Avocats`}
+        description={english ? description.en || description : description}
+        keywords={english ? keywords.en || keywords : keywords}
         url={url}
         image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
@@ -129,15 +138,15 @@ export default function ServiceDetailPage({
         <ExpertiseContent as="main">
           <ExpertiseBackButton
             to="/nosexpertises"
-            aria-label="Retour aux expertises"
+            aria-label={english ? "Back to areas of expertise" : "Retour aux expertises"}
           >
             <FaArrowLeft aria-hidden="true" size={18} />
           </ExpertiseBackButton>
           <ExpertiseTitle>{title}</ExpertiseTitle>
           <ExpertiseDivider />
-          <Introduction>{introduction}</Introduction>
+          <Introduction>{english ? introduction.en || introduction : introduction}</Introduction>
           <FeatureGrid>
-            {features.map((feature) => (
+            {displayedFeatures.map((feature) => (
               <FeatureCard key={feature.title}>
                 <FeatureImage
                   src={feature.image}
@@ -159,14 +168,14 @@ export default function ServiceDetailPage({
               </FeatureCard>
             ))}
           </FeatureGrid>
-          <ContactLink to="/contact">Parler à un avocat</ContactLink>
+          <ContactLink to="/contact">{english ? "Speak to a solicitor" : "Parler à un avocat"}</ContactLink>
         </ExpertiseContent>
       </ExpertiseBackground>
       <Suspense
         fallback={
           <ExpertiseFallback role="status">
             <ExpertiseFallbackImage src={images.tiptamcode} alt="" />
-            <span>Chargement…</span>
+            <span>{english ? "Loading…" : "Chargement…"}</span>
           </ExpertiseFallback>
         }
       >

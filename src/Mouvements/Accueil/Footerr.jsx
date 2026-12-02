@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { ArrowUp, FileText, Mail, MapPin, Phone, Scale, Shield, X } from "lucide-react";
+import { ArrowUp, Clock, FileText, Mail, MapPin, Phone, Scale, Shield, X } from "lucide-react";
+import { BUSINESS_INFO } from "../../seoConfig";
+import { useLanguage } from "../../LanguageContext";
 
 const bp = {
   tablet: 900,
@@ -9,6 +11,10 @@ const bp = {
 };
 
 export default function Footerr() {
+  const { language, t } = useLanguage();
+  const businessAddress = BUSINESS_INFO.address;
+  const businessHours =
+    language === "en" ? BUSINESS_INFO.hoursEn : BUSINESS_INFO.hours;
   const [modalKey, setModalKey] = useState(null);
   const dialogRef = useRef(null);
   const bodyOverflowRef = useRef("");
@@ -17,107 +23,100 @@ export default function Footerr() {
   const legalContent = useMemo(
     () => ({
       mentions: {
-        title: "Mentions légales",
+        title: t("Mentions légales", "Legal notice"),
         icon: <Scale size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
-              <strong>Cabinet d&apos;Avocats AOD AVOCATS</strong>
+              <strong>{t("Cabinet d'Avocats", "Law firm")} {BUSINESS_INFO.name}</strong>
             </p>
-            <p>Société civile Professionnelle d&apos;Avocats</p>
-            <p>Immatriculée au registre de commerce : GN.TCC.2022.B.14430</p>
+            <p>{t("Société civile Professionnelle d'Avocats", "Professional civil law partnership")}</p>
+            <p>{t("Immatriculée au registre de commerce : GN.TCC.2022.B.14430", "Registered with the Commercial Register: GN.TCC.2022.B.14430")}</p>
             <Highlight>
               <p>
-                <strong>Siège social</strong>
+                <strong>{t("Siège social", "Registered office")}</strong>
               </p>
               <p>
-                Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn,
-                Conakry, République de Guinée
+                {businessAddress}
               </p>
             </Highlight>
             <p>
-              <strong>Directeur de la publication</strong>
+              <strong>{t("Directeur de la publication", "Publication director")}</strong>
             </p>
-            <p>Maître Amadou DIALLO, Avocat au Barreau de Guinée</p>
+            <p>{t("Maître Amadou DIALLO, Avocat au Barreau de Guinée", "Maître Amadou DIALLO, lawyer admitted to the Guinean Bar")}</p>
             <p>
-              <strong>Hébergement</strong>
+              <strong>{t("Hébergement", "Hosting")}</strong>
             </p>
             <p>OVH SAS, 2 rue Kellermann - 59100 Roubaix - France</p>
             <p>
-              <strong>Propriété intellectuelle</strong>
+              <strong>{t("Propriété intellectuelle", "Intellectual property")}</strong>
             </p>
             <p>
-              Toute reproduction totale ou partielle, sans autorisation expresse,
-              est interdite et constituerait une contrefaçon.
+              {t("Toute reproduction totale ou partielle, sans autorisation expresse, est interdite et constituerait une contrefaçon.", "Any reproduction, in whole or in part, without express authorisation is prohibited and would constitute an infringement.")}
             </p>
           </>
         ),
       },
       confidentialite: {
-        title: "Politique de confidentialité",
+        title: t("Politique de confidentialité", "Privacy policy"),
         icon: <Shield size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
-              Le Cabinet AOD AVOCATS protège vos données conformément à la loi :
-              LOI N*L/2016/037/AN relative à la cybersécurité et à la protection
-              des données à caractère personnel en République de Guinée.
+              {t("Le Cabinet AOD AVOCATS protège vos données conformément à la loi : LOI N*L/2016/037/AN relative à la cybersécurité et à la protection des données à caractère personnel en République de Guinée.", "AOD AVOCATS protects your data in accordance with Law No. L/2016/037/AN on cybersecurity and the protection of personal data in the Republic of Guinea.")}
             </p>
             <Highlight>
               <p>
-                <strong>Collecte</strong>
+                <strong>{t("Collecte", "Collection")}</strong>
               </p>
               <ul>
-                <li>Nom, prénom, coordonnées professionnelles</li>
-                <li>Informations relatives à votre demande juridique</li>
-                <li>Données de navigation (cookies strictement nécessaires)</li>
+                <li>{t("Nom, prénom, coordonnées professionnelles", "Name, first name and professional contact details")}</li>
+                <li>{t("Informations relatives à votre demande juridique", "Information relating to your legal enquiry")}</li>
+                <li>{t("Données de navigation (cookies strictement nécessaires)", "Browsing data (strictly necessary cookies)")}</li>
+                <li>{t("Préférence linguistique enregistrée dans le stockage local du navigateur afin de mémoriser votre choix.", "Language preference stored in browser local storage to remember your choice.")}</li>
               </ul>
             </Highlight>
             <p>
-              <strong>Finalités</strong>
+              <strong>{t("Finalités", "Purposes")}</strong>
             </p>
             <ul>
-              <li>Répondre à vos demandes</li>
-              <li>Fournir nos services</li>
-              <li>Respecter nos obligations légales et déontologiques</li>
+              <li>{t("Répondre à vos demandes", "Responding to your enquiries")}</li>
+              <li>{t("Fournir nos services", "Providing our services")}</li>
+              <li>{t("Respecter nos obligations légales et déontologiques", "Meeting our legal and professional obligations")}</li>
             </ul>
           </>
         ),
       },
       conditions: {
-        title: "Conditions générales",
+        title: t("Conditions générales", "Terms and conditions"),
         icon: <FileText size={20} aria-hidden="true" />,
         content: (
           <>
             <p>
-              <strong>Article 1 - Objet</strong>
+              <strong>{t("Article 1 - Objet", "Article 1 - Purpose")}</strong>
             </p>
             <p>
-              Les présentes conditions régissent l&apos;utilisation du site et
-              des services du Cabinet AOD AVOCATS.
+              {t("Les présentes conditions régissent l'utilisation du site et des services du Cabinet AOD AVOCATS.", "These terms govern the use of this website and the services of AOD AVOCATS.")}
             </p>
             <Highlight>
               <p>
-                <strong>Article 2 - Consultation</strong>
+                <strong>{t("Article 2 - Consultation", "Article 2 - Consultation")}</strong>
               </p>
               <p>
-                Les informations du site ne constituent pas un conseil juridique.
-                Une consultation formelle est nécessaire. Aucune relation
-                avocat-client n’est créée par la simple consultation du site.
+                {t("Les informations du site ne constituent pas un conseil juridique. Une consultation formelle est nécessaire. Aucune relation avocat-client n’est créée par la simple consultation du site.", "The information on this website does not constitute legal advice. A formal consultation is required. Merely viewing this website does not create a lawyer-client relationship.")}
               </p>
             </Highlight>
             <p>
-              <strong>Litiges</strong>
+              <strong>{t("Litiges", "Disputes")}</strong>
             </p>
             <p>
-              Les parties privilégient une solution amiable avant toute action.
-              Compétence : tribunaux de Conakry.
+              {t("Les parties privilégient une solution amiable avant toute action. Compétence : tribunaux de Conakry.", "The parties should seek an amicable resolution before taking action. Jurisdiction: the courts of Conakry.")}
             </p>
           </>
         ),
       },
     }),
-    []
+    [businessAddress, t]
   );
 
   const closeModal = useCallback(() => setModalKey(null), []);
@@ -155,27 +154,27 @@ export default function Footerr() {
       <Inner>
         <Grid>
           <BrandColumn>
-            <BrandName>AOD AVOCATS</BrandName>
-            <BrandTag>Cabinet d’avocats à Conakry</BrandTag>
+            <BrandName>{BUSINESS_INFO.name}</BrandName>
+            <BrandTag>{t("Cabinet d’avocats à Conakry", "Law firm in Conakry")}</BrandTag>
             <BrandText>
-              Conseil juridique, contentieux et accompagnement des entreprises.
+              {t("Conseil juridique, contentieux et accompagnement des entreprises.", "Legal advice, dispute resolution and business support.")}
             </BrandText>
           </BrandColumn>
 
           <Column>
-            <Title>Le cabinet</Title>
-            <NavList aria-label="Navigation de pied de page">
+            <Title>{t("Le cabinet", "The firm")}</Title>
+            <NavList aria-label={t("Navigation de pied de page", "Footer navigation")}>
               <li>
-                <FooterLink to="/savoir-faire">Savoir-faire</FooterLink>
+                <FooterLink to="/savoir-faire">{t("Savoir-faire", "Our expertise")}</FooterLink>
               </li>
               <li>
-                <FooterLink to="/nosexpertises">Expertises</FooterLink>
+                <FooterLink to="/nosexpertises">{t("Expertises", "Areas of expertise")}</FooterLink>
               </li>
               <li>
-                <FooterLink to="/apropos">À propos</FooterLink>
+                <FooterLink to="/apropos">{t("À propos", "About us")}</FooterLink>
               </li>
               <li>
-                <FooterLink to="/equipe-cabinet">Équipe</FooterLink>
+                <FooterLink to="/equipe-cabinet">{t("Équipe", "Team")}</FooterLink>
               </li>
               <li>
                 <FooterLink to="/contact">Contact</FooterLink>
@@ -184,17 +183,18 @@ export default function Footerr() {
           </Column>
 
           <Column>
-            <Title>Coordonnées</Title>
+            <Title>{t("Coordonnées", "Contact details")}</Title>
             <ContactLine>
               <MapPin size={17} aria-hidden="true" />
-              <address>
-                Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn,
-                Conakry, République de Guinée
-              </address>
+              <address>{businessAddress}</address>
             </ContactLine>
             <ContactLine>
               <Phone size={17} aria-hidden="true" />
-              <a href="tel:+224622253536">+224 622 253 536</a>
+              <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phone}</a>
+            </ContactLine>
+            <ContactLine>
+              <Clock size={17} aria-hidden="true" />
+              <span>{businessHours}</span>
             </ContactLine>
             <ContactLine>
               <Mail size={17} aria-hidden="true" />
@@ -210,21 +210,21 @@ export default function Footerr() {
           </Column>
 
           <Column>
-            <Title>Informations légales</Title>
+            <Title>{t("Informations légales", "Legal information")}</Title>
             <LegalList>
               <li>
                 <LegalButton onClick={() => openModal("mentions")}>
-                  Mentions légales
+                  {t("Mentions légales", "Legal notice")}
                 </LegalButton>
               </li>
               <li>
                 <LegalButton onClick={() => openModal("confidentialite")}>
-                  Politique de confidentialité
+                  {t("Politique de confidentialité", "Privacy policy")}
                 </LegalButton>
               </li>
               <li>
                 <LegalButton onClick={() => openModal("conditions")}>
-                  Conditions générales
+                  {t("Conditions générales", "Terms and conditions")}
                 </LegalButton>
               </li>
             </LegalList>
@@ -233,13 +233,13 @@ export default function Footerr() {
 
         <BottomBar>
           <Copyright>
-            © {new Date().getFullYear()} AOD AVOCATS. Tous droits réservés.
+            © {new Date().getFullYear()} AOD AVOCATS. {t("Tous droits réservés.", "All rights reserved.")}
           </Copyright>
           <BackToTop
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            Retour en haut <ArrowUp size={15} aria-hidden="true" />
+            {t("Retour en haut", "Back to top")} <ArrowUp size={15} aria-hidden="true" />
           </BackToTop>
         </BottomBar>
       </Inner>
@@ -257,7 +257,7 @@ export default function Footerr() {
             <CloseButton
               type="button"
               onClick={closeModal}
-              aria-label="Fermer"
+              aria-label={t("Fermer", "Close")}
             >
               <X size={18} />
             </CloseButton>

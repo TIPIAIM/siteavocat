@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { useLanguage } from "../../LanguageContext";
 
 const ResourceSection = styled.section`
   width: 100%;
@@ -95,20 +96,40 @@ const resources = [
     url: "https://demarchesadministratives.fr/demarches/faire-appel-a-un-mediateur-familial",
   },
 ];
+const resourcesEnglish = [
+  {
+    title: "Family mediation: a tool for resolving disputes",
+    description: "Family mediation enables family members to discuss disagreements in a supportive dialogue. It may be considered for matters such as separation, child arrangements or property.",
+    url: resources[0].url,
+  },
+  {
+    title: "Children’s rights when parents divorce",
+    description: "When parents separate, matters concerning children should be considered in light of their circumstances and applicable rules. Mediation can provide a forum for discussion when the parties wish to seek an agreement.",
+    url: resources[1].url,
+  },
+  {
+    title: "Instructing a family mediator",
+    description: "This resource provides general information about family mediation and the procedures described by its publisher.",
+    url: resources[2].url,
+  },
+];
 
 export default function Famille2() {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const displayedResources = english ? resourcesEnglish : resources;
   return (
     <ResourceSection aria-labelledby="family-resources-title">
       <ResourceTitle id="family-resources-title">
-        Ressources pour approfondir
+        {english ? "Further reading" : "Ressources pour approfondir"}
       </ResourceTitle>
       <ResourceNote>
-        Ces liens mènent vers des sources externes et peuvent concerner d’autres
+        {english ? "These links lead to external sources and may relate to other jurisdictions. They are not a substitute for legal advice tailored to your circumstances." : <>Ces liens mènent vers des sources externes et peuvent concerner d’autres
         juridictions. Ils ne remplacent pas un conseil juridique adapté à votre
-        situation.
+        situation.</>}
       </ResourceNote>
       <ResourceGrid>
-        {resources.map(({ title, description, url }) => (
+        {displayedResources.map(({ title, description, url }) => (
           <ResourceCard key={title}>
             <h3>{title}</h3>
             <p>{description}</p>
@@ -116,9 +137,9 @@ export default function Famille2() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Consulter la ressource externe : ${title}`}
+              aria-label={`${english ? "View external resource:" : "Consulter la ressource externe :"} ${title}`}
             >
-              Lire la ressource
+              {english ? "Read resource" : "Lire la ressource"}
             </ResourceLink>
           </ResourceCard>
         ))}

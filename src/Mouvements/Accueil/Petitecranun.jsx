@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useLanguage } from "../../LanguageContext";
 
 // Styles définis comme un objet constant
 const styles = {
@@ -68,26 +69,26 @@ const ScrollText = () => {
 };
 
 const DefilTextBoucle = () => {
+  const { language } = useLanguage();
   const texts = [
-    "Votre défense, notre priorité.",
-    "L'intégrité au service de la justice.",
-    "Votre avocat, votre voix.",
-    "Faites confiance à notre expertise pour défendre vos droits.",
-    "Pour une justice équitable et accessible.",
-    "Nous faisons valoir vos droits, avec rigueur et conviction.",
-    "La loi à votre service, la justice dans notre cœur.",
-    "Des solutions juridiques claires pour un avenir serein.",
-    "Parce que chaque droit mérite d'être défendu.",
-    "L'assistance juridique, avec professionnalisme et humanité.",
-    "Les bons conseils, pour les bonnes décisions.",
-    "La justice, c'est notre métier, votre droit notre mission.",
-    "Avocats passionnés, résultats garantis.",
-    "Un partenaire juridique de confiance pour tous vos défis.",
-    "Nous défendons vos intérêts, pas seulement votre cause.",
-    "Pour la justice, pour vos droits.",
-    "Confiance et expertise pour des résultats durables.",
-  
-    "Justice, équité, et défense de vos droits.",
+    ["Votre défense, notre priorité.", "Your defence, our priority."],
+    ["L'intégrité au service de la justice.", "Integrity in the service of justice."],
+    ["Votre avocat, votre voix.", "Your lawyer, your voice."],
+    ["Faites confiance à notre expertise pour défendre vos droits.", "Trust our expertise to defend your rights."],
+    ["Pour une justice équitable et accessible.", "For fair and accessible justice."],
+    ["Nous faisons valoir vos droits, avec rigueur et conviction.", "We uphold your rights with rigour and conviction."],
+    ["La loi à votre service, la justice dans notre cœur.", "The law at your service; justice at the heart of what we do."],
+    ["Des solutions juridiques claires pour un avenir serein.", "Clear legal solutions for peace of mind."],
+    ["Parce que chaque droit mérite d'être défendu.", "Because every right deserves to be defended."],
+    ["L'assistance juridique, avec professionnalisme et humanité.", "Legal support delivered with professionalism and humanity."],
+    ["Les bons conseils, pour les bonnes décisions.", "Sound advice for the right decisions."],
+    ["La justice, c'est notre métier, votre droit notre mission.", "Justice is our profession; protecting your rights is our mission."],
+    ["Avocats passionnés, résultats garantis.", "Committed lawyers, results you can rely on."],
+    ["Un partenaire juridique de confiance pour tous vos défis.", "A trusted legal partner for every challenge."],
+    ["Nous défendons vos intérêts, pas seulement votre cause.", "We protect your interests, not merely your case."],
+    ["Pour la justice, pour vos droits.", "For justice, for your rights."],
+    ["Confiance et expertise pour des résultats durables.", "Trust and expertise for lasting results."],
+    ["Justice, équité, et défense de vos droits.", "Justice, fairness and the defence of your rights."],
   ];
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
@@ -109,7 +110,7 @@ const DefilTextBoucle = () => {
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.5 }}
       >
-        {texts[currentTextIndex]}
+        {texts[currentTextIndex][language === "en" ? 1 : 0]}
       </motion.div>
     </AnimatePresence>
   );

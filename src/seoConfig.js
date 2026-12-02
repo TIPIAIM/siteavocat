@@ -1,5 +1,36 @@
 export const SITE_URL = "https://www.aod-avocats.com";
 export const SITE_IMAGE = `${SITE_URL}/img/aodurl.png`;
+export const BUSINESS_INFO = {
+  name: "AOD AVOCATS SCPA",
+  phone: "+224 622 25 35 36",
+  phoneHref: "tel:+224622253536",
+  email: "contact@aod-avocats.com",
+  address:
+    "Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn, Conakry, République de Guinée",
+  streetAddress:
+    "Minière Cité 2ème Etage, Immeuble Yansané, Commune de Dixinn",
+  locality: "Conakry",
+  countryCode: "GN",
+  hours: "Lun–Sam : 08:00–18:00",
+  hoursEn: "Mon–Sat: 08:00–18:00",
+  coordinates: { latitude: 9.56859049940726, longitude: -13.660062530509633 },
+  services: [
+    "Droit des affaires",
+    "Droit civil",
+    "Droit pénal",
+    "Droit fiscal",
+    "Droit minier et environnemental",
+    "Droit du travail et droit social",
+    "Droit de la famille",
+    "Arbitrage et médiation",
+    "Contentieux",
+    "Audit juridique",
+    "Conseil juridique",
+    "Assistance juridique",
+    "Droit du sport",
+  ],
+};
+
 export const PAGE_SEO = {
   "/": {
     "path": "/",
@@ -107,6 +138,115 @@ export const PAGE_SEO = {
     "description": "Rencontrez les avocats et juristes du cabinet à Conakry et découvrez leurs fonctions et domaines d’intervention."
   }
 };
+
+export const PAGE_SEO_EN = {
+  "/": {
+    title: "Law Firm in Conakry | AOD AVOCATS",
+    description:
+      "Based in Conakry since 2022, AOD AVOCATS advises and supports individuals and businesses in legal counsel and litigation in Guinea.",
+  },
+  "/contact": {
+    title: "Contact a Lawyer in Conakry | AOD AVOCATS",
+    description:
+      "Contact AOD AVOCATS in Conakry by form, telephone or email, or find the office for legal advice and representation.",
+  },
+  "/apropos": {
+    title: "Our Law Firm in Conakry | AOD AVOCATS",
+    description:
+      "Learn about AOD AVOCATS, an independent law firm founded in Conakry in 2022, and its commitment to loyalty, rigour and confidentiality.",
+  },
+  "/article": {
+    title: "Legal Publications and Analysis | AOD AVOCATS",
+    description:
+      "Read the firm's publications on business law, employment law, taxation and legal matters in Guinea.",
+  },
+  "/nosexpertises": {
+    title: "Practice Areas in Guinea | AOD AVOCATS",
+    description:
+      "Explore our practice areas in Conakry, including business, employment, tax, mining, criminal and family law, and arbitration.",
+  },
+  "/savoir-faire": {
+    title: "Legal Advice and Support | AOD AVOCATS",
+    description:
+      "Explore the firm's services in Conakry: legal advice, audits, assistance and litigation representation for individuals and businesses.",
+  },
+  "/affairee": {
+    title: "Business Law in Conakry | AOD AVOCATS",
+    description:
+      "Contracts, companies and governance: the firm advises businesses and entrepreneurs on business law in Conakry and Guinea.",
+  },
+  "/famillee": {
+    title: "Family Law in Conakry | AOD AVOCATS",
+    description:
+      "The firm advises individuals on family law in Conakry, both in a consultative role and in resolving disputes.",
+  },
+  "/fiscalitee": {
+    title: "Tax Law in Guinea | AOD AVOCATS",
+    description:
+      "The firm advises businesses and individuals on tax law in Guinea, including obligations, audits and tax disputes.",
+  },
+  "/minierr": {
+    title: "Mining and Environmental Law in Guinea | AOD AVOCATS",
+    description:
+      "Legal support for mining activities in Guinea, including contracts, regulation and environmental matters.",
+  },
+  "/securitee": {
+    title: "Social Security Law in Guinea | AOD AVOCATS",
+    description:
+      "Explore our social and social security law support for employers and employees in Guinea.",
+  },
+  "/travail": {
+    title: "Employment Law in Conakry | AOD AVOCATS",
+    description:
+      "Employment contracts, workplace relations and employment disputes: the firm advises employers and employees in Conakry.",
+  },
+  "/penall": {
+    title: "Criminal Defence in Conakry | AOD AVOCATS",
+    description:
+      "The firm supports individuals and businesses in criminal law, defending their rights and assisting with proceedings in Guinea.",
+  },
+  "/sport": {
+    title: "Sports Law in Guinea | AOD AVOCATS",
+    description:
+      "Explore our sports law support, including advice, contracts and dispute resolution in Guinea.",
+  },
+  "/arbitrage": {
+    title: "Arbitration and Dispute Resolution | AOD AVOCATS",
+    description:
+      "The firm supports businesses with arbitration and the resolution of commercial disputes in Guinea.",
+  },
+  "/contentieux": {
+    title: "Litigation and Representation in Conakry | AOD AVOCATS",
+    description:
+      "Support and representation in civil, commercial and employment disputes in Conakry.",
+  },
+  "/audit": {
+    title: "Legal Audit in Guinea | AOD AVOCATS",
+    description:
+      "Have your contracts, documents and practices reviewed: the firm helps organisations assess legal risks in Guinea.",
+  },
+  "/conseil": {
+    title: "Legal Advice in Conakry | AOD AVOCATS",
+    description:
+      "The firm advises individuals and businesses in Conakry on decisions, contracts and securing their projects.",
+  },
+  "/assistance-juridique": {
+    title: "Legal Assistance in Guinea | AOD AVOCATS",
+    description:
+      "Explore the firm's legal assistance in Conakry for your procedures, projects and the protection of your interests.",
+  },
+  "/acces-cabinet": {
+    title: "Visit Our Law Firm in Conakry | AOD AVOCATS",
+    description:
+      "Find AOD AVOCATS in Conakry and plan your route to the office.",
+  },
+  "/equipe-cabinet": {
+    title: "Lawyers and Legal Team in Conakry | AOD AVOCATS",
+    description:
+      "Meet the firm's lawyers and legal professionals in Conakry and learn about their roles and practice areas.",
+  },
+};
+
 export const PAGE_ALIASES = {
   "/accueil": "/",
   "/asistance": "/assistance-juridique",
@@ -141,29 +281,50 @@ export const businessSchema = {
     {
       "@type": "LegalService",
       "@id": `${SITE_URL}/#cabinet`,
-      name: "AOD AVOCATS",
+      name: BUSINESS_INFO.name,
       url: `${SITE_URL}/`,
       logo: SITE_IMAGE,
       image: SITE_IMAGE,
-      telephone: "+224 622 253 536",
-      email: "contact@aod-avocats.com",
+      telephone: BUSINESS_INFO.phone,
+      email: BUSINESS_INFO.email,
+      knowsAbout: BUSINESS_INFO.services,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+          ],
+          opens: "08:00",
+          closes: "18:00",
+        },
+      ],
       sameAs: [
         "https://web.facebook.com/people/AOD-Avocats/61569855070493/",
         "https://www.instagram.com/aod.avocats.com/",
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "2e étage, Immeuble Yansané, Cité Minière, Dixinn",
-        addressLocality: "Conakry",
-        addressCountry: "GN",
+        streetAddress: BUSINESS_INFO.streetAddress,
+        addressLocality: BUSINESS_INFO.locality,
+        addressCountry: BUSINESS_INFO.countryCode,
       },
       areaServed: { "@type": "Country", name: "Guinée" },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: BUSINESS_INFO.coordinates.latitude,
+        longitude: BUSINESS_INFO.coordinates.longitude,
+      },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "AOD AVOCATS",
+      name: BUSINESS_INFO.name,
       inLanguage: "fr-GN",
       publisher: { "@id": `${SITE_URL}/#cabinet` },
     },

@@ -24,6 +24,7 @@ import {
   TEAM_PUBLIC_CONTACT,
   TEAM_SITE_URL,
 } from "./teamData";
+import { useLanguage } from "../../LanguageContext";
 
 /* =========================================================
    DATA (doit matcher la liste)
@@ -37,6 +38,9 @@ function initialsFromName(name = "") {
 
 export default function EquipeCabinetProfilePage() {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const english = language === "en";
+  const t = (fr, en) => (english ? en : fr);
   const { slug } = useParams();
 
   const member = useMemo(
@@ -51,14 +55,14 @@ export default function EquipeCabinetProfilePage() {
     return (
       <Page>
         <SEO
-          title="Profil introuvable | AOD AVOCATS"
-          description="Le profil demandé est introuvable. Consultez la page équipe AOD AVOCATS."
+          title={t("Profil introuvable | AOD AVOCATS", "Profile not found | AOD AVOCATS")}
+          description={t("Le profil demandé est introuvable. Consultez la page équipe AOD AVOCATS.", "The requested profile could not be found. Visit the AOD AVOCATS team page.")}
           canonicalUrl={canonicalUrl}
           noIndex
           ogType="website"
           siteName="AOD AVOCATS"
-          ogLocale="fr_GN"
-          lang="fr"
+          ogLocale={english ? "en_GB" : "fr_GN"}
+          lang={language}
         />
 
         <div className="mt-20">
@@ -67,11 +71,11 @@ export default function EquipeCabinetProfilePage() {
 
         <Shell>
           <GlassCard>
-            <h1>Profil introuvable</h1>
-            <p>Le lien semble incorrect. Retournez vers la page équipe.</p>
+            <h1>{t("Profil introuvable", "Profile not found")}</h1>
+            <p>{t("Le lien semble incorrect. Retournez vers la page équipe.", "This link may be incorrect. Please return to the team page.")}</p>
             <BackLink to={TEAM_PAGE_PATH}>
               <ArrowLeft size={18} />
-              Retour à l’équipe
+              {t("Retour à l’équipe", "Back to the team")}
             </BackLink>
           </GlassCard>
         </Shell>
@@ -84,20 +88,29 @@ export default function EquipeCabinetProfilePage() {
   }
 
   const name = member.fullName?.trim();
-  const jobTitle = (member.title || member.role || "Avocat").trim();
-  const location = (member.location || "Conakry").trim();
-  const areas = (member.practiceAreas || [])
+  const jobTitle = (english ? member.titleEn || member.roleEn : member.title || member.role || "Avocat").trim();
+  const role = (english ? member.roleEn || member.role : member.role).trim();
+  const location = (english ? member.locationEn || member.location : member.location || "Conakry").trim();
+  const areas = (english ? member.practiceAreasEn || member.practiceAreas : member.practiceAreas || [])
     .map((a) => String(a).trim())
     .filter(Boolean);
-  const languages = (member.languages || [])
+  const languages = (english ? member.languagesEn || member.languages : member.languages || [])
     .map((l) => String(l).trim())
     .filter(Boolean);
 
-  const seoTitle = `${name} | ${jobTitle} à ${location} | AOD AVOCATS`;
-  const hasDetailedBio = Boolean(member.bioLong?.trim());
+  const seoTitle = english
+    ? `${name} | ${jobTitle} in ${location} | AOD AVOCATS`
+    : `${name} | ${jobTitle} à ${location} | AOD AVOCATS`;
+  const bio = english ? member.bioLongEn || member.bioLong : member.bioLong;
+  const credentials = english ? member.credentialsEn || member.credentials || [] : member.credentials || [];
+  const hasDetailedBio = Boolean(bio?.trim());
   const profileDescription = hasDetailedBio
-    ? `${name}, ${jobTitle} au cabinet AOD AVOCATS à ${location}. ${member.bioLong}`
-    : `${name}, ${jobTitle} au sein de AOD AVOCATS à ${location}. Consultez ses domaines d’intervention et contactez le cabinet.`;
+    ? english
+      ? `${name}, ${jobTitle} at AOD AVOCATS in ${location}. ${bio}`
+      : `${name}, ${jobTitle} au cabinet AOD AVOCATS à ${location}. ${bio}`
+    : english
+      ? `${name}, ${jobTitle} at AOD AVOCATS in ${location}. Explore their areas of practice and contact the firm.`
+      : `${name}, ${jobTitle} au sein de AOD AVOCATS à ${location}. Consultez ses domaines d’intervention et contactez le cabinet.`;
   const seoDescription =
     profileDescription.length > 160
       ? `${profileDescription.slice(0, 157).trimEnd()}…`
@@ -118,13 +131,13 @@ export default function EquipeCabinetProfilePage() {
             {
               "@type": "ListItem",
               position: 1,
-              name: "Accueil",
+              name: english ? "Home" : "Accueil",
               item: `${TEAM_SITE_URL}/`,
             },
             {
               "@type": "ListItem",
               position: 2,
-              name: "Notre équipe",
+              name: english ? "Our team" : "Notre équipe",
               item: `${TEAM_SITE_URL}${TEAM_PAGE_PATH}`,
             },
             {
@@ -140,7 +153,7 @@ export default function EquipeCabinetProfilePage() {
           "@id": `${TEAM_SITE_URL}/#legalservice`,
           name: "AOD AVOCATS",
           url: `${TEAM_SITE_URL}/`,
-          areaServed: "Conakry, Guinée",
+          areaServed: english ? "Conakry, Guinea" : "Conakry, Guinée",
           email: TEAM_PUBLIC_CONTACT.email,
           telephone: TEAM_PUBLIC_CONTACT.phone,
         },
@@ -173,8 +186,8 @@ export default function EquipeCabinetProfilePage() {
         imageAlt={`${name} — ${jobTitle} | AOD AVOCATS`}
         ogType="profile"
         siteName="AOD AVOCATS"
-        ogLocale="fr_GN"
-        lang="fr"
+        ogLocale={english ? "en_GB" : "fr_GN"}
+        lang={language}
         noIndex={!hasDetailedBio}
         schema={schema}
       />
@@ -194,7 +207,7 @@ export default function EquipeCabinetProfilePage() {
         >
           <BackLink to={TEAM_PAGE_PATH}>
             <ArrowLeft size={18} />
-            Retour à l’équipe
+            {t("Retour à l’équipe", "Back to the team")}
           </BackLink>
         </TopBar>
 
@@ -216,7 +229,7 @@ export default function EquipeCabinetProfilePage() {
             <HeaderInfo>
               <H1>{name}</H1>
               <Subline>
-                <Pill>{member.role}</Pill>
+                <Pill>{role}</Pill>
                 <span>{jobTitle}</span>
               </Subline>
 
@@ -234,11 +247,11 @@ export default function EquipeCabinetProfilePage() {
               <ContactRow>
                 <ContactBtn href={TEAM_PUBLIC_CONTACT.emailHref}>
                   <Mail size={16} />
-                  Contacter le cabinet
+                  {t("Contacter le cabinet", "Contact the firm")}
                 </ContactBtn>
                 <ContactBtn href={TEAM_PUBLIC_CONTACT.phoneHref}>
                   <Phone size={16} />
-                  Appeler le cabinet
+                  {t("Appeler le cabinet", "Call the firm")}
                 </ContactBtn>
               </ContactRow>
             </HeaderInfo>
@@ -252,10 +265,10 @@ export default function EquipeCabinetProfilePage() {
             animate={reduceMotion ? false : { opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.06 }}
           >
-            <SectionTitle>À propos</SectionTitle>
+            <SectionTitle>{t("À propos", "About")}</SectionTitle>
             <Text>
-              {member.bioLong ||
-                "La présentation détaillée de ce membre n’est pas encore publiée. Pour toute question sur son rôle ou les domaines d’intervention du cabinet, contactez notre équipe."}
+              {bio ||
+                t("La présentation détaillée de ce membre n’est pas encore publiée. Pour toute question sur son rôle ou les domaines d’intervention du cabinet, contactez notre équipe.", "A detailed profile for this team member has not yet been published. For questions about their role or the firm’s areas of practice, please contact our team.")}
             </Text>
           </MainCard>
 
@@ -263,7 +276,7 @@ export default function EquipeCabinetProfilePage() {
             <SideCard>
               <SideTitle>
                 <BriefcaseBusiness size={16} />
-                Domaines
+                {t("Domaines", "Areas of practice")}
               </SideTitle>
               <Chips>
                 {(areas.length ? areas : ["—"]).map((a) => (
@@ -272,14 +285,14 @@ export default function EquipeCabinetProfilePage() {
               </Chips>
             </SideCard>
 
-            {(member.credentials || []).length ? (
+            {credentials.length ? (
               <SideCard>
                 <SideTitle>
                   <BadgeCheck size={16} />
-                  Parcours & certifications
+                  {t("Parcours & certifications", "Education & qualifications")}
                 </SideTitle>
                 <Ul>
-                  {member.credentials.map((credential) => (
+                  {credentials.map((credential) => (
                     <li key={credential}>{credential}</li>
                   ))}
                 </Ul>

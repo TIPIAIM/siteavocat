@@ -6,6 +6,7 @@ import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import PropTypes from "prop-types";
 import SEO from "../Savoirfaire/Seoglobale";
 import { createSocialImageUrl } from "./articleShareMetadata";
+import { useLanguage } from "../../LanguageContext";
 
 const Navigation = lazy(() =>
   import("../Navigatpublic/BardeNavigationPublic")
@@ -438,6 +439,8 @@ export default function ArticleReadingLayout({
 }) {
   const [progress, setProgress] = useState(0);
   const { pathname } = useLocation();
+  const { language } = useLanguage();
+  const en = language === "en";
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -488,7 +491,7 @@ export default function ArticleReadingLayout({
       <Page>
         <ReadingProgress
           role="progressbar"
-          aria-label="Progression de lecture"
+          aria-label={en ? "Reading progress" : "Progression de lecture"}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
@@ -502,7 +505,7 @@ export default function ArticleReadingLayout({
           <HeroInner>
             <BackLink to="/article">
               <ArrowLeft size={17} aria-hidden="true" />
-              Retour aux articles
+              {en ? "Back to articles" : "Retour aux articles"}
             </BackLink>
             <Category>{category}</Category>
             <Title>{title}</Title>
@@ -510,14 +513,18 @@ export default function ArticleReadingLayout({
           </HeroInner>
         </Hero>
         <Main>
-          <ShareBar aria-label="Partager cet article">
-            <h2>Partager cet article</h2>
+          <ShareBar aria-label={en ? "Share this article" : "Partager cet article"}>
+            <h2>{en ? "Share this article" : "Partager cet article"}</h2>
             <ShareLink
               $network="whatsapp"
               href={`https://api.whatsapp.com/send?text=${shareText}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Partager « ${title} » sur WhatsApp avec son aperçu`}
+              aria-label={
+                en
+                  ? `Share “${title}” on WhatsApp with its preview`
+                  : `Partager « ${title} » sur WhatsApp avec son aperçu`
+              }
             >
               <FaWhatsapp aria-hidden="true" />
               WhatsApp
@@ -527,7 +534,11 @@ export default function ArticleReadingLayout({
               href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Partager « ${title} » sur Facebook avec son aperçu`}
+              aria-label={
+                en
+                  ? `Share “${title}” on Facebook with its preview`
+                  : `Partager « ${title} » sur Facebook avec son aperçu`
+              }
             >
               <FaFacebookF aria-hidden="true" />
               Facebook
@@ -537,7 +548,11 @@ export default function ArticleReadingLayout({
               href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Partager « ${title} » sur LinkedIn avec son aperçu`}
+              aria-label={
+                en
+                  ? `Share “${title}” on LinkedIn with its preview`
+                  : `Partager « ${title} » sur LinkedIn avec son aperçu`
+              }
             >
               <FaLinkedinIn aria-hidden="true" />
               LinkedIn
@@ -545,8 +560,8 @@ export default function ArticleReadingLayout({
           </ShareBar>
           <ReadingGrid $hasContents={contents.length > 0}>
             {contents.length > 0 && (
-              <Contents aria-label="Sommaire de l’article">
-                <h2>Dans cet article</h2>
+              <Contents aria-label={en ? "Article contents" : "Sommaire de l’article"}>
+                <h2>{en ? "In this article" : "Dans cet article"}</h2>
                 <ul>
                   {contents.map(({ id, label }) => (
                     <li key={id}>
@@ -560,14 +575,17 @@ export default function ArticleReadingLayout({
           </ReadingGrid>
           <Closing>
             <div>
-              <h2>Une question sur votre situation ?</h2>
+              <h2>
+                {en ? "Do you have a question about your situation?" : "Une question sur votre situation ?"}
+              </h2>
               <p>
-                Cet article apporte des repères généraux et ne remplace pas un
-                conseil adapté à votre dossier.
+                {en
+                  ? "This article provides general guidance and is not a substitute for advice tailored to your matter."
+                  : "Cet article apporte des repères généraux et ne remplace pas un conseil adapté à votre dossier."}
               </p>
             </div>
             <ContactLink to="/contact">
-              Échanger avec le cabinet
+              {en ? "Speak to the firm" : "Échanger avec le cabinet"}
               <ArrowUpRight size={16} aria-hidden="true" />
             </ContactLink>
           </Closing>

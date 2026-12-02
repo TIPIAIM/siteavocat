@@ -5,8 +5,13 @@ import "aos/dist/aos.css";
 import { Link } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
+import PropTypes from "prop-types";
 
-const texts = ["RIGUEUR", "LOYAUTÉ", "INTÉGRITÉ", "JUSTICE", "EXCELLENCE"];
+const texts = {
+  fr: ["RIGUEUR", "LOYAUTÉ", "INTÉGRITÉ", "JUSTICE", "EXCELLENCE"],
+  en: ["DILIGENCE", "LOYALTY", "INTEGRITY", "JUSTICE", "EXCELLENCE"],
+};
 
 const BackButton = styled(Link)`
   display: flex;
@@ -66,6 +71,7 @@ const styles = {
 };
 
 export default function Erreur() {
+  const { language } = useLanguage();
   useEffect(() => {
     AOS.init({ duration: 1500, once: true });
   }, []);
@@ -81,37 +87,45 @@ export default function Erreur() {
       <div className={styles.backdrop}></div>
       <BackButton
           to="/"
-          aria-label="Retour aux expertises"
+          aria-label={language === "en" ? "Back to our expertise" : "Retour aux expertises"}
           data-aos="fade-up"
           data-aos-delay="300"
         >
           <FaArrowLeft size={24} />
         </BackButton>
       <div className={styles.content} data-aos="fade-up">
-        <h1 className={styles.text}>404 - Page non trouvée</h1>
-        <MarqueeText />
-        <p className={styles.slogan}>AVOCAT À LA COUR</p>
+        <h1 className={styles.text}>
+          {language === "en" ? "404 - Page not found" : "404 - Page non trouvée"}
+        </h1>
+        <MarqueeText language={language} />
+        <p className={styles.slogan}>
+          {language === "en" ? "BARRISTER-AT-LAW" : "AVOCAT À LA COUR"}
+        </p>
        
       </div>
     </div>
   );
 }
 
-const MarqueeText = () => {
+const MarqueeText = ({ language }) => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      setCurrentTextIndex((prevIndex) => (prevIndex + 1) % texts.length);
+      setCurrentTextIndex((prevIndex) => (prevIndex + 1) % texts[language].length);
     }, 2000);
     return () => clearInterval(intervalId);
-  }, []);
+  }, [language]);
 
   return (
     <div data-aos="fade-up" data-aos-delay="200">
       <h2 className="text-3xl md:text-4xl font-bold">
-        {texts[currentTextIndex]}
+        {texts[language][currentTextIndex]}
       </h2>
     </div>
   );
+};
+
+MarqueeText.propTypes = {
+  language: PropTypes.oneOf(["fr", "en"]).isRequired,
 };

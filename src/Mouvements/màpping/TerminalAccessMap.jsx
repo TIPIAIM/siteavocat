@@ -4,6 +4,8 @@ import styled, { keyframes } from "styled-components";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { colors } from "../../Styles/colors";
 import PropTypes from "prop-types";
+import { BUSINESS_INFO } from "../../seoConfig";
+import { useLanguage } from "../../LanguageContext";
 // ---------- Helpers palette (fallbacks si une clé n'existe pas) ----------
 const c = (key, fallback) => (colors && colors[key] ? colors[key] : fallback);
 
@@ -31,12 +33,15 @@ function haversineKm(lat1, lon1, lat2, lon2) {
 
 export default function TerminalAccessMap({
   // ✅ AOD AVOCATS (par défaut)
-  title = "AOD AVOCATS",
-  subtitle = "Localisation du cabinet. Cliquez sur Itinéraire pour lancer la navigation.",
-  destination = { lat: 9.56859049940726, lng: -13.660062530509633 },
-  address = "AOD AVOCATS, Conakry",
-  phone = "+224 624 13 55 50",
-  hours = "Lun–Ven : 08:00–18:00",
+  title = BUSINESS_INFO.name,
+  subtitle,
+  destination = {
+    lat: BUSINESS_INFO.coordinates.latitude,
+    lng: BUSINESS_INFO.coordinates.longitude,
+  },
+  address = BUSINESS_INFO.address,
+  phone = BUSINESS_INFO.phone,
+  hours = BUSINESS_INFO.hours,
 
   // ✅ Iframe Google Maps (NOUVEAU — uniquement celui-ci)
   embedSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d778.6653665558894!2d-13.660062530509633!3d9.56859049940726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf1cd78f8870d4b5%3A0x76b48c4973d94356!2sAOD%20AVOCATS!5e1!3m2!1sfr!2s!4v1767099576023!5m2!1sfr!2s",
@@ -44,6 +49,8 @@ export default function TerminalAccessMap({
   defaultTravelMode = "driving", // driving | walking
   showDistance = true,
 }) {
+  const { language } = useLanguage();
+  const en = language === "en";
   const reduceMotion = useReducedMotion();
 
   const [travelMode, setTravelMode] = useState(defaultTravelMode);
@@ -91,27 +98,52 @@ export default function TerminalAccessMap({
     window.open(`${base}&query=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
   };
 
-  const safeCopy = async (text, okMsg = "Copié") => {
+  const safeCopy = async (
+    text,
+    okMsg = en ? "Copied" : "Copié"
+  ) => {
     try {
       await navigator.clipboard.writeText(text);
       setToast({ type: "ok", msg: okMsg });
       return true;
     } catch {
-      setToast({ type: "error", msg: "Copie impossible sur ce navigateur." });
+      setToast({
+        type: "error",
+        msg: en
+          ? "Copying is not available in this browser."
+          : "Copie impossible sur ce navigateur.",
+      });
       return false;
     }
 
   };
 
-  const copyAddress = () => safeCopy(address, "Adresse copiée.");
-  const copyCoords = () => safeCopy(`${destination.lat}, ${destination.lng}`, "Coordonnées copiées.");
-  const copyDirectionsLink = () => safeCopy(buildDirectionsUrl(true), "Lien d’itinéraire copié.");
-  const copyEmbedSrc = () => safeCopy(embedSrc, "Lien iframe copié.");
+  const copyAddress = () =>
+    safeCopy(address, en ? "Address copied." : "Adresse copiée.");
+  const copyCoords = () =>
+    safeCopy(
+      `${destination.lat}, ${destination.lng}`,
+      en ? "Coordinates copied." : "Coordonnées copiées."
+    );
+  const copyDirectionsLink = () =>
+    safeCopy(
+      buildDirectionsUrl(true),
+      en ? "Directions link copied." : "Lien d’itinéraire copié."
+    );
+  const copyEmbedSrc = () =>
+    safeCopy(embedSrc, en ? "Map embed link copied." : "Lien iframe copié.");
 
   const locateMe = () => {
     if (!navigator.geolocation) {
-      setGeoError("La géolocalisation n’est pas supportée sur ce navigateur.");
-      setToast({ type: "error", msg: "Géolocalisation non supportée." });
+      setGeoError(
+        en
+          ? "Geolocation is not supported by this browser."
+          : "La géolocalisation n’est pas supportée sur ce navigateur."
+      );
+      setToast({
+        type: "error",
+        msg: en ? "Geolocation is not supported." : "Géolocalisation non supportée.",
+      });
       return;
     }
 
@@ -122,12 +154,24 @@ export default function TerminalAccessMap({
       (pos) => {
         setUserPos({ lat: pos.coords.latitude, lng: pos.coords.longitude });
         setLocating(false);
-        setToast({ type: "ok", msg: "Position détectée." });
+        setToast({
+          type: "ok",
+          msg: en ? "Location detected." : "Position détectée.",
+        });
       },
       () => {
-        setGeoError("Impossible d’obtenir votre position. Autorisez la localisation puis réessayez.");
+        setGeoError(
+          en
+            ? "Unable to get your location. Allow location access and try again."
+            : "Impossible d’obtenir votre position. Autorisez la localisation puis réessayez."
+        );
         setLocating(false);
-        setToast({ type: "error", msg: "Localisation refusée ou indisponible." });
+        setToast({
+          type: "error",
+          msg: en
+            ? "Location access was denied or is unavailable."
+            : "Localisation refusée ou indisponible.",
+        });
       },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }
     );
@@ -144,7 +188,12 @@ export default function TerminalAccessMap({
         transition={{ duration: 0.45 }}
       >
         <H1>{title}</H1>
-        <P>{subtitle}</P>
+        <P>
+          {subtitle ||
+            (en
+              ? "Firm location. Select Directions to start navigation."
+              : "Localisation du cabinet. Cliquez sur Itinéraire pour lancer la navigation.")}
+        </P>
       </Header>
 
       <Grid>
@@ -153,32 +202,32 @@ export default function TerminalAccessMap({
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={reduceMotion ? false : { opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
-          aria-label="Carte Google Maps"
+          aria-label={en ? "Google Maps" : "Carte Google Maps"}
         >
           <MapTopBar>
-            <ModeGroup aria-label="Mode de déplacement">
+            <ModeGroup aria-label={en ? "Travel mode" : "Mode de déplacement"}>
               <ModeBtn
                 type="button"
                 aria-pressed={travelMode === "driving"}
                 onClick={() => setTravelMode("driving")}
               >
-                Voiture
+                {en ? "Driving" : "Voiture"}
               </ModeBtn>
               <ModeBtn
                 type="button"
                 aria-pressed={travelMode === "walking"}
                 onClick={() => setTravelMode("walking")}
               >
-                Marche
+                {en ? "Walking" : "Marche"}
               </ModeBtn>
             </ModeGroup>
 
             <BarActions>
-              <TopBtn type="button" onClick={openDirections} title="Ouvrir l’itinéraire">
-                Itinéraire
+              <TopBtn type="button" onClick={openDirections} title={en ? "Open directions" : "Ouvrir l’itinéraire"}>
+                {en ? "Directions" : "Itinéraire"}
               </TopBtn>
-              <TopBtn type="button" onClick={openOnMaps} title="Ouvrir dans Google Maps">
-                Ouvrir Maps
+              <TopBtn type="button" onClick={openOnMaps} title={en ? "Open in Google Maps" : "Ouvrir dans Google Maps"}>
+                {en ? "Open Maps" : "Ouvrir Maps"}
               </TopBtn>
             </BarActions>
           </MapTopBar>
@@ -194,9 +243,13 @@ export default function TerminalAccessMap({
               onLoad={() => setFrameLoaded(true)}
             />
             <FrameOverlay>
-              <OverlayChip>{frameLoaded ? "Carte prête" : "Chargement…"}</OverlayChip>
+              <OverlayChip>
+                {frameLoaded
+                  ? en ? "Map ready" : "Carte prête"
+                  : en ? "Loading…" : "Chargement…"}
+              </OverlayChip>
               {showDistance && straightDistanceKm != null && (
-                <OverlayChip title="Distance à vol d’oiseau (approx.)">
+                <OverlayChip title={en ? "Approximate straight-line distance" : "Distance à vol d’oiseau (approx.)"}>
                   ≈ {straightDistanceKm.toFixed(straightDistanceKm < 10 ? 2 : 1)} km
                 </OverlayChip>
               )}
@@ -205,15 +258,21 @@ export default function TerminalAccessMap({
 
           <MapFooter>
             <FooterLeft>
-              <Chip>{userPos ? "Position: activée" : "Position: non activée"}</Chip>
               <Chip>
-                Dest: {destination.lat}, {destination.lng}
+                {userPos
+                  ? en ? "Location: enabled" : "Position: activée"
+                  : en ? "Location: not enabled" : "Position: non activée"}
+              </Chip>
+              <Chip>
+                {en ? "Destination" : "Dest"}: {destination.lat}, {destination.lng}
               </Chip>
             </FooterLeft>
 
             <FooterRight>
               <SmallAction type="button" onClick={locateMe} disabled={locating}>
-                {locating ? "Localisation…" : "Me localiser"}
+                {locating
+                  ? en ? "Locating…" : "Localisation…"
+                  : en ? "Find my location" : "Me localiser"}
               </SmallAction>
             </FooterRight>
           </MapFooter>
@@ -224,66 +283,74 @@ export default function TerminalAccessMap({
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={reduceMotion ? false : { opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          aria-label="Informations d’accès"
+          aria-label={en ? "Access information" : "Informations d’accès"}
         >
-          <CardTitle>Informations</CardTitle>
+          <CardTitle>{en ? "Information" : "Informations"}</CardTitle>
 
           <InfoRow>
-            <Label>Adresse</Label>
+            <Label>{en ? "Address" : "Adresse"}</Label>
             <Value>{address}</Value>
           </InfoRow>
 
           <InfoRow>
-            <Label>Coordonnées</Label>
+            <Label>{en ? "Coordinates" : "Coordonnées"}</Label>
             <Value>
               {destination.lat}, {destination.lng}
             </Value>
           </InfoRow>
 
           <InfoRow>
-            <Label>Téléphone</Label>
+            <Label>{en ? "Telephone" : "Téléphone"}</Label>
             <Value>{phone}</Value>
           </InfoRow>
 
           <InfoRow>
-            <Label>Horaires</Label>
-            <Value>{hours}</Value>
+            <Label>{en ? "Opening hours" : "Horaires"}</Label>
+            <Value>
+              {en && hours === BUSINESS_INFO.hours
+                ? BUSINESS_INFO.hoursEn
+                : hours}
+            </Value>
           </InfoRow>
 
           {geoError && <Alert role="alert">{geoError}</Alert>}
 
           <Actions>
             <Btn type="button" onClick={locateMe} disabled={locating}>
-              {locating ? "Localisation…" : "Me localiser"}
+              {locating
+                ? en ? "Locating…" : "Localisation…"
+                : en ? "Find my location" : "Me localiser"}
             </Btn>
 
             <BtnPrimary type="button" onClick={openDirections}>
-              Itinéraire
+              {en ? "Directions" : "Itinéraire"}
             </BtnPrimary>
 
             <BtnGhost type="button" onClick={openOnMaps}>
-              Ouvrir sur Google Maps
+              {en ? "Open in Google Maps" : "Ouvrir sur Google Maps"}
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyAddress}>
-              Copier l’adresse
+              {en ? "Copy address" : "Copier l’adresse"}
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyCoords}>
-              Copier les coordonnées
+              {en ? "Copy coordinates" : "Copier les coordonnées"}
             </BtnGhost>
 
             <BtnGhost type="button" onClick={copyDirectionsLink}>
-              Copier le lien d’itinéraire
+              {en ? "Copy directions link" : "Copier le lien d’itinéraire"}
             </BtnGhost>
 
-            <BtnGhost type="button" onClick={copyEmbedSrc} title="Copie l’URL embed (src de l’iframe)">
-              Copier le lien iframe
+            <BtnGhost type="button" onClick={copyEmbedSrc} title={en ? "Copy the map embed URL (iframe source)" : "Copie l’URL embed (src de l’iframe)"}>
+              {en ? "Copy map embed link" : "Copier le lien iframe"}
             </BtnGhost>
           </Actions>
 
           <Hint>
-            Conseil : autorise “Me localiser” pour que l’itinéraire s’ouvre depuis ta position.
+            {en
+              ? "Tip: allow “Find my location” so directions start from your current location."
+              : "Conseil : autorise “Me localiser” pour que l’itinéraire s’ouvre depuis ta position."}
           </Hint>
         </SideCard>
       </Grid>

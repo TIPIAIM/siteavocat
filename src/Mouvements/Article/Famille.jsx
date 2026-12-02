@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import { ArrowUpRight } from "lucide-react";
 import ArticleReadingLayout from "./ArticleReadingLayout";
-import { articleShareMetadata } from "./articleShareMetadata";
+import { getArticleShareMetadata } from "./articleShareMetadata";
+import { useLanguage } from "../../LanguageContext";
 
 const resources = [
   {
@@ -21,6 +22,24 @@ const resources = [
     description:
       "Cette ressource présente des informations générales sur la médiation familiale et les démarches décrites par son éditeur.",
     url: "https://demarchesadministratives.fr/demarches/faire-appel-a-un-mediateur-familial",
+  },
+];
+
+const englishResources = [
+  {
+    title: "Family mediation",
+    description:
+      "Family mediation provides a framework for dialogue for family members wishing to discuss their disagreements. It may be considered in cases of separation or property disputes.",
+  },
+  {
+    title: "Children’s rights in the event of divorce",
+    description:
+      "When parents separate, questions concerning children should be considered in light of their circumstances and the applicable rules. Mediation can provide a forum for discussion when the parties wish to seek an agreement.",
+  },
+  {
+    title: "Family mediation: practical information",
+    description:
+      "This resource provides general information about family mediation and the procedures described by its publisher.",
   },
 ];
 
@@ -80,13 +99,17 @@ const ResourceLink = styled.a`
 `;
 
 export default function Famille() {
-  const metadata = articleShareMetadata.famille;
+  const { language } = useLanguage();
+  const en = language === "en";
+  const metadata = getArticleShareMetadata("famille", language);
 
   return (
     <ArticleReadingLayout
-      category="Droit de la famille"
-      title="Droit de la famille et médiation"
-      summary="Des ressources d’information pour mieux comprendre la médiation et certains enjeux familiaux."
+      category={en ? "Family law" : "Droit de la famille"}
+      title={en ? "Family law and mediation" : "Droit de la famille et médiation"}
+      summary={en
+        ? "Information resources to help explain mediation and certain family-law issues."
+        : "Des ressources d’information pour mieux comprendre la médiation et certains enjeux familiaux."}
       image={metadata.image}
       imageAlt={metadata.imageAlt}
       seoTitle={metadata.title}
@@ -94,37 +117,43 @@ export default function Famille() {
       seoKeywords={metadata.keywords}
       url={metadata.url}
       contents={[
-        { id: "informations", label: "À propos de ces ressources" },
-        { id: "ressources", label: "Ressources à consulter" },
+        { id: "informations", label: en ? "About these resources" : "À propos de ces ressources" },
+        { id: "ressources", label: en ? "Resources to consult" : "Ressources à consulter" },
       ]}
     >
       <section id="informations">
-        <h2>À propos de ces ressources</h2>
+        <h2>{en ? "About these resources" : "À propos de ces ressources"}</h2>
         <p>
-          Les ressources ci-dessous sont publiées par des sites tiers et peuvent
-          concerner d’autres juridictions. Elles ne remplacent pas un conseil
-          juridique adapté à votre situation.
+          {en
+            ? "The resources below are published by third-party websites and may relate to other jurisdictions. They are not a substitute for legal advice tailored to your circumstances."
+            : "Les ressources ci-dessous sont publiées par des sites tiers et peuvent concerner d’autres juridictions. Elles ne remplacent pas un conseil juridique adapté à votre situation."}
         </p>
       </section>
 
       <section id="ressources">
-        <h2>Ressources à consulter</h2>
+        <h2>{en ? "Resources to consult" : "Ressources à consulter"}</h2>
         <ResourceGrid>
-          {resources.map(({ title, description, url }) => (
+          {resources.map(({ title, description, url }, index) => {
+            const resource = en ? englishResources[index] : { title, description };
+            return (
             <ResourceCard key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3>{resource.title}</h3>
+              <p>{resource.description}</p>
               <ResourceLink
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Consulter la ressource externe : ${title}`}
+                aria-label={
+                  en
+                    ? `View external resource: ${resource.title}`
+                    : `Consulter la ressource externe : ${title}`
+                }
               >
-                Lire la ressource
+                {en ? "Read resource" : "Lire la ressource"}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </ResourceLink>
             </ResourceCard>
-          ))}
+          );})}
         </ResourceGrid>
       </section>
     </ArticleReadingLayout>

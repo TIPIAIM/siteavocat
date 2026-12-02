@@ -5,6 +5,8 @@ import Accueil from "./Mouvements/Accueil/Accueil";
 import GlobalStyle from "./Styles/Globalstylehelve";
 import StructuredData from "./Donnestructure";
 import RouteSeo from "./RouteSeo";
+import { useLanguage } from "./LanguageContext";
+import { LanguageProvider } from "./LanguageProvider";
 
 const Contact = lazy(() => import("./Mouvements/Contact/Contact"));
 const Apropos = lazy(() => import("./Mouvements/Apropos/Apropos"));
@@ -58,9 +60,11 @@ const AccesTerminalPage = lazy(() =>
 );
 
 function PageLoading() {
+  const { t } = useLanguage();
+
   return (
     <main className="page-loading" role="status" aria-live="polite">
-      Chargement…
+      {t("Chargement…", "Loading…")}
     </main>
   );
 }
@@ -69,13 +73,14 @@ function App() {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <GlobalStyle />
-        <StructuredData />
-        <Suspense fallback={null}>
-          <FloatingButton />
-        </Suspense>
-        <Suspense fallback={<PageLoading />}>
-          <Routes>
+        <LanguageProvider>
+          <GlobalStyle />
+          <StructuredData />
+          <Suspense fallback={null}>
+            <FloatingButton />
+          </Suspense>
+          <Suspense fallback={<PageLoading />}>
+            <Routes>
             <Route
               path="/equipe-cabinet/:slug"
               element={<EquipeCabinetProfilePage />}
@@ -116,9 +121,10 @@ function App() {
             <Route path="/monQRCode" element={<MonQRCode />} />
             <Route path="/monQRCodedoc" element={<MonQRCodedocumentekip />} />
             <Route path="*" element={<Petitecrandeux />} />
-          </Routes>
-          <RouteSeo />
-        </Suspense>
+            </Routes>
+            <RouteSeo />
+          </Suspense>
+        </LanguageProvider>
       </BrowserRouter>
     </HelmetProvider>
   );

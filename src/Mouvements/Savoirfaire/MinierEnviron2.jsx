@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Importation du CSS pour AOS
+import { useLanguage } from "../../LanguageContext";
 
 // Initialisation de AOS
 AOS.init({
@@ -111,6 +112,8 @@ const OverlayBottom = styled.div`
 `;
 
 const Minier2 = () => {
+  const { language } = useLanguage();
+  const english = language === "en";
   useEffect(() => {
     AOS.refresh(); // Rafraîchir AOS après le rendu
   }, []);
@@ -121,18 +124,18 @@ const Minier2 = () => {
         <ContentWrapper>
           <OverlayTop />
           <OverlayBottom />
-          <Title data-aos="fade-up">Le lien</Title>
+          <Title data-aos="fade-up">{english ? "The link" : "Le lien"}</Title>
           <section data-aos="fade-up" data-aos-delay="300">
             <Paragraph>
-              Le droit minier et le droit de l`environnement sont étroitement
+              {english ? "Mining law and environmental law are closely connected because mining activities often have a significant impact on the environment. Reform of the Mining Code aims to better integrate environmental considerations into procedures for granting mining titles and strengthen the assessment of mining projects’ ecological impacts." : <>Le droit minier et le droit de l`environnement sont étroitement
               liés, car les activités minières ont souvent des impacts
               significatifs sur l`environnement. Une réforme du code minier vise
               à mieux intégrer les considérations environnementales dans les
               procédures d`octroi de titres miniers et à renforcer l`évaluation
-              des impacts écologiques des projets miniers.
+              des impacts écologiques des projets miniers.</>}
             </Paragraph>
             <Paragraph>
-              Pour approfondir ce sujet, consultez ces articles :
+              {english ? "For further reading, consult these resources:" : "Pour approfondir ce sujet, consultez ces articles :"}
               <a
                 href="https://www.vie-publique.fr/rapport/32093-droit-minier-et-droit-de-lenvironnement"
                 target="_blank"
@@ -157,72 +160,75 @@ const Minier2 = () => {
 
         <ContentWrapper>
           <OverlayBottom />
-          <Title data-aos="fade-up">Les Litiges</Title>
+          <Title data-aos="fade-up">{english ? "Disputes" : "Les Litiges"}</Title>
           <section data-aos="fade-up" data-aos-delay="300">
             <Paragraph>
-              Les litiges miniers et environnementaux sont souvent complexes et
+              {english ? "Mining and environmental disputes are often complex and require careful attention to minimise legal risks and protect the environment. In this context, it is essential to consider several legal and environmental matters that may affect businesses operating in the mining sector." : <>Les litiges miniers et environnementaux sont souvent complexes et
               nécessitent une attention particulière pour minimiser les risques
               juridiques et protéger l`environnement. Dans ce contexte, il est
               essentiel de prendre en compte plusieurs aspects légaux et
               environnementaux qui peuvent affecter les entreprises opérant dans
-              le secteur minier.
+              le secteur minier.</>}
             </Paragraph>
             <Paragraph>
-              Nos objectifs sont de fournir des conseils juridiques stratégiques
+              {english ? "Our aim is to provide strategic legal advice to help businesses:" : <>Nos objectifs sont de fournir des conseils juridiques stratégiques
               afin d`aider les entreprises à :
+              </>}
             </Paragraph>
             <List>
               <ListItem>
-                Gérer les conflits liés à l`extraction minière et à l`impact
+                {english ? "Manage disputes relating to mining operations and environmental impact." : <>Gérer les conflits liés à l`extraction minière et à l`impact
                 environnemental.
+                </>}
               </ListItem>
               <ListItem>
-                Conformité avec les régulations locales et internationales
-                concernant l`exploitation des ressources naturelles.
+                {english ? "Comply with local and international regulations on the exploitation of natural resources." : "Conformité avec les régulations locales et internationales concernant l`exploitation des ressources naturelles."}
               </ListItem>
               <ListItem>
-                Minimiser les risques d`amendes et de sanctions pour non-respect
+                {english ? "Minimise the risk of fines and sanctions for failing to meet environmental standards." : <>Minimiser les risques d`amendes et de sanctions pour non-respect
                 des normes environnementales.
+                </>}
               </ListItem>
               <ListItem>
-                Trouver des solutions amiables avant de se lancer dans des
+                {english ? "Seek amicable solutions before commencing court proceedings." : <>Trouver des solutions amiables avant de se lancer dans des
                 procédures judiciaires.
+                </>}
               </ListItem>
               <ListItem>
-                Préserver leur réputation tout en respectant les normes
+                {english ? "Protect their reputation while complying with environmental standards." : <>Préserver leur réputation tout en respectant les normes
                 environnementales.
+                </>}
               </ListItem>
             </List>
           </section>
           <section data-aos="fade-up" data-aos-delay="500">
-            <Subtitle>1. Les Différents Types de Litiges Miniers</Subtitle>
+            <Subtitle>{english ? "1. Different types of mining disputes" : "1. Les Différents Types de Litiges Miniers"}</Subtitle>
             <Paragraph>
-              Les entreprises minières peuvent être confrontées à des litiges
-              concernant :
+              {english ? "Mining businesses may face disputes concerning:" : "Les entreprises minières peuvent être confrontées à des litiges concernant :"}
             </Paragraph>
             <List>
-              <ListItem>Extraction illégale de ressources</ListItem>
-              <ListItem>Violation des contrats d`exploitation</ListItem>
-              <ListItem>Non-respect des permis d`exploitation minière</ListItem>
+              <ListItem>{english ? "Illegal extraction of resources" : "Extraction illégale de ressources"}</ListItem>
+              <ListItem>{english ? "Breach of mining contracts" : "Violation des contrats d`exploitation"}</ListItem>
+              <ListItem>{english ? "Failure to comply with mining permits" : "Non-respect des permis d`exploitation minière"}</ListItem>
               <ListItem>
-                Dommages environnementaux causés par les activités minières
+                {english ? "Environmental damage caused by mining activities" : "Dommages environnementaux causés par les activités minières"}
               </ListItem>
             </List>
           </section>
           <section data-aos="fade-up" data-aos-delay="700">
-            <Subtitle>2. Les Risques Juridiques Associés</Subtitle>
+            <Subtitle>{english ? "2. Associated legal risks" : "2. Les Risques Juridiques Associés"}</Subtitle>
             <Paragraph>
-              Ces litiges peuvent entraîner des conséquences juridiques graves,
+              {english ? "These disputes can have serious legal consequences, including fines, suspension of operations or court proceedings." : <>Ces litiges peuvent entraîner des conséquences juridiques graves,
               notamment des amendes, des arrêts d`activités, ou des poursuites
-              judiciaires.
+              judiciaires.</>}
             </Paragraph>
           </section>
           <section data-aos="fade-up" data-aos-delay="900">
-            <Subtitle>3. Les Stratégies de Défense et de Résolution</Subtitle>
+            <Subtitle>{english ? "3. Defence and resolution strategies" : "3. Les Stratégies de Défense et de Résolution"}</Subtitle>
             <Paragraph>
-              Il est essentiel d`évaluer les risques juridiques et de chercher à
+              {english ? "It is essential to assess legal risks and seek to resolve disputes strategically, favouring mediation or other amicable solutions." : <>Il est essentiel d`évaluer les risques juridiques et de chercher à
               résoudre les conflits de manière stratégique, en privilégiant la
-              médiation ou les solutions amiables.
+              médiation ou les solutions amiables.</>}
             </Paragraph>
           </section>
         </ContentWrapper>

@@ -2,8 +2,11 @@ import { useState } from "react";
 import { Hand, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import styles from "./FloatingButton.module.css";
+import { useLanguage } from "../../LanguageContext";
 
 const FloatingButton = () => {
+  const { language } = useLanguage();
+  const en = language === "en";
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -15,7 +18,11 @@ const FloatingButton = () => {
           className={`${styles.mainButton} ${
             isOpen ? styles.rotated : ""
           }`}
-          aria-label={isOpen ? "Fermer l’aide" : "Ouvrir l’aide"}
+          aria-label={
+            isOpen
+              ? en ? "Close assistance" : "Fermer l’aide"
+              : en ? "Open assistance" : "Ouvrir l’aide"
+          }
           aria-expanded={isOpen}
           aria-controls="floating-assistance"
         >
@@ -25,7 +32,9 @@ const FloatingButton = () => {
         </button>
 
         <div className={styles.tooltip}>
-          {isOpen ? "Fermer " : "Ouvrir en cliquant"}
+          {isOpen
+            ? en ? "Close" : "Fermer "
+            : en ? "Click to open" : "Ouvrir en cliquant"}
         </div>
       </div>
 
@@ -37,13 +46,13 @@ const FloatingButton = () => {
         }`}
       >
         <div className={styles.contentText}>
-          <h5>Besoin d’aide ?</h5>
+          <h5>{en ? "Need help?" : "Besoin d’aide ?"}</h5>
           <Link
             to="/assistance"
             className={styles.pulseButton}
             tabIndex={isOpen ? 0 : -1}
           >
-            Cliquez ici
+            {en ? "Click here" : "Cliquez ici"}
           </Link>
         </div>
       </div>

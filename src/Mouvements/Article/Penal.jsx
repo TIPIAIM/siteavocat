@@ -3,7 +3,8 @@ import styled from "styled-components";
 import { ArrowUpRight } from "lucide-react";
 import { images } from "../../assets/images";
 import ArticleReadingLayout from "./ArticleReadingLayout";
-import { articleShareMetadata } from "./articleShareMetadata";
+import { getArticleShareMetadata } from "./articleShareMetadata";
+import { useLanguage } from "../../LanguageContext";
 
 const ArticleDroitPenl = lazy(() =>
   import("./ArticleAssoc/ArticleDroitPenl")
@@ -83,14 +84,43 @@ const resources = [
   },
 ];
 
+const englishResources = [
+  {
+    title: "Introduction",
+    description:
+      "Learn the fundamentals of criminal law and its aims in maintaining public order.",
+  },
+  {
+    title: "Aims",
+    description:
+      "Criminal law seeks to prevent conduct harmful to society, punish offenders and reintegrate those convicted.",
+  },
+  {
+    title: "Categories of offences",
+    description:
+      "Offences are classified by seriousness as contraventions, délits and crimes, each carrying appropriate penalties.",
+  },
+  {
+    title: "Key participants",
+    description:
+      "Key participants include the public prosecutor, investigating judge, lawyers, police and victims.",
+  },
+];
+
 export default function Penal() {
-  const metadata = articleShareMetadata.penal;
+  const { language } = useLanguage();
+  const en = language === "en";
+  const metadata = getArticleShareMetadata("penal", language);
 
   return (
     <ArticleReadingLayout
-      category="Droit pénal"
-      title="Analyse sur le récent privilège accordé, par l’effet de la Grâce"
-      summary="Examen des implications juridiques de la grâce présidentielle accordée à Moussa Dadis Camara."
+      category={en ? "Criminal law" : "Droit pénal"}
+      title={en
+        ? "Analysis of the recent pardon granted under the presidential prerogative"
+        : "Analyse sur le récent privilège accordé, par l’effet de la Grâce"}
+      summary={en
+        ? "Examination of the legal implications of the presidential pardon granted to Moussa Dadis Camara."
+        : "Examen des implications juridiques de la grâce présidentielle accordée à Moussa Dadis Camara."}
       image={metadata.image}
       imageAlt={metadata.imageAlt}
       seoTitle={metadata.title}
@@ -98,36 +128,38 @@ export default function Penal() {
       seoKeywords={metadata.keywords}
       url={metadata.url}
       contents={[
-        { id: "analyse-grace", label: "Analyse de la grâce" },
-        { id: "effet-condamnation", label: "Effet sur la condamnation" },
-        { id: "proces-appel", label: "Conséquence sur le procès en appel" },
+        { id: "analyse-grace", label: en ? "Analysis of the pardon" : "Analyse de la grâce" },
+        { id: "effet-condamnation", label: en ? "Effect on the conviction" : "Effet sur la condamnation" },
+        { id: "proces-appel", label: en ? "Effect on the appeal" : "Conséquence sur le procès en appel" },
         {
           id: "controverse-judiciaire",
-          label: "Controverse judiciaire",
+          label: en ? "Judicial controversy" : "Controverse judiciaire",
         },
-        { id: "ressources-penales", label: "Autres ressources" },
+        { id: "ressources-penales", label: en ? "Further resources" : "Autres ressources" },
       ]}
     >
-      <Suspense fallback={<p>Chargement de l’article…</p>}>
+      <Suspense fallback={<p>{en ? "Loading article…" : "Chargement de l’article…"}</p>}>
         <ArticleDroitPenl />
       </Suspense>
       <section id="ressources-penales">
-        <h2>Autres ressources en droit pénal</h2>
+        <h2>{en ? "Further criminal law resources" : "Autres ressources en droit pénal"}</h2>
         <ResourceGrid>
-          {resources.map(({ title, description, link }) => (
+          {resources.map(({ title, description, link }, index) => {
+            const resource = en ? englishResources[index] : { title, description };
+            return (
             <ResourceCard key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3>{resource.title}</h3>
+              <p>{resource.description}</p>
               <ResourceLink
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Consulter la ressource
+                {en ? "View resource" : "Consulter la ressource"}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </ResourceLink>
             </ResourceCard>
-          ))}
+          );})}
         </ResourceGrid>
       </section>
     </ArticleReadingLayout>

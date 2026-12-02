@@ -300,3 +300,86 @@ export const expertiseAreas = [
     ],
   },
 ];
+
+export const expertiseAreasEnglish = [
+  {
+    id: "affaires", title: "Business law", category: "Business", path: "/affairee", image: images.affair,
+    alt: "Business professionals discussing a company matter", Icon: Briefcase,
+    introduction: "A business’s activities rely on contracts, governance decisions and relationships with partners. This overview highlights issues to clarify from a legal perspective.",
+    chapters: [
+      { title: "Contracts and commercial relationships", paragraphs: ["A well-understood contract helps the parties define their commitments and anticipate the terms of performance. It should be reviewed in light of the commercial context and applicable law."], points: ["Identify the parties, subject matter and term of the agreement.", "Clarify obligations, deadlines and payment arrangements.", "Review variation, liability and termination clauses."] },
+      { title: "Business operations and governance", paragraphs: ["Setting up, organising or developing a business raises questions about its structure, the allocation of roles and the formal recording of decisions. The appropriate approach depends on the type of organisation and local rules."] },
+      { title: "Anticipating disagreements", paragraphs: ["When a difficulty arises, gathering documents and reconstructing the history of communications helps clarify the obligations involved before considering an appropriate solution."] },
+    ],
+  },
+  {
+    id: "fiscalite", title: "Tax law", category: "Tax", path: "/fiscalitee", image: images.fisc,
+    alt: "Documents relating to an organisation’s tax affairs", Icon: Receipt,
+    introduction: "Tax obligations depend, among other things, on the activity, structure and applicable rules. These pointers help organise the issues to review; they are not a substitute for advice tailored to the circumstances.",
+    chapters: [
+      { title: "Understanding tax obligations", paragraphs: ["Before making a decision, it is useful to distinguish filing obligations, deadlines and supporting documents. Legislation and procedures may change, so checking them against authoritative sources is essential."], points: ["Identify deadlines and formalities relevant to the activity.", "Keep supporting documents and important decisions.", "Check the applicable rule before making a tax decision."] },
+      { title: "Considering tax in the context of the business", paragraphs: ["An investment project, commercial transaction or change to a business may have tax consequences. Considering these in advance helps assess the available options and risks."] },
+      { title: "Preparing for discussions", paragraphs: ["A clear account of the activity, available accounting records and the questions that have arisen makes it easier to review the matter and liaise with the relevant parties."] },
+    ],
+  },
+  {
+    id: "minier", title: "Mining and environmental law", category: "Resources and the environment", path: "/minierr", image: images.envir,
+    alt: "Landscape associated with mining activities and the environment", Icon: Mountain,
+    introduction: "Mining projects may involve contractual, land, administrative and environmental issues. Applicable rules must always be checked in light of the project’s location and nature.",
+    chapters: [
+      { title: "Reviewing the project framework", paragraphs: ["Understanding permits, contractual commitments and the parties’ responsibilities is a starting point for assessing a project or a difficulty."], points: ["Gather relevant licences, permits and contracts.", "Identify obligations and deadlines that need confirmation.", "Document communications with the relevant partners and authorities."] },
+      { title: "Taking the environment into account", paragraphs: ["Environmental considerations may arise at different stages of a project. Their scope depends on current legislation, permits granted and the characteristics of the site."] },
+      { title: "Resolving disputes", paragraphs: ["In the event of a disagreement, a chronology of events and a review of the available documents can help determine possible next steps, taking the applicable procedures into account."] },
+    ],
+  },
+  {
+    id: "travail", title: "Employment and social security law", category: "Employment relationships", path: "/travail", image: images.travail,
+    alt: "Professional discussion about employment relationships", Icon: Users,
+    introduction: "Employment relationships and social protection issues involve rules and procedures that vary with the circumstances. This guide offers a method for considering common situations.",
+    chapters: [
+      { title: "Employment relationships", paragraphs: ["The contract, the work performed, communications between the parties and procedures followed may all inform the assessment of an employment matter."], points: ["Keep the contract and any variations to it.", "Gather documents relating to the events and communications.", "Check time limits and formalities before taking action."] },
+      { title: "Social protection", paragraphs: ["Social rights and obligations depend on people’s status and the applicable legislation. Checking the specific circumstances helps avoid ill-fitting general answers."] },
+      { title: "Preventing and resolving disputes", paragraphs: ["A structured approach starts with the facts, available documents and desired outcomes. Possible resolution options can then be considered in light of the matter and relevant procedure."] },
+    ],
+  },
+  {
+    id: "penal", title: "Criminal law", category: "Procedure and defence", path: "/penall", image: images.image,
+    alt: "Documents reviewed as part of a legal matter", Icon: Scale,
+    introduction: "A criminal matter requires a precise understanding of the facts, procedural stages and available documents. Applicable rules depend on the jurisdiction concerned.",
+    chapters: [
+      { title: "Understanding the situation", paragraphs: ["The legal characterisation and chronology of events are important to understanding a case. Established facts, statements and documents still to be verified should be distinguished."], points: ["Note the dates and stages that have already taken place.", "Keep any summonses, decisions and other documents received.", "Seek advice tailored to the case before making a decision."] },
+      { title: "Following the procedural stages", paragraphs: ["Steps, time limits and individuals’ rights may vary according to the procedure and local law. Precise information should therefore be based on the relevant legislation and competent authorities."] },
+      { title: "Preparing for legal assistance", paragraphs: ["A factual summary and relevant documents help present the situation clearly and identify questions to put to a legal professional."] },
+    ],
+  },
+  {
+    id: "sport", title: "Sports law", category: "Sport and organisations", path: "/sport", image: images.afff,
+    alt: "Sports equipment illustrating sports law", Icon: Trophy,
+    introduction: "Sports activities bring clubs, athletes, organisers and partners together through a range of commitments. Relevant contracts and rules should be considered in light of the activity and parties concerned.",
+    chapters: [
+      { title: "Contracts and commitments", paragraphs: ["Sports relationships may be based on contracts, partnership agreements or internal regulations. Careful review helps clarify each party’s commitments."], points: ["Specify the parties, term and obligations.", "Check remuneration or partnership terms.", "Identify termination and dispute-resolution arrangements."] },
+      { title: "Clubs and organisations", paragraphs: ["Managing a sports organisation may raise issues of governance, liability and compliance with the rules of the sport or competition."] },
+      { title: "Managing a dispute", paragraphs: ["Sports regulations and appeal routes may be specific. It is useful to gather decisions, communications and applicable rules before assessing possible steps."] },
+    ],
+  },
+  {
+    id: "arbitrage", title: "Arbitration and mediation", category: "Dispute resolution", path: "/arbitrage", image: images.arbitra,
+    alt: "People discussing an amicable way to resolve a dispute", Icon: Handshake,
+    introduction: "Arbitration and mediation are dispute-resolution methods governed by different rules. Their suitability depends, in particular, on the contract, the dispute and the applicable legal framework.",
+    chapters: [
+      { title: "Mediation: reopening dialogue", paragraphs: ["Mediation facilitates a supported discussion to explore an outcome acceptable to the parties. It depends on their participation and the rules agreed for the process."], points: ["Clearly define the disagreement and each party’s expectations.", "Check confidentiality and participation requirements.", "Carefully record any agreement reached."] },
+      { title: "Arbitration: checking the framework", paragraphs: ["Arbitration follows a framework distinct from mediation and may depend on a clause or agreement between the parties. Its conditions, costs and effects should be understood before proceeding."] },
+      { title: "Choosing an appropriate approach", paragraphs: ["The nature and urgency of the dispute, existing clauses and applicable rules all inform the choice of process. Reviewing the matter helps assess the options available."] },
+    ],
+  },
+  {
+    id: "famille", title: "Family law", category: "Family", path: "/famillee", image: images.familled,
+    alt: "Considered discussion about a family matter", Icon: Heart,
+    introduction: "Family matters are personal and may have significant consequences for those involved. Any steps should be considered carefully and in accordance with the applicable law.",
+    chapters: [
+      { title: "Clarifying needs and facts", paragraphs: ["Identifying the people concerned, decisions already made and issues to resolve helps structure the consideration of a matter."], points: ["Gather relevant documents and existing decisions.", "Distinguish urgent matters from those that can be addressed later.", "Take account of the needs and interests of everyone concerned."] },
+      { title: "Considering possible steps", paragraphs: ["Different steps may be available depending on the circumstances. Their availability and effects vary according to local law and the details of the matter."] },
+      { title: "Taking an approach suited to the circumstances", paragraphs: ["Careful support helps people understand the options, stages and possible consequences without reducing the matter to a standard answer."] },
+    ],
+  },
+];

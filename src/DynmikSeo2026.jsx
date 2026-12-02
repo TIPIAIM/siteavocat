@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import PropTypes from "prop-types";
 import { canonicalUrl as buildCanonicalUrl } from "./seoConfig";
+import { useLanguage } from "./LanguageContext";
 
 function SEO({
   title,
@@ -17,12 +18,14 @@ function SEO({
   ogType = "website",
   ogLocale = "fr_GN",
   siteName = "AOD AVOCATS",
-  lang = "fr",
+  lang,
   twitterSite,
   noIndex = false,
   schema, // objet JSON-LD (ou tableau d'objets)
 }) {
   const { pathname } = useLocation();
+  const { language } = useLanguage();
+  const resolvedLanguage = lang || language;
   const resolvedUrl = buildCanonicalUrl(canonicalUrl || pathname);
 
   const robotsContent = useMemo(() => {
@@ -41,7 +44,7 @@ function SEO({
   }, [schema]);
 
   return (
-    <Helmet htmlAttributes={lang ? { lang } : undefined}>
+    <Helmet htmlAttributes={{ lang: resolvedLanguage }}>
       {/* Base */}
       <meta charSet="utf-8" />
       {title ? <title>{title}</title> : null}

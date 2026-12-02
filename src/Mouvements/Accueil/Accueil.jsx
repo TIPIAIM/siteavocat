@@ -7,8 +7,9 @@ import {
 } from "lucide-react";
 import { lazy, memo, Suspense } from "react";
 import { Link } from "react-router-dom";
-import SEO from "../../DynamicSeo";
+import SEO from "../../DynmikSeo2026";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 const Footer = lazy(() => import("./Footerr"));
 const Horaire = lazy(() => import("./Horaire"));
 const Nosservicess = lazy(() => import("./Nosservicess"));
@@ -28,40 +29,50 @@ const featuredServices = [
   {
     icon: BriefcaseBusiness,
     title: "Droit des affaires",
+    titleEn: "Business law",
     description:
       "Conseil et accompagnement juridique des entreprises et des entrepreneurs.",
+    descriptionEn: "Legal advice and support for businesses and entrepreneurs.",
     link: "/affairee",
   },
   {
     icon: Scale,
     title: "Contentieux",
+    titleEn: "Dispute resolution",
     description:
       "Assistance et représentation dans le règlement des différends.",
+    descriptionEn: "Assistance and representation in the resolution of disputes.",
     link: "/contentieux",
   },
   {
     icon: Receipt,
     title: "Droit fiscal",
+    titleEn: "Tax law",
     description:
       "Conseil sur les obligations fiscales, les contrôles et les contestations.",
+    descriptionEn: "Advice on tax obligations, audits and challenges to tax assessments.",
     link: "/fiscalitee",
   },
 ];
 
 export default function Accueil() {
   const prefersReducedMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
 
   return (
     <div>
       <SEO
-        title="Cabinet d’avocats à Conakry | AOD AVOCATS"
-        description="Fondé à Conakry en 2022, AOD AVOCATS conseille et accompagne particuliers et entreprises en conseil et en contentieux."
-        keywords="AOD AVOCATS, cabinet d’avocats Conakry, avocat Guinée, conseil juridique"
+        title={t("Cabinet d’avocats à Conakry | AOD AVOCATS", "Law firm in Conakry | AOD AVOCATS")}
+        description={t("Fondé à Conakry en 2022, AOD AVOCATS conseille et accompagne particuliers et entreprises en conseil et en contentieux.", "Founded in Conakry in 2022, AOD AVOCATS advises and supports individuals and businesses in advisory and dispute resolution matters.")}
+        keywords={t("AOD AVOCATS, cabinet d’avocats Conakry, avocat Guinée, conseil juridique", "AOD AVOCATS, law firm Conakry, lawyer Guinea, legal advice")}
+        lang={language}
+        ogLocale={language === "en" ? "en_GB" : "fr_GN"}
       />
 
       {/* Hero Section */}
       <header className="relative isolate h-[min(82svh,760px)] min-h-[560px] overflow-hidden bg-aod-navy">
-        <Suspense fallback={<div className="page-loading" role="status">Chargement…</div>}>
+        <Suspense fallback={<div className="page-loading" role="status">{t("Chargement…", "Loading…")}</div>}>
           <MemoizedBardeNavigationpublic />
         </Suspense>
 
@@ -71,7 +82,7 @@ export default function Accueil() {
         />
         <motion.img
           src={images.photoAccueil}
-          alt="Statue de la Justice"
+          alt={t("Statue de la Justice", "Statue of Justice")}
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 z-0 h-full w-full object-cover"
@@ -104,41 +115,40 @@ export default function Accueil() {
         >
           <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-aod-gold sm:text-sm">
             <span aria-hidden="true" className="h-px w-9 bg-aod-gold" />
-            Cabinet d’avocats · Conakry
+            {t("Cabinet d’avocats · Conakry", "Law firm · Conakry")}
           </span>
           <h1 className="mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Vos intérêts méritent
+            {t("Vos intérêts méritent", "Your interests deserve")}
             <br className="hidden sm:block" />{" "}
-            <span className="text-aod-gold">une défense rigoureuse.</span>
+            <span className="text-aod-gold">{t("une défense rigoureuse.", "a rigorous defence.")}</span>
           </h1>
           <p className="mb-8 max-w-xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-            À Conakry, AOD AVOCATS conseille et accompagne les particuliers et
-            les entreprises, en conseil comme en contentieux.
+            {t("À Conakry, AOD AVOCATS conseille et accompagne les particuliers et les entreprises, en conseil comme en contentieux.", "In Conakry, AOD AVOCATS advises and supports individuals and businesses in both advisory and dispute resolution matters.")}
           </p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link
               to="/contact"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-aod-gold bg-aod-gold px-5 py-3 font-semibold text-aod-navy no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white"
             >
-              Contacter le cabinet
+              {t("Contacter le cabinet", "Contact the firm")}
               <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to="/savoir-faire"
               className="inline-flex min-h-12 items-center gap-2 font-semibold text-white transition-colors hover:text-aod-gold"
             >
-              Découvrir nos expertises
+              {t("Découvrir nos expertises", "Explore our expertise")}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/75">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden="true" className="h-px w-5 bg-aod-gold" />
-              Conakry, Guinée
+              {t("Conakry, Guinée", "Conakry, Guinea")}
             </span>
             <span className="inline-flex items-center gap-2">
               <span aria-hidden="true" className="h-px w-5 bg-aod-gold" />
-              Conseil · Contentieux
+              {t("Conseil · Contentieux", "Advisory · Dispute resolution")}
             </span>
           </div>
         </motion.div>
@@ -158,13 +168,12 @@ export default function Accueil() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
         >
           <div className="mb-10 text-center sm:mb-14">
-            <span className="aod-eyebrow">Nos domaines d’intervention</span>
+            <span className="aod-eyebrow">{t("Nos domaines d’intervention", "Our areas of practice")}</span>
             <h2 className="aod-section-title mt-4">
-              Du conseil au contentieux
+              {t("Du conseil au contentieux", "From advice to dispute resolution")}
             </h2>
             <p className="aod-lead mx-auto">
-              AOD AVOCATS accompagne les particuliers et les entreprises, de
-              l’analyse de leur situation à la défense de leurs intérêts.
+              {t("AOD AVOCATS accompagne les particuliers et les entreprises, de l’analyse de leur situation à la défense de leurs intérêts.", "AOD AVOCATS supports individuals and businesses, from assessing their circumstances to protecting their interests.")}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -182,7 +191,7 @@ export default function Accueil() {
                     className="inline-flex items-center gap-2 text-aod-navy no-underline transition-colors hover:text-aod-blue"
                     to={service.link}
                   >
-                    {service.title}
+                    {language === "en" ? service.titleEn : service.title}
                     <ArrowUpRight
                       className="h-4 w-4 text-aod-blue-soft transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
@@ -190,7 +199,7 @@ export default function Accueil() {
                   </Link>
                 </h3>
                 <p className="m-0 text-sm leading-7 text-aod-muted sm:text-base">
-                  {service.description}
+                  {language === "en" ? service.descriptionEn : service.description}
                 </p>
               </motion.div>
             ))}
@@ -198,7 +207,7 @@ export default function Accueil() {
         </motion.div>
       </section>
 
-      <Suspense fallback={<div className="page-loading" role="status">Chargement…</div>}>
+      <Suspense fallback={<div className="page-loading" role="status">{t("Chargement…", "Loading…")}</div>}>
         <MemoizedNosservicess />
       </Suspense>
 
@@ -216,24 +225,21 @@ export default function Accueil() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
         >
           <div>
-            <span className="aod-eyebrow">Le cabinet</span>
+            <span className="aod-eyebrow">{t("Le cabinet", "The firm")}</span>
             <h2 className="aod-section-title mb-5 mt-4">
-              Une présence juridique ancrée à Conakry
+              {t("Une présence juridique ancrée à Conakry", "A legal presence rooted in Conakry")}
             </h2>
             <p className="mb-5 max-w-xl text-base leading-8 text-aod-muted">
-              Fondé en juillet 2022 par Maître Amadou Oury Diallo, AOD AVOCATS
-              accompagne particuliers et entreprises en conseil et en
-              contentieux.
+              {t("Fondé en juillet 2022 par Maître Amadou Oury Diallo, AOD AVOCATS accompagne particuliers et entreprises en conseil et en contentieux.", "Founded in July 2022 by Maître Amadou Oury Diallo, AOD AVOCATS advises and supports individuals and businesses in advisory and dispute resolution matters.")}
             </p>
             <p className="mb-7 max-w-xl text-base leading-8 text-aod-muted">
-              Chaque dossier commence par l’écoute de votre situation et la
-              définition d’une démarche adaptée à vos intérêts.
+              {t("Chaque dossier commence par l’écoute de votre situation et la définition d’une démarche adaptée à vos intérêts.", "Every matter begins by listening to your circumstances and defining an approach tailored to your interests.")}
             </p>
             <Link
               to="/apropos"
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-aod-blue no-underline transition-colors hover:text-aod-navy"
             >
-              En savoir plus sur le cabinet
+              {t("En savoir plus sur le cabinet", "Learn more about the firm")}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -241,7 +247,7 @@ export default function Accueil() {
             <div className="relative z-10 border border-aod-border bg-aod-surface p-2">
               <img
                 src={images.maitre13}
-                alt="Maître Amadou Oury Diallo, fondateur d’AOD AVOCATS"
+                alt={t("Maître Amadou Oury Diallo, fondateur d’AOD AVOCATS", "Maître Amadou Oury Diallo, founder of AOD AVOCATS")}
                 loading="lazy"
                 decoding="async"
                 width="720"
@@ -259,7 +265,7 @@ export default function Accueil() {
             />
             <div className="absolute bottom-5 left-5 z-20 border-l-2 border-aod-gold bg-aod-navy/95 px-4 py-3 text-white shadow-lg sm:bottom-7 sm:left-7">
               <span className="block text-[0.65rem] font-bold uppercase tracking-[0.14em] text-aod-gold">
-                Fondateur
+                {t("Fondateur", "Founder")}
               </span>
               <strong className="font-display text-base font-semibold sm:text-lg">
                 Maître Amadou Oury Diallo
@@ -267,7 +273,7 @@ export default function Accueil() {
             </div>
           </div>
         </motion.div>
-        <Suspense fallback={<div className="page-loading" role="status">Chargement…</div>}>
+        <Suspense fallback={<div className="page-loading" role="status">{t("Chargement…", "Loading…")}</div>}>
           <MemoizedHoraire />
         </Suspense>
       </section>
@@ -281,13 +287,13 @@ export default function Accueil() {
         transition={{ duration: prefersReducedMotion ? 0 : 0.8 }}
       >
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-6 px-6 sm:flex-row sm:gap-12 sm:px-10 lg:px-12">
-          <Suspense fallback={<div className="page-loading" role="status">Chargement…</div>}>
+          <Suspense fallback={<div className="page-loading" role="status">{t("Chargement…", "Loading…")}</div>}>
             <MemoizedSocialLinks />
           </Suspense>
         </div>
       </motion.section>
 
-      <Suspense fallback={<div className="page-loading" role="status">Chargement…</div>}>
+      <Suspense fallback={<div className="page-loading" role="status">{t("Chargement…", "Loading…")}</div>}>
         <MemoizedFooter />
       </Suspense>
     </div>

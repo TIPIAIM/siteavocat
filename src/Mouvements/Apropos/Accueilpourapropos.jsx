@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import PropTypes from "prop-types"; // Import PropTypes
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
+import { useLanguage } from "../../LanguageContext";
 // Styled Components
 const HeroSection = styled.section`
   min-height: 60vh;
@@ -208,13 +209,14 @@ const WindParticles = () => {
   );
 };
 const Accueilpourapropos = () => {
+  const { language } = useLanguage();
   const messages = [
-    "NOS SERVICES",
-    "NOTRE MISSION",
-    "NOTRE TRAVAIL",
-    "NOTRE IDENTITE",
-    "NOS CONSEILS",
-    "NOS VALEURS",
+    language === "en" ? "OUR SERVICES" : "NOS SERVICES",
+    language === "en" ? "OUR MISSION" : "NOTRE MISSION",
+    language === "en" ? "OUR WORK" : "NOTRE TRAVAIL",
+    language === "en" ? "OUR IDENTITY" : "NOTRE IDENTITE",
+    language === "en" ? "OUR ADVICE" : "NOS CONSEILS",
+    language === "en" ? "OUR VALUES" : "NOS VALEURS",
   ];
 
   const [currentMessage, setCurrentMessage] = useState(0);
@@ -261,8 +263,8 @@ const Accueilpourapropos = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          Notre  
-          <GradientText> TEAM</GradientText>
+          {language === "en" ? "Our " : "Notre "}
+          <GradientText> {language === "en" ? "TEAM" : "TEAM"}</GradientText>
         </MainHeading>
 
         <MessageText

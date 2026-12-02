@@ -1,5 +1,6 @@
 import ServiceDetailPage from "./ServiceDetailPage";
 import { images } from "../../../assets/images";
+import { useLanguage } from "../../../LanguageContext";
 
 const assistanceFeatures = [
   {
@@ -40,14 +41,23 @@ const assistanceFeatures = [
 ];
 
 export default function Assistance() {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const features = english ? [
+    { title: "Expertise and support", description: "The firm helps clients analyse their legal issues and consider steps suited to their circumstances.", image: images.commercial, alt: "Reviewing documents as part of legal support" },
+    { title: "Administrative and regulatory procedures", description: "We assist you in reviewing administrative and regulatory procedures and preparing the documents required.", image: images.evol, alt: "Documents relating to administrative procedures" },
+    { title: "Tailored consultations", description: "A discussion helps clarify your needs and consider the legal questions raised by your circumstances.", image: images.moe0400, alt: "Legal consultation and review of a case file" },
+    { title: "Specialist training", description: "Training can be tailored to the needs identified, including on contracts and dispute prevention.", image: images.jurid, alt: "Materials used for legal training" },
+    { title: "Protecting your interests", description: "Legal assistance may include reviewing risks and steps to consider in order to protect your interests.", image: images.prev, alt: "Preparing steps to protect legal interests" },
+  ] : assistanceFeatures;
   return (
     <ServiceDetailPage
-      title="Assistance juridique"
-      description="Présentation des services d’assistance juridique et d’accompagnement proposés par le cabinet."
-      keywords="assistance juridique, accompagnement juridique, consultation, Guinée"
+      title={english ? "Legal assistance" : "Assistance juridique"}
+      description={english ? "An overview of the legal assistance and support services provided by the firm." : "Présentation des services d’assistance juridique et d’accompagnement proposés par le cabinet."}
+      keywords={english ? "legal assistance, legal support, consultation, Guinea" : "assistance juridique, accompagnement juridique, consultation, Guinée"}
       url="https://www.aod-avocats.com/assistance-juridique"
-      introduction="Le cabinet accompagne ses clients dans l’analyse de leurs questions juridiques, leurs démarches et l’examen des options adaptées à leur situation."
-      features={assistanceFeatures}
+      introduction={english ? "The firm helps clients analyse their legal questions and procedures, and consider options suited to their circumstances." : "Le cabinet accompagne ses clients dans l’analyse de leurs questions juridiques, leurs démarches et l’examen des options adaptées à leur situation."}
+      features={features}
     />
   );
 }

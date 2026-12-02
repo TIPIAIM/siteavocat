@@ -36,6 +36,58 @@ const defineArticle = ({
   url: `${SITE_URL}${path}`,
 });
 
+const englishMetadata = {
+  affaires: {
+    title: "The importance of contracts in business law | AOD Avocats",
+    description:
+      "Discover how a well-drafted contract can protect your legal and commercial interests.",
+    keywords: "business law, commercial contracts, Guinea, AOD Avocats",
+    imageAlt: "Legal documents illustrating business law",
+  },
+  social: {
+    title: "Employment and social security law | AOD Avocats",
+    description:
+      "An overview of workplace rules and their role in employment relationships.",
+    keywords: "employment law, social security, Guinea, AOD Avocats",
+    imageAlt: "Professional discussion about labour law",
+  },
+  penal: {
+    title: "Legal analysis of the presidential pardon | AOD Avocats",
+    description:
+      "Examination of the legal implications of the presidential pardon granted to Moussa Dadis Camara.",
+    keywords: "criminal law, Guinea, presidential pardon, AOD Avocats",
+    imageAlt: "Barrister in court dress in a courtroom",
+  },
+  fiscalite: {
+    title: "The impact of taxation | AOD Avocats",
+    description:
+      "Understand how tax decisions affect the management, compliance and growth of businesses.",
+    keywords: "taxation, business, Guinea, AOD Avocats",
+    imageAlt: "Digital tools illustrating business tax issues",
+  },
+  minier: {
+    title: "Mining and environmental disputes | AOD Avocats",
+    description:
+      "An overview of the legal and environmental issues associated with mining activities.",
+    keywords: "mining law, environmental law, Guinea, AOD Avocats",
+    imageAlt: "Mining site",
+  },
+  famille: {
+    title: "Family law and mediation | AOD Avocats",
+    description:
+      "Information resources to help explain mediation and certain family-law issues.",
+    keywords: "family law, family mediation, divorce, Guinea",
+    imageAlt: "A lawyer supporting someone in a discussion",
+  },
+};
+
+export function getArticleShareMetadata(key, language) {
+  const metadata = articleShareMetadata[key];
+  return language === "en"
+    ? { ...metadata, ...englishMetadata[key] }
+    : metadata;
+}
+
 export const articleShareMetadata = {
   affaires: defineArticle({
     path: "/affaire",

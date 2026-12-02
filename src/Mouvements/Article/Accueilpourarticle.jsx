@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 
 const Hero = styled.section`
   display: grid;
@@ -52,18 +53,22 @@ const ContactLink = styled(Link)`
 `;
 
 export default function Accueilpourarticle() {
+  const { language } = useLanguage();
   return (
     <Hero>
       <Content>
         <span className="aod-eyebrow" style={{ color: "var(--aod-gold)" }}>
-          Ressources juridiques
+          {language === "en" ? "Legal resources" : "Ressources juridiques"}
         </span>
-        <h1>Comprendre vos enjeux juridiques</h1>
+        <h1>{language === "en" ? "Understanding your legal issues" : "Comprendre vos enjeux juridiques"}</h1>
         <p>
-          Des repères pour mieux appréhender les domaines du droit dans lesquels
-          le cabinet accompagne ses clients.
+          {language === "en"
+            ? "Guidance to help you better understand the areas of law in which the firm advises its clients."
+            : "Des repères pour mieux appréhender les domaines du droit dans lesquels le cabinet accompagne ses clients."}
         </p>
-        <ContactLink to="/contact">Échanger avec le cabinet</ContactLink>
+        <ContactLink to="/contact">
+          {language === "en" ? "Speak to the firm" : "Échanger avec le cabinet"}
+        </ContactLink>
       </Content>
     </Hero>
   );

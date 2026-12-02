@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { images } from "../../assets/images";
 import SEO from "../Savoirfaire/Seoglobale";
+import { useLanguage } from "../../LanguageContext";
 
 const Headerarticl = lazy(() => import("./Headerarticl"));
 const Footer = lazy(() => import("../Accueil/Footerr"));
@@ -63,6 +64,53 @@ const categories = [
   "Tous les thèmes",
   ...new Set(articles.map((article) => article.category)),
 ];
+
+const englishArticles = {
+  penal: {
+    title: "Analysis of the recent pardon granted by virtue of the presidential prerogative",
+    description:
+      "Examination of the legal implications of the presidential pardon granted to Moussa Dadis Camara.",
+    category: "Criminal law",
+  },
+  securite: {
+    title: "Social security and employment law",
+    description:
+      "An in-depth analysis of employee protection in relation to social security.",
+    category: "Employment law",
+  },
+  fiscalite: {
+    title: "The impact of taxation on businesses",
+    description:
+      "Understanding the tax implications for effective business management.",
+    category: "Taxation",
+  },
+  minier: {
+    title: "Mining and environmental disputes",
+    description: "An overview of legal challenges in the mining sector.",
+    category: "Mining law",
+  },
+  famille: {
+    title: "Family rights and mediation",
+    description: "Mediation: an alternative way to resolve family disputes.",
+    category: "Family law",
+  },
+  affaire: {
+    title: "The importance of contracts in business law",
+    description:
+      "Discover how a well-drafted contract can protect your legal and commercial interests.",
+    category: "Business law",
+  },
+};
+
+const englishCategories = {
+  "Tous les thèmes": "All topics",
+  "Droit pénal": "Criminal law",
+  "Droit social": "Employment law",
+  Fiscalité: "Taxation",
+  "Droit minier": "Mining law",
+  "Droit de la famille": "Family law",
+  "Droit des affaires": "Business law",
+};
 
 const Page = styled.main`
   background: var(--aod-surface);
@@ -495,24 +543,26 @@ const EmptyState = styled.div`
 `;
 
 const Articles = () => {
+  const { language } = useLanguage();
+  const en = language === "en";
   const [selectedCategory, setSelectedCategory] = useState(categories[0]);
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredArticles = useMemo(() => {
-    const query = searchQuery.trim().toLocaleLowerCase("fr");
+    const query = searchQuery.trim().toLocaleLowerCase(language);
 
     return articles.filter((article) => {
       const matchesCategory =
         selectedCategory === categories[0] ||
         article.category === selectedCategory;
-      const searchableText =
-        `${article.title} ${article.description} ${article.category}`.toLocaleLowerCase(
-          "fr"
-        );
+      const localizedArticle = en
+        ? { ...article, ...englishArticles[article.link] }
+        : article;
+      const searchableText = `${localizedArticle.title} ${localizedArticle.description} ${localizedArticle.category}`.toLocaleLowerCase(language);
 
       return matchesCategory && (!query || searchableText.includes(query));
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, en, language]);
 
   const showFeatured =
     selectedCategory === categories[0] && searchQuery.trim().length === 0;
@@ -524,9 +574,15 @@ const Articles = () => {
   return (
     <>
       <SEO
-        title="Articles et analyses juridiques | AOD Avocats"
-        description="Retrouvez les articles et repères juridiques du cabinet AOD Avocats sur le droit des affaires, la famille, le travail, la fiscalité et d’autres domaines."
-        keywords="articles juridiques, droit guinéen, analyses, AOD Avocats"
+        title={en
+          ? "Legal articles and analysis | AOD Avocats"
+          : "Articles et analyses juridiques | AOD Avocats"}
+        description={en
+          ? "Explore legal articles and guidance from AOD Avocats on business, family, employment, tax and other areas of law."
+          : "Retrouvez les articles et repères juridiques du cabinet AOD Avocats sur le droit des affaires, la famille, le travail, la fiscalité et d’autres domaines."}
+        keywords={en
+          ? "legal articles, Guinean law, analysis, AOD Avocats"
+          : "articles juridiques, droit guinéen, analyses, AOD Avocats"}
         url="https://www.aod-avocats.com/article"
         image="https://www.aod-avocats.com/img/aodurl.png"
       />
@@ -535,16 +591,17 @@ const Articles = () => {
         <EditorialSection aria-labelledby="archive-title">
           <ArchiveIntro>
             <div>
-              <Eyebrow>Le journal du cabinet</Eyebrow>
-              <h2 id="archive-title">Regards sur le droit</h2>
+              <Eyebrow>{en ? "The firm’s journal" : "Le journal du cabinet"}</Eyebrow>
+              <h2 id="archive-title">{en ? "Perspectives on the law" : "Regards sur le droit"}</h2>
               <p>
-                Des articles pour éclairer les questions juridiques qui
-                concernent les particuliers, les entreprises et leurs activités.
+                {en
+                  ? "Articles to clarify legal issues affecting individuals, businesses and their activities."
+                  : "Des articles pour éclairer les questions juridiques qui concernent les particuliers, les entreprises et leurs activités."}
               </p>
             </div>
-            <ArchiveNote aria-label={`${articles.length} articles disponibles`}>
+            <ArchiveNote aria-label={`${articles.length} ${en ? "articles available" : "articles disponibles"}`}>
               <strong>{String(articles.length).padStart(2, "0")}</strong>
-              <span>articles à explorer</span>
+              <span>{en ? "articles to explore" : "articles à explorer"}</span>
             </ArchiveNote>
           </ArchiveIntro>
 
@@ -557,15 +614,17 @@ const Articles = () => {
                   loading="eager"
                   decoding="async"
                 />
-                <FeaturedLabel>À la une</FeaturedLabel>
+                <FeaturedLabel>{en ? "Featured" : "À la une"}</FeaturedLabel>
               </FeaturedMedia>
               
               <FeaturedContent>
-                <CategoryLabel>{featuredArticle.category}</CategoryLabel>
-                <h3>{featuredArticle.title}</h3>
-                <p>{featuredArticle.description}</p>
+                <CategoryLabel>
+                  {en ? englishArticles[featuredArticle.link].category : featuredArticle.category}
+                </CategoryLabel>
+                <h3>{en ? englishArticles[featuredArticle.link].title : featuredArticle.title}</h3>
+                <p>{en ? englishArticles[featuredArticle.link].description : featuredArticle.description}</p>
                 <FeaturedLink to={`/${featuredArticle.link}`}>
-                  Lire l’article
+                  {en ? "Read article" : "Lire l’article"}
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </FeaturedLink>
               </FeaturedContent>
@@ -573,20 +632,20 @@ const Articles = () => {
           )}
 
           <ArchiveToolbar>
-            <h3>Explorer les publications</h3>
+            <h3>{en ? "Explore our publications" : "Explorer les publications"}</h3>
             <SearchBox>
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Rechercher un sujet"
-                aria-label="Rechercher un article"
+                placeholder={en ? "Search for a topic" : "Rechercher un sujet"}
+                aria-label={en ? "Search articles" : "Rechercher un article"}
               />
             </SearchBox>
           </ArchiveToolbar>
 
-          <CategoryList aria-label="Filtrer les articles par thème">
+          <CategoryList aria-label={en ? "Filter articles by topic" : "Filtrer les articles par thème"}>
             {categories.map((category) => (
               <CategoryButton
                 key={category}
@@ -595,17 +654,19 @@ const Articles = () => {
                 aria-pressed={selectedCategory === category}
                 onClick={() => setSelectedCategory(category)}
               >
-                {category}
+                {en ? englishCategories[category] : category}
               </CategoryButton>
             ))}
           </CategoryList>
 
           <ResultCount aria-live="polite">
             {archiveArticles.length}{" "}
-            {archiveArticles.length > 1 ? "articles" : "article"}
+            {en
+              ? "articles"
+              : archiveArticles.length > 1 ? "articles" : "article"}
             {searchQuery.trim() || selectedCategory !== categories[0]
-              ? " correspondant à votre recherche"
-              : " à découvrir"}
+              ? en ? " matching your search" : " correspondant à votre recherche"
+              : en ? " to explore" : " à découvrir"}
           </ResultCount>
 
           <ArticleGrid>
@@ -614,7 +675,9 @@ const Articles = () => {
                 <ArticleCard
                   key={article.link}
                   to={`/${article.link}`}
-                  aria-label={`${article.title} — lire l’article`}
+                  aria-label={en
+                    ? `${englishArticles[article.link].title} — read article`
+                    : `${article.title} — lire l’article`}
                 >
                   <CardImage>
                     <img
@@ -625,11 +688,13 @@ const Articles = () => {
                     />
                   </CardImage>
                   <CardContent>
-                    <CategoryLabel>{article.category}</CategoryLabel>
-                    <h4>{article.title}</h4>
-                    <p>{article.description}</p>
+                    <CategoryLabel>
+                      {en ? englishArticles[article.link].category : article.category}
+                    </CategoryLabel>
+                    <h4>{en ? englishArticles[article.link].title : article.title}</h4>
+                    <p>{en ? englishArticles[article.link].description : article.description}</p>
                     <CardReadMore>
-                      Lire l’article
+                      {en ? "Read article" : "Lire l’article"}
                       <ArrowRight size={16} aria-hidden="true" />
                     </CardReadMore>
                   </CardContent>
@@ -637,9 +702,11 @@ const Articles = () => {
               ))
             ) : (
               <EmptyState>
-                <h4>Aucun article trouvé</h4>
+                <h4>{en ? "No articles found" : "Aucun article trouvé"}</h4>
                 <p>
-                  Essayez un autre mot-clé ou choisissez un thème différent.
+                  {en
+                    ? "Try another keyword or choose a different topic."
+                    : "Essayez un autre mot-clé ou choisissez un thème différent."}
                 </p>
               </EmptyState>
             )}

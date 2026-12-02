@@ -3,6 +3,7 @@ import { motion } from "framer-motion"; // Framer Motion pour des animations ava
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { images } from "../../assets/images";
+import { useLanguage } from "../../LanguageContext";
 
 AOS.init();
 
@@ -146,95 +147,102 @@ const ListItem = styled(motion.li)`
 
 
 const Travail2 = () => {
-  
+  const { language } = useLanguage();
+  const english = language === "en";
 
   return (
     <PageWrapper>
       <ContentContainer
       
       >
-        <Title data-aos="fade-up">Le Droit</Title>
+        <Title data-aos="fade-up">{english ? "The law" : "Le Droit"}</Title>
 
         <Section data-aos="fade-up" data-aos-delay="900">
-          <Subtitle>-. Le Droit du Travail</Subtitle>
+          <Subtitle>{english ? "Employment law" : "-. Le Droit du Travail"}</Subtitle>
           <Paragraph>
-            Le droit du travail est la branche du droit qui régit les relations
+            {english ? "Employment law governs relationships between employers and employees. It aims to balance the parties’ respective positions by protecting employees’ rights while enabling employers to conduct their business." : <>Le droit du travail est la branche du droit qui régit les relations
             entre employeurs et employés. Il vise à équilibrer les rapports de
             pouvoir entre les deux parties en protégeant les droits des salariés
-            tout en permettant aux employeurs d’exercer leur activité.
+            tout en permettant aux employeurs d’exercer leur activité.</>}
           </Paragraph>
           <Paragraph>
             <strong>
-              Les principaux domaines du droit du travail incluent :
+              {english ? "Key areas of employment law include:" : "Les principaux domaines du droit du travail incluent :"}
             </strong>
           </Paragraph>
           <List>
             <ListItem>
-              Le contrat de travail : il encadre les obligations de l’employeur
+              {english ? "Employment contracts: they set out employers’ and employees’ obligations and how the contract may end." : <>Le contrat de travail : il encadre les obligations de l’employeur
               et de l’employé, les modalités de rupture du contrat, etc.
+              </>}
             </ListItem>
             <ListItem>
-              Les conditions de travail : cela inclut la durée du travail, la
+              {english ? "Working conditions: including working hours, workplace safety, hygiene standards and equality at work." : <>Les conditions de travail : cela inclut la durée du travail, la
               sécurité sur le lieu de travail, le respect des normes d’hygiène,
-              et l’égalité professionnelle.
+              et l’égalité professionnelle.</>}
             </ListItem>
             <ListItem>
-              Les congés et les pauses : le droit du travail garantit un certain
+              {english ? "Leave and breaks: employment law provides for leave such as paid, maternity and paternity leave, and protects rest periods." : <>Les congés et les pauses : le droit du travail garantit un certain
               nombre de congés (congé payé, congé maternité, congé paternité,
               etc.) et le respect des périodes de repos.
+              </>}
             </ListItem>
             <ListItem>
-              Les syndicats et la représentation du personnel : il protège la
+              {english ? "Trade unions and employee representation: it protects freedom of association and the right to strike." : <>Les syndicats et la représentation du personnel : il protège la
               liberté syndicale et garantit le droit de grève.
+              </>}
             </ListItem>
             <ListItem>
-              La négociation collective : les conventions collectives permettent
+              {english ? "Collective bargaining: collective agreements can establish additional or sector-specific employee rights." : <>La négociation collective : les conventions collectives permettent
               de définir des droits supplémentaires ou spécifiques aux employés
               d`un secteur donné.
+              </>}
             </ListItem>
           </List>
         </Section>
 
         <Section data-aos="fade-up" data-aos-delay="1200">
           <Subtitle>
-            -. Interaction entre la Sécurité Sociale et le Droit du Travail
+            {english ? "Social security and employment law" : "-. Interaction entre la Sécurité Sociale et le Droit du Travail"}
           </Subtitle>
           <Paragraph>
-            Les deux domaines sont intimement liés et interagissent de manière
+            {english ? "These two areas are closely connected and interact in several ways:" : <>Les deux domaines sont intimement liés et interagissent de manière
             complexe :
+            </>}
           </Paragraph>
           <List>
             <ListItem>
-              Protection des salariés : La sécurité sociale protège les
+              {english ? "Employee protection: social security protects workers against social risks such as illness, workplace accidents and unemployment, while employment law supports fair and safe working conditions." : <>Protection des salariés : La sécurité sociale protège les
               travailleurs contre les risques sociaux (maladie, accidents du
               travail, chômage), tandis que le droit du travail assure des
-              conditions de travail justes et sécurisées.
+              conditions de travail justes et sécurisées.</>}
             </ListItem>
             <ListItem>
-              Accidents du travail : Le droit du travail définit les règles de
+              {english ? "Workplace accidents: employment law sets safety rules to prevent accidents, while social security helps cover medical costs and pay benefits if an accident occurs." : <>Accidents du travail : Le droit du travail définit les règles de
               sécurité à suivre pour éviter les accidents, tandis que la
               sécurité sociale intervient pour couvrir les frais médicaux et
-              verser des indemnités en cas d’accident.
+              verser des indemnités en cas d’accident.</>}
             </ListItem>
             <ListItem>
-              Chômage : Les salariés perdant leur emploi bénéficient d’une
+              {english ? "Unemployment: employees who lose their jobs may receive benefits through the social security system, while eligibility is governed by employment law." : <>Chômage : Les salariés perdant leur emploi bénéficient d’une
               indemnisation par l’intermédiaire de l’assurance chômage, qui fait
               partie du système de sécurité sociale, mais les conditions d’accès
               à ces indemnités sont encadrées par le droit du travail.
+              </>}
             </ListItem>
           </List>
         </Section>
 
         <Section data-aos="fade-up" data-aos-delay="1500">
-          <Subtitle>En somme</Subtitle>
+          <Subtitle>{english ? "In summary" : "En somme"}</Subtitle>
           <Paragraph>
-            En résumé, la sécurité sociale et le droit du travail sont deux
+            {english ? "In summary, social security and employment law are essential parts of the social protection system. Social security protects workers against social risks, while employment law supports fair working conditions. Together, they contribute to workers’ safety, stability and wellbeing in society." : <>En résumé, la sécurité sociale et le droit du travail sont deux
             éléments essentiels du système de protection sociale. Tandis que la
             sécurité sociale protège les travailleurs contre les risques
             sociaux, le droit du travail garantit des conditions de travail
             justes et équitables. Les deux sont complémentaires et assurent la
             sécurité, la stabilité et le bien-être des travailleurs dans la
-            société.
+            société.</>}
           </Paragraph>
         </Section>
       </ContentContainer>

@@ -8,6 +8,8 @@ import { images } from "../../assets/images";
 import AccesTerminalPage from "../màpping/AccesTerminalPage";
 import { colors } from "../../Styles/colors";
 import SEO from "../Savoirfaire/Seoglobale";
+import { BUSINESS_INFO } from "../../seoConfig";
+import { useLanguage } from "../../LanguageContext";
 
 const emailjsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const emailjsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -20,6 +22,8 @@ const MemoHeader = memo(Headercontact);
 const MemoFooter = memo(Footer);
 
 export default function Contact() {
+  const { language } = useLanguage();
+  const t = (fr, en) => (language === "en" ? en : fr);
   const [errors, setErrors] = useState({});
   const [isSending, setIsSending] = useState(false);
   const [sendStatus, setSendStatus] = useState(null);
@@ -40,17 +44,14 @@ export default function Contact() {
 
     // Nom : lettres + accents + espaces + ' -
     const nameOk = /^[a-zA-ZÀ-ÿ' -]{2,50}$/.test(name);
-    if (!nameOk)
-      newErrors.name =
-        "Nom : 2 à 50 caractères (lettres, espaces, apostrophes, tirets).";
+    if (!nameOk) newErrors.name = "name";
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     if (!emailOk || email.length > 120)
-      newErrors.email =
-        "Veuillez entrer une adresse email valide (max 120 caractères).";
+      newErrors.email = "email";
 
     if (message.length < 10 || message.length > 1200) {
-      newErrors.message = "Message : entre 10 et 1200 caractères.";
+      newErrors.message = "message";
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -70,7 +71,7 @@ export default function Contact() {
     if (!validateForm(event)) return;
 
     if (!emailjsServiceId || !emailjsTemplateId || !emailjsPublicKey) {
-      setSendStatus({ type: "error", message: "Le formulaire est temporairement indisponible. Veuillez contacter le cabinet par email ou par téléphone." });
+      setSendStatus({ type: "error", code: "unavailable" });
       return;
     }
 
@@ -102,9 +103,9 @@ export default function Contact() {
         throw new Error("EmailJS request failed");
       }
       form.reset();
-      setSendStatus({ type: "success", message: "Votre message a bien été envoyé. Le cabinet vous répondra dès que possible." });
+      setSendStatus({ type: "success", code: "success" });
     } catch {
-      setSendStatus({ type: "error", message: "L’envoi n’a pas pu être confirmé. Veuillez réessayer plus tard ou contacter le cabinet par email." });
+      setSendStatus({ type: "error", code: "failed" });
     } finally {
       sendingRef.current = false;
       setIsSending(false);
@@ -114,9 +115,10 @@ export default function Contact() {
   return (
     <Page>
       <SEO
-        title="Contacter un avocat à Conakry | AOD AVOCATS"
-        description="Contactez le cabinet AOD AVOCATS à Conakry : formulaire, téléphone, email et localisation pour vos besoins de conseil et de représentation."
-        keywords="contacter un avocat à Conakry, cabinet d’avocats Guinée, AOD AVOCATS"
+        title={t("Contacter un avocat à Conakry | AOD AVOCATS", "Contact a lawyer in Conakry | AOD AVOCATS")}
+        description={t("Contactez le cabinet AOD AVOCATS à Conakry : formulaire, téléphone, email et localisation pour vos besoins de conseil et de représentation.", "Contact AOD AVOCATS in Conakry by form, telephone or email, or find our office for legal advice and representation.")}
+        keywords={t("contacter un avocat à Conakry, cabinet d’avocats Guinée, AOD AVOCATS", "contact a lawyer in Conakry, law firm Guinea, AOD AVOCATS")}
+        lang={language}
       />
 
       <Suspense fallback={<div />}>
@@ -130,14 +132,12 @@ export default function Contact() {
             <FormSectionHead data-aos="fade-up">
               <FormKicker>
                 <ShieldCheck size={16} />
-                <span>Confidentialité et écoute attentive</span>
+                <span>{t("Confidentialité et écoute attentive", "Confidentiality and attentive listening")}</span>
               </FormKicker>
 
-              <H2>Parlons de votre besoin juridique</H2>
+              <H2>{t("Parlons de votre besoin juridique", "Let us discuss your legal needs")}</H2>
               <Lead>
-                Décrivez brièvement votre situation. Nous vous orientons vers la
-                démarche la plus adaptée et revenons vers vous dans les
-                meilleurs délais.
+                {t("Décrivez brièvement votre situation. Nous vous orientons vers la démarche la plus adaptée et revenons vers vous dans les meilleurs délais.", "Briefly describe your circumstances. We will guide you towards the most appropriate course of action and get back to you as soon as possible.")}
               </Lead>
             </FormSectionHead>
 
@@ -146,10 +146,9 @@ export default function Contact() {
               <VisualCard data-aos="fade-right" $img={images.keitaseul2}>
                 <VisualOverlay />
                 <VisualContent>
-                  <VisualTitle>AOD AVOCATS</VisualTitle>
+                  <VisualTitle>{BUSINESS_INFO.name}</VisualTitle>
                   <VisualText>
-                    Conseil, contentieux, conformité et accompagnement
-                    stratégique. Une approche rigoureuse, orientée résultats.
+                    {t("Conseil, contentieux, conformité et accompagnement stratégique. Une approche rigoureuse, orientée résultats.", "Advisory, dispute resolution, compliance and strategic support. A rigorous, results-oriented approach.")}
                   </VisualText>
 
                   <MiniList>
@@ -158,9 +157,9 @@ export default function Contact() {
                       <span>contact@aod-avocats.com</span>
                     </MiniItem>
 
-                    <MiniItem as="a" href="tel:+224622253536">
+                    <MiniItem as="a" href={BUSINESS_INFO.phoneHref}>
                       <Phone size={16} />
-                      <span>+224 622 25 35 36</span>
+                      <span>{BUSINESS_INFO.phone}</span>
                     </MiniItem>
 
                     <MiniItem
@@ -173,12 +172,16 @@ export default function Contact() {
                       }
                     >
                       <MapPin size={16} />
-                      <span>Localisation — Conakry</span>
+                      <span>{t("Localisation — Conakry", "Location — Conakry")}</span>
                     </MiniItem>
 
                     <MiniItem as="div">
                       <Clock size={16} />
-                      <span>Lun–Ven : 08:00–18:00</span>
+                      <span>
+                        {language === "en"
+                          ? BUSINESS_INFO.hoursEn
+                          : BUSINESS_INFO.hours}
+                      </span>
                     </MiniItem>
                   </MiniList>
                 </VisualContent>
@@ -186,10 +189,9 @@ export default function Contact() {
 
               {/* Formulaire */}
               <FormCard data-aos="fade-left" aria-labelledby="contact-form-title">
-                <FormTitle id="contact-form-title">Écrivez au cabinet</FormTitle>
+                <FormTitle id="contact-form-title">{t("Écrivez au cabinet", "Write to the firm")}</FormTitle>
                 <FormSubtitle>
-                  Remplissez les informations ci-dessous. Nous vous répondrons
-                  dès que possible.
+                  {t("Remplissez les informations ci-dessous. Nous vous répondrons dès que possible.", "Complete the information below. We will reply as soon as possible.")}
                 </FormSubtitle>
 
                 <Form
@@ -200,12 +202,12 @@ export default function Contact() {
                 >
                   <Row2>
                     <Field>
-                      <Label htmlFor="name">Nom</Label>
+                      <Label htmlFor="name">{t("Nom", "Name")}</Label>
                       <Input
                         id="name"
                         type="text"
                         name="name"
-                        placeholder="Votre nom"
+                        placeholder={t("Votre nom", "Your name")}
                         autoComplete="name"
                         maxLength={50}
                         required
@@ -214,18 +216,18 @@ export default function Contact() {
                       />
                       {errors.name ? (
                         <Error id="contact-name-error" role="alert">
-                          {errors.name}
+                          {t("Nom : 2 à 50 caractères (lettres, espaces, apostrophes, tirets).", "Name: 2 to 50 characters (letters, spaces, apostrophes and hyphens).")}
                         </Error>
                       ) : null}
                     </Field>
 
                     <Field>
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email">{t("Email", "Email address")}</Label>
                       <Input
                         id="email"
                         type="email"
                         name="email"
-                        placeholder="Votre email"
+                        placeholder={t("Votre email", "Your email address")}
                         autoComplete="email"
                         maxLength={120}
                         required
@@ -234,19 +236,19 @@ export default function Contact() {
                       />
                       {errors.email ? (
                         <Error id="contact-email-error" role="alert">
-                          {errors.email}
+                          {t("Veuillez entrer une adresse email valide (max 120 caractères).", "Please enter a valid email address (maximum 120 characters).")}
                         </Error>
                       ) : null}
                     </Field>
                   </Row2>
 
                   <Field>
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">{t("Message", "Message")}</Label>
                     <Textarea
                       id="message"
                       name="message"
                       rows="6"
-                      placeholder="Expliquez votre besoin (contexte, objectif, urgence éventuelle)…"
+                      placeholder={t("Expliquez votre besoin (contexte, objectif, urgence éventuelle)…", "Describe your needs (context, objective and any urgency)…")}
                       minLength={10}
                       maxLength={1200}
                       required
@@ -257,7 +259,7 @@ export default function Contact() {
                     />
                     {errors.message ? (
                       <Error id="contact-message-error" role="alert">
-                        {errors.message}
+                        {t("Message : entre 10 et 1200 caractères.", "Message: between 10 and 1,200 characters.")}
                       </Error>
                     ) : null}
                   </Field>
@@ -265,21 +267,21 @@ export default function Contact() {
                   <Actions>
                     <Primary type="submit" disabled={isSending}>
                       <Send size={18} />
-                      {isSending ? "Envoi en cours…" : "Envoyer"}
+                      {isSending ? t("Envoi en cours…", "Sending…") : t("Envoyer", "Send")}
                     </Primary>
 
                     <Ghost
                       as="a"
-                      href="tel:+224622253536"
-                      title="Appeler le cabinet"
+                      href={BUSINESS_INFO.phoneHref}
+                      title={t("Appeler le cabinet", "Call the firm")}
                     >
                       <Phone size={18} />
-                      Appeler +224 622 25 35 36
+                      {t("Appeler", "Call")} {BUSINESS_INFO.phone}
                     </Ghost>
                     <Ghost
                       as="a"
                       href="mailto:contact@aod-avocats.com"
-                      title="Envoyer un email"
+                      title={t("Envoyer un email", "Send an email")}
                     >
                       <Mail size={18} />
                       Email
@@ -287,12 +289,22 @@ export default function Contact() {
                   </Actions>
                   {sendStatus && (
                     <p role={sendStatus.type === "error" ? "alert" : "status"}>
-                      {sendStatus.message}
+                      {t(
+                        {
+                          unavailable: "Le formulaire est temporairement indisponible. Veuillez contacter le cabinet par email ou par téléphone.",
+                          success: "Votre message a bien été envoyé. Le cabinet vous répondra dès que possible.",
+                          failed: "L’envoi n’a pas pu être confirmé. Veuillez réessayer plus tard ou contacter le cabinet par email.",
+                        }[sendStatus.code],
+                        {
+                          unavailable: "The form is temporarily unavailable. Please contact the firm by email or telephone.",
+                          success: "Your message has been sent successfully. The firm will reply as soon as possible.",
+                          failed: "We could not confirm that your message was sent. Please try again later or contact the firm by email.",
+                        }[sendStatus.code]
+                      )}
                     </p>
                   )}
                   <FinePrint>
-                    Vos informations sont utilisées uniquement pour répondre à
-                    votre demande.
+                    {t("Vos informations sont utilisées uniquement pour répondre à votre demande.", "Your information will only be used to respond to your enquiry.")}
                   </FinePrint>
                 </Form>
               </FormCard>
@@ -304,10 +316,9 @@ export default function Contact() {
         <Section id="contact-map">
           <Container>
             <SectionHead data-aos="fade-up">
-              <H2>Localisation du cabinet</H2>
+              <H2>{t("Localisation du cabinet", "Find the firm")}</H2>
               <Lead>
-                Consultez la carte et lancez l’itinéraire. Vous pouvez aussi
-                activer “Me localiser” pour démarrer depuis votre position.
+                {t("Consultez la carte et lancez l’itinéraire. Vous pouvez aussi activer “Me localiser” pour démarrer depuis votre position.", "View the map and get directions. You can also select “Locate me” to start from your current location.")}
               </Lead>
             </SectionHead>
 

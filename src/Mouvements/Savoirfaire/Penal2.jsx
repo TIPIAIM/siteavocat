@@ -4,6 +4,7 @@ import AOS from "aos";
 import "aos/dist/aos.css"; // Importation du CSS pour AOS
 import { images } from "../../assets/images";
 import articleVideo from "../../assets/Video/feuillevid.mp4";
+import { useLanguage } from "../../LanguageContext";
 
 // Initialisation de AOS
 AOS.init({
@@ -152,6 +153,8 @@ const ReadMoreButton = styled.a`
 `;
 
 const Penal2 = () => {
+  const { language } = useLanguage();
+  const english = language === "en";
   const penalArticles = [
     {
       title: "Introduction au droit pénal",
@@ -186,6 +189,13 @@ const Penal2 = () => {
       link: "https://www.cnhj-guinee.org/publication/code-penal-guinee/",
     },
   ];
+  const penalArticlesEnglish = [
+    { title: "Introduction to criminal law", description: "Learn the foundations of criminal law and its role in maintaining public order.", mediaType: "image", mediaSrc: images.image, link: "https://derechos.org/intlaw/doc/gin1.html" },
+    { title: "Aims of criminal law", description: "Criminal law seeks to prevent conduct harmful to society, punish offences and support the rehabilitation of offenders.", mediaType: "image", mediaSrc: images.assistance, link: "https://interfacelonny.com/documents/do-1600922216" },
+    { title: "Categories of offences", description: "Offences are classified according to their seriousness, with appropriate penalties for each category.", mediaType: "image", mediaSrc: images.categor, link: "https://derechos.org/intlaw/doc/gin1.html" },
+    { title: "Key participants in criminal law", description: "Key participants include the public prosecutor, investigating judge, solicitors, police and victims.", mediaType: "video", mediaSrc: articleVideo, link: "https://www.cnhj-guinee.org/publication/code-penal-guinee/" },
+  ];
+  const displayedArticles = english ? penalArticlesEnglish : penalArticles;
 
   useEffect(() => {
     AOS.refresh(); // Rafraîchir AOS après le rendu
@@ -194,14 +204,14 @@ const Penal2 = () => {
   return (
     <div>
       <PenalContainer>
-        <SectionTitle data-aos="fade-right">Exploration Pénal</SectionTitle>
+        <SectionTitle data-aos="fade-right">{english ? "Exploring criminal law" : "Exploration Pénal"}</SectionTitle>
         <Description data-aos="fade-up" data-aos-delay="200">
-          Le droit pénal réprime les infractions pour protéger l’ordre public et
+          {english ? "Criminal law addresses offences to protect public order and safety. It defines prohibited conduct and penalties, and governs the relationship between individuals and society." : <>Le droit pénal réprime les infractions pour protéger l’ordre public et
           la sécurité. Il définit les comportements interdits, les sanctions, et
-          régule les relations entre l’individu et la société.
+          régule les relations entre l’individu et la société.</>}
         </Description>
         <PenalGrid>
-          {penalArticles.map((article, index) => (
+          {displayedArticles.map((article, index) => (
             <PenalCard
               key={index}
               data-aos="zoom-in"
@@ -229,7 +239,7 @@ const Penal2 = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Lire plus
+                  {english ? "Read more" : "Lire plus"}
                 </ReadMoreButton>
               </PenalContent>
             </PenalCard>

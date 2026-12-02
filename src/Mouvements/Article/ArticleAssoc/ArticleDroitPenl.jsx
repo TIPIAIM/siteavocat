@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { useLanguage } from "../../../LanguageContext";
 
 const PublicationMeta = styled.p`
   color: var(--aod-muted) !important;
@@ -6,6 +7,102 @@ const PublicationMeta = styled.p`
 `;
 
 export default function ArticleDroitPenl() {
+  const { language } = useLanguage();
+  if (language === "en") {
+    return (
+      <section id="analyse-grace">
+        <h2>Analysis of the recent pardon granted under the presidential prerogative</h2>
+        <PublicationMeta>
+          17 April 2025: Maître Amadou Oury, lawyer at AOD-AVOCATS
+        </PublicationMeta>
+        <p>
+          The presidential pardon granted by President Mamadi Doumbouya to
+          Moussa Dadis Camara, pursuant to Article 170 of the Guinean Criminal
+          Code, while his lawyers have lodged an appeal, raises several legal
+          questions as to its effect on the appeal proceedings.
+        </p>
+
+        <section id="effet-condamnation">
+          <h3>1. Effect of the pardon on the conviction</h3>
+          <p>
+            A presidential pardon is an act of clemency that does not call the
+            convicted person’s guilt into question. It removes or reduces the
+            sentence but does not quash the conviction. Accordingly, as a
+            matter of law, Moussa Dadis Camara’s conviction remains on his
+            criminal record, even if his sentence is reduced or remitted.
+          </p>
+        </section>
+
+        <section id="proces-appel">
+          <h3>2. Effect on the appeal proceedings</h3>
+          <p>
+            An appeal is intended to challenge a conviction handed down at
+            first instance. In principle, an appeal by either party, in
+            accordance with Article 577 of the Code of Criminal Procedure of
+            the Republic of Guinea, suspends execution of the sentence until
+            the decision becomes final. However, the pardon is granted after a
+            first-instance conviction and applies to the sentence imposed.
+          </p>
+          <p><strong>Two scenarios are possible:</strong></p>
+          <ul>
+            <li>
+              If the pardon concerns only the sentence, the appeal proceedings
+              may continue because the appeal also concerns the finding of
+              guilt and any procedural defects. The Criminal Appeals Chamber
+              could uphold or overturn the judgment.
+            </li>
+            <li>
+              If the pardon is interpreted as extinguishing the sentence and
+              preventing any appeal hearing, this could give rise to legal
+              debate. In principle, a pardon does not erase the conviction or
+              deprive the appellate court, including the Criminal Appeals
+              Chamber, of its power to examine the case on its facts and the
+              law.
+            </li>
+          </ul>
+        </section>
+
+        <section id="controverse-judiciaire">
+          <h3>3. Risk of a legal vacuum or judicial controversy</h3>
+          <p>
+            Granting a pardon while appeal proceedings are under way may create
+            a situation in which the defendant receives presidential clemency
+            before the decision is final. This could be interpreted as
+            interference with the judicial process. In this respect, the
+            Criminal Appeals Chamber of the Conakry Court of Appeal must rule
+            on the admissibility of the appeal following the pardon.
+          </p>
+          <p>
+            The implications are significant given that point 4 of the
+            preliminary article of the Code of Criminal Procedure provides
+            that persons in similar circumstances and prosecuted for the same
+            offences must be tried under the same rules. This principle raises
+            a difficulty because Mr Dadis Camara is prosecuted alongside
+            Colonel Pivi, Marcel and others for the same offences.
+          </p>
+          <p>
+            Can this be said to result in preferential treatment? Nevertheless,
+            the President is not required to justify the decision to grant a
+            pardon covering the entire sentence.
+          </p>
+          <p>
+            Finally, the appeal lodged is in principle valid, since the pardon
+            does not quash the conviction, even though in this case it affects
+            proceedings founded on the principle of a two-tier system of
+            justice. If the appeal has a devolutive effect, how will the
+            appellate judges assess the pardon granted in Mr Camara’s favour?
+          </p>
+          <p>
+            However, how the Criminal Appeals Chamber of the Conakry Court of
+            Appeal interprets this situation will depend on the parties’
+            submissions and the judges’ position. The case may also take on a
+            highly political and legal dimension, depending on the
+            interpretations and responses of the various stakeholders.
+          </p>
+        </section>
+      </section>
+    );
+  }
   return (
     <section id="analyse-grace">
       <h2>Analyse sur le récent privilège accordé, par l’effet de la Grâce</h2>

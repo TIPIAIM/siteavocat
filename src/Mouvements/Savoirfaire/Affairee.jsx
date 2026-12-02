@@ -4,6 +4,7 @@ import { images } from "../../assets/images";
 import SEO from "./Seoglobale";
 import ExpertiseDetailPage from "./ExpertiseDetailPage";
 import styled from "styled-components";
+import { useLanguage } from "../../LanguageContext";
 
 const ContractCard = styled.article`
   display: grid;
@@ -97,58 +98,66 @@ const paragraphs = [
   "Parmi les composantes du droit des affaires figurent le droit commercial, qui encadre les actes de commerce et le statut des commerçants, ainsi que le droit des sociétés, relatif à la création, à la gestion et à la dissolution des entreprises.",
   "Le droit des affaires comprend également les contrats commerciaux, le droit fiscal, la propriété intellectuelle et la concurrence. Anticiper les risques juridiques et prendre en compte les obligations applicables contribue à sécuriser les relations et les projets de l’entreprise.",
 ];
+const paragraphsEnglish = [
+  "Our firm comprises solicitors specialising in business law, with many years of experience in the field. We understand the legal complexities faced by businesses and keep abreast of legislative and regulatory developments. Whether drafting contracts, managing disputes or providing strategic advice, we have the skills to protect your interests.",
+  "We understand that every business has distinct needs. That is why we offer tailored legal solutions aligned with your commercial objectives. Our client-focused approach gives close attention to your expectations and ensures that your matter is handled diligently.",
+  "Business law includes commercial law, which governs commercial transactions and the status of traders, as well as company law, concerning the formation, management and dissolution of businesses.",
+  "Business law also covers commercial contracts, tax, intellectual property and competition. Anticipating legal risks and taking applicable obligations into account helps safeguard business relationships and projects.",
+];
 
 export default function Affairee() {
+  const { language } = useLanguage();
+  const english = language === "en";
+  const copy = english ? paragraphsEnglish : paragraphs;
   return (
     <>
       <SEO
-        title="Droit des affaires — AOD Avocats"
-        description="Accompagnement juridique des entreprises en droit commercial, droit des sociétés, contrats et gestion des litiges."
-        keywords="droit des affaires, droit commercial, droit des sociétés, contrats commerciaux, Guinée"
+        title={english ? "Business law — AOD Avocats" : "Droit des affaires — AOD Avocats"}
+        description={english ? "Legal support for businesses in commercial law, company law, contracts and dispute management." : "Accompagnement juridique des entreprises en droit commercial, droit des sociétés, contrats et gestion des litiges."}
+        keywords={english ? "business law, commercial law, company law, commercial contracts, Guinea" : "droit des affaires, droit commercial, droit des sociétés, contrats commerciaux, Guinée"}
         url="https://www.aod-avocats.com/affairee"
         image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
-        title="Droit des affaires"
-        category="Entreprise"
+        title={english ? "Business law" : "Droit des affaires"}
+        category={english ? "Business" : "Entreprise"}
         image={images.affair}
-        imageAlt="Échange professionnel autour d’un dossier d’entreprise"
+        imageAlt={english ? "Business professionals discussing a company matter" : "Échange professionnel autour d’un dossier d’entreprise"}
         Icon={BriefcaseBusiness}
-        description="Les activités d’une entreprise impliquent des contrats, des choix de gouvernance et des relations avec des partenaires."
+        description={english ? "Business activities involve contracts, governance decisions and relationships with partners." : "Les activités d’une entreprise impliquent des contrats, des choix de gouvernance et des relations avec des partenaires."}
         sections={[
           {
-            title: "Un accompagnement adapté aux entreprises",
-            paragraphs: paragraphs.slice(0, 2),
+            title: english ? "Support tailored to businesses" : "Un accompagnement adapté aux entreprises",
+            paragraphs: copy.slice(0, 2),
           },
           {
-            title: "Les principales composantes du droit des affaires",
-            paragraphs: paragraphs.slice(2),
+            title: english ? "Key areas of business law" : "Les principales composantes du droit des affaires",
+            paragraphs: copy.slice(2),
           },
         ]}
       >
         <ContractCard>
           <ContractImage
             src={images.avoc3}
-            alt="Documents juridiques illustrant les contrats d’affaires"
+            alt={english ? "Legal documents illustrating business contracts" : "Documents juridiques illustrant les contrats d’affaires"}
             loading="lazy"
           />
           <ContractContent>
-            <h2>Les contrats, un cadre pour les relations d’affaires</h2>
+            <h2>{english ? "Contracts: a framework for business relationships" : "Les contrats, un cadre pour les relations d’affaires"}</h2>
             <p>
-              Un contrat formalise les engagements des parties et précise les
+              {english ? "A contract records the parties’ commitments and sets out the terms of their relationship. It should be drafted with the context and applicable rules in mind." : <>Un contrat formalise les engagements des parties et précise les
               conditions de leur relation. Sa rédaction doit tenir compte du
-              contexte et des règles applicables.
+              contexte et des règles applicables.</>}
             </p>
-            <h3>Les principaux enjeux</h3>
+            <h3>{english ? "Key considerations" : "Les principaux enjeux"}</h3>
             <ul>
-              <li>Clarifier les droits et obligations de chaque partie.</li>
-              <li>Prévoir les modalités d’exécution et de suivi.</li>
+              <li>{english ? "Clarify each party’s rights and obligations." : "Clarifier les droits et obligations de chaque partie."}</li>
+              <li>{english ? "Set out arrangements for performance and monitoring." : "Prévoir les modalités d’exécution et de suivi."}</li>
               <li>
-                Identifier les risques et les conditions de résolution des
-                différends.
+                {english ? "Identify risks and arrangements for resolving disputes." : <>Identifier les risques et les conditions de résolution des différends.</>}
               </li>
             </ul>
-            <ContactLink to="/contact">Parler à un avocat</ContactLink>
+            <ContactLink to="/contact">{english ? "Speak to a solicitor" : "Parler à un avocat"}</ContactLink>
           </ContractContent>
         </ContractCard>
       </ExpertiseDetailPage>

@@ -32,7 +32,7 @@ const navigationGroups = [
   },
   {
     id: "infos",
-    label: "Infos",
+    label: "Contact et infos",
     links: [
       { href: "/article", label: "Blog" },
       { href: "/contact", label: "Contact" },

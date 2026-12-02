@@ -119,7 +119,7 @@ export default function ServiceDetailPage({
         description={description}
         keywords={keywords}
         url={url}
-        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseBackground $image={images.logoAODnoir}>
         <ExpertiseOverlay />

@@ -1,5 +1,10 @@
 import { articleShareMetadata } from "./Mouvements/Article/articleShareMetadata";
 import {
+  INDEXABLE_TEAM_PROFILE_SLUGS,
+  PAGE_SEO,
+  businessSchema,
+} from "./seoConfig";
+import {
   TEAM_MEMBERS,
   TEAM_PAGE_DESCRIPTION,
   TEAM_PAGE_IMAGE,
@@ -57,10 +62,25 @@ const createHead = ({
   imageHeight,
   type,
   noIndex = false,
+  schema,
 }) => {
   const elements = [
+    {
+      type: "script",
+      props: { type: "application/ld+json" },
+      children: JSON.stringify(businessSchema),
+    },
+    ...(schema
+      ? (Array.isArray(schema) ? schema : [schema]).map((value) => ({
+          type: "script",
+          props: { type: "application/ld+json" },
+          children: JSON.stringify(value),
+        }))
+      : []),
     { type: "meta", props: { name: "description", content: description } },
-    { type: "meta", props: { name: "keywords", content: keywords } },
+    ...(keywords
+      ? [{ type: "meta", props: { name: "keywords", content: keywords } }]
+      : []),
     {
       type: "meta",
       props: {
@@ -89,7 +109,7 @@ const createHead = ({
     },
     { type: "meta", props: { property: "og:image:alt", content: imageAlt } },
     { type: "meta", props: { property: "og:site_name", content: "AOD AVOCATS" } },
-    { type: "meta", props: { property: "og:locale", content: "fr_FR" } },
+    { type: "meta", props: { property: "og:locale", content: "fr_GN" } },
     {
       type: "meta",
       props: { name: "twitter:card", content: "summary_large_image" },
@@ -120,15 +140,15 @@ const createHead = ({
   return {
     lang: "fr",
     title,
-    elements: new Set(elements),
+    elements: new Set(elements.map((element) => ({ ...element, props: { ...element.props, "data-rh": "true" } }))),
   };
 };
 
 export async function prerender({ url }) {
   if (url === "/") {
     return {
-      html: "",
-      head: createHead(homeMetadata),
+      html: `<main><h1>${escapeHtml(PAGE_SEO["/"].title)}</h1><p>${escapeHtml(PAGE_SEO["/"].description)}</p>${pageLinks()}</main>`,
+      head: createHead({ ...homeMetadata, ...PAGE_SEO["/"] }),
     };
   }
 
@@ -184,7 +204,75 @@ export async function prerender({ url }) {
   );
 
   if (!article) {
-    return null;
+    const member = TEAM_MEMBERS.find(
+      (person) => `${TEAM_PAGE_PATH}/${person.slug}` === url
+    );
+    const memberDescription = member
+      ? `${member.fullName}, ${
+          member.title || member.role
+        } au cabinet AOD AVOCATS à Conakry. ${
+          member.bioLong || (member.practiceAreas || []).join(", ")
+        }`
+      : "";
+    const page = PAGE_SEO[url] || (member ? {
+      title: `${member.fullName} | AOD AVOCATS Conakry`,
+      description:
+        memberDescription.length > 160
+          ? `${memberDescription.slice(0, 157).trimEnd()}…`
+          : memberDescription,
+    } : null);
+    if (!page) return null;
+    const profileUrl = `${SITE_URL}${url}`;
+    return {
+      html: `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p>${member ? `<p>${escapeHtml(member.bioLong || "")}</p>` : ""}${pageLinks()}</main>`,
+      head: createHead({
+        ...homeMetadata,
+        ...page,
+        url: profileUrl,
+        noIndex:
+          Boolean(member) &&
+          !INDEXABLE_TEAM_PROFILE_SLUGS.includes(member.slug),
+        schema: member
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "@id": `${profileUrl}#person`,
+                name: member.fullName,
+                jobTitle: member.title || member.role,
+                url: profileUrl,
+                image: TEAM_PAGE_IMAGE,
+                worksFor: { "@id": `${SITE_URL}/#cabinet` },
+                knowsAbout: member.practiceAreas,
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Accueil",
+                    item: `${SITE_URL}/`,
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Notre équipe",
+                    item: `${SITE_URL}${TEAM_PAGE_PATH}`,
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: member.fullName,
+                    item: profileUrl,
+                  },
+                ],
+              },
+            ]
+          : undefined,
+      }),
+    };
   }
 
   return {
@@ -200,4 +288,8 @@ export async function prerender({ url }) {
       type: "article",
     }),
   };
+}
+
+function pageLinks() {
+  return `<nav aria-label="Pages du cabinet"><ul>${Object.entries(PAGE_SEO).map(([path, page]) => `<li><a href="${path}">${escapeHtml(page.title)}</a></li>`).join("")}</ul></nav>`;
 }

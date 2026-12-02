@@ -20,8 +20,8 @@ export default function Fiscalitee() {
         title="Droit fiscal — AOD Avocats"
         description="Le cabinet accompagne entreprises et particuliers sur leurs problématiques fiscales, leur conformité et leurs contentieux."
         keywords="droit fiscal, fiscalité entreprise, contentieux fiscal, audit fiscal, Guinée"
-        url="https://www.aod-avocats.net/fiscalite"
-        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/fiscalitee"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
         title="Droit fiscal"

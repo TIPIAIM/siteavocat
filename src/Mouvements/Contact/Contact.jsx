@@ -3,11 +3,11 @@ import { useEffect, memo, lazy, useState, useRef, Suspense } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { Helmet } from "react-helmet-async";
 import { Mail, Phone, MapPin, Clock, Send, ShieldCheck } from "lucide-react";
 import { images } from "../../assets/images";
 import AccesTerminalPage from "../màpping/AccesTerminalPage";
 import { colors } from "../../Styles/colors";
+import SEO from "../Savoirfaire/Seoglobale";
 
 const emailjsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const emailjsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -113,13 +113,11 @@ export default function Contact() {
 
   return (
     <Page>
-      <Helmet>
-        <title>Contact — AOD AVOCATS </title>
-        <meta
-          name="description"
-          content="Contactez AOD AVOCATS : conseil, contentieux, droit des affaires, droit pénal, droit minier. Formulaire, téléphone, email et localisation à Conakry."
-        />
-      </Helmet>
+      <SEO
+        title="Contacter un avocat à Conakry | AOD AVOCATS"
+        description="Contactez le cabinet AOD AVOCATS à Conakry : formulaire, téléphone, email et localisation pour vos besoins de conseil et de représentation."
+        keywords="contacter un avocat à Conakry, cabinet d’avocats Guinée, AOD AVOCATS"
+      />
 
       <Suspense fallback={<div />}>
         <MemoHeader />

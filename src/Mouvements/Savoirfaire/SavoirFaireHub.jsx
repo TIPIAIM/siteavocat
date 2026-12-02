@@ -818,8 +818,8 @@ export default function SavoirFaireHub() {
         title="Nos savoir-faire — AOD Avocats"
         description="Découvrez les services d’assistance, d’audit, de contentieux et de conseil juridique du cabinet."
         keywords="savoir-faire, assistance juridique, audit juridique, contentieux, conseil juridique"
-        url="https://www.aod-avocats.net/savoir-faire"
-        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/savoir-faire"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <Suspense fallback={null}>
         <BardeNavigationpublic />

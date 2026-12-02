@@ -1,8 +1,9 @@
 import { images } from "../../assets/images";
 import Fatoumata from "../../assets/keit.jpg";
 import pol from "../../assets/pol.jpeg";
+import { SITE_URL } from "../../seoConfig";
 
-export const TEAM_SITE_URL = "https://www.aod-avocats.com";
+export const TEAM_SITE_URL = SITE_URL;
 export const TEAM_PAGE_PATH = "/equipe-cabinet";
 export const TEAM_PAGE_TITLE =
   "L’équipe AOD AVOCATS à Conakry | Avocats et juristes";

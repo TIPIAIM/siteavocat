@@ -1,6 +1,6 @@
 import { images } from "../../assets/images";
+import { SITE_URL } from "../../seoConfig";
 
-const SITE_URL = "https://aod-avocats.com";
 const CLOUDINARY_UPLOAD_PATH = "/image/upload/";
 
 export function createSocialImageUrl(image) {

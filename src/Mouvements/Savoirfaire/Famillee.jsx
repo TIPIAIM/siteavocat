@@ -22,7 +22,7 @@ export default function Famillee() {
         title="Droit de la famille — AOD Avocats"
         description="Le cabinet accompagne ses clients dans les affaires familiales et les démarches juridiques qui les concernent."
         keywords="droit de la famille, divorce, garde d’enfants, pension alimentaire, Guinée"
-        url="https://aod-avocats.net/famillee"
+        url="https://www.aod-avocats.com/famillee"
       />
       <ExpertiseDetailPage
         title="Droit de la famille"

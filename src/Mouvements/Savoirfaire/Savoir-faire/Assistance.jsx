@@ -45,7 +45,7 @@ export default function Assistance() {
       title="Assistance juridique"
       description="Présentation des services d’assistance juridique et d’accompagnement proposés par le cabinet."
       keywords="assistance juridique, accompagnement juridique, consultation, Guinée"
-      url="https://www.aod-avocats.net/assistance-juridique"
+      url="https://www.aod-avocats.com/assistance-juridique"
       introduction="Le cabinet accompagne ses clients dans l’analyse de leurs questions juridiques, leurs démarches et l’examen des options adaptées à leur situation."
       features={assistanceFeatures}
     />

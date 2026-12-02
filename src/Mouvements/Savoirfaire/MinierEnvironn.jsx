@@ -20,8 +20,8 @@ export default function MinierEnvironn() {
         title="Droit minier et environnemental — AOD Avocats"
         description="Le cabinet accompagne ses clients sur les enjeux juridiques liés aux activités minières et à la réglementation environnementale."
         keywords="droit minier, droit environnemental, réglementation minière, Guinée"
-        url="https://www.aod-avocats.net/minierr"
-        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/minierr"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
         title="Droit minier et environnemental"

@@ -36,7 +36,7 @@ export default function Securitee() {
         title="Sécurité au travail et protection sociale — AOD Avocats"
         description="AOD Avocats accompagne employeurs et salariés sur les questions de sécurité au travail et de sécurité sociale."
         keywords="sécurité au travail, sécurité sociale, droit social, Guinée"
-        url="https://aod-avocats.net/securitee"
+        url="https://www.aod-avocats.com/securitee"
       />
       <Suspense
         fallback={

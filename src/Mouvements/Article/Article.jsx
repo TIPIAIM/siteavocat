@@ -527,7 +527,7 @@ const Articles = () => {
         title="Articles et analyses juridiques | AOD Avocats"
         description="Retrouvez les articles et repères juridiques du cabinet AOD Avocats sur le droit des affaires, la famille, le travail, la fiscalité et d’autres domaines."
         keywords="articles juridiques, droit guinéen, analyses, AOD Avocats"
-        url="https://aod-avocats.com/article"
+        url="https://www.aod-avocats.com/article"
         image="https://www.aod-avocats.com/img/aodurl.png"
       />
       <Headerarticl />

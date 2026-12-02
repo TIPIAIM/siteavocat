@@ -82,7 +82,7 @@ const MonQRCode = () => {
       <div ref={ref}>
         <QRContainer>
           <QRCode
-            value="https://aod-avocats.com"
+            value="https://www.aod-avocats.com"
             size={200}
             bgColor="#f8fafc"
             fgColor="#002B5B"

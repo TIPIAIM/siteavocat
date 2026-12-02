@@ -38,8 +38,8 @@ export default function Arbitrage() {
         title="Arbitrage et résolution des litiges — AOD Avocats"
         description="Le cabinet AOD Avocats accompagne ses clients dans la résolution de litiges par l’arbitrage."
         keywords="arbitrage, résolution de litiges, arbitrage international, Guinée"
-        url="https://aod-avocats.net/arbitrage"
-        image="https://aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/arbitrage"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
         title="Arbitrage et médiation"

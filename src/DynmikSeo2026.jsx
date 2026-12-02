@@ -1,7 +1,9 @@
 // src/DynmikSeo2026.jsx
 import { useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import PropTypes from "prop-types";
+import { canonicalUrl as buildCanonicalUrl } from "./seoConfig";
 
 function SEO({
   title,
@@ -13,18 +15,15 @@ function SEO({
   ogImage,
   imageAlt,
   ogType = "website",
-  ogLocale = "fr_FR",
+  ogLocale = "fr_GN",
   siteName = "AOD AVOCATS",
   lang = "fr",
   twitterSite,
   noIndex = false,
   schema, // objet JSON-LD (ou tableau d'objets)
 }) {
-  const resolvedUrl = useMemo(() => {
-    if (canonicalUrl) return canonicalUrl;
-    if (typeof window !== "undefined") return window.location.href;
-    return undefined;
-  }, [canonicalUrl]);
+  const { pathname } = useLocation();
+  const resolvedUrl = buildCanonicalUrl(canonicalUrl || pathname);
 
   const robotsContent = useMemo(() => {
     if (noIndex) return "noindex, nofollow";

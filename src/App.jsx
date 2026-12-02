@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import Accueil from "./Mouvements/Accueil/Accueil";
 import GlobalStyle from "./Styles/Globalstylehelve";
 import StructuredData from "./Donnestructure";
+import RouteSeo from "./RouteSeo";
 
 const Contact = lazy(() => import("./Mouvements/Contact/Contact"));
 const Apropos = lazy(() => import("./Mouvements/Apropos/Apropos"));
@@ -116,6 +117,7 @@ function App() {
             <Route path="/monQRCodedoc" element={<MonQRCodedocumentekip />} />
             <Route path="*" element={<Petitecrandeux />} />
           </Routes>
+          <RouteSeo />
         </Suspense>
       </BrowserRouter>
     </HelmetProvider>

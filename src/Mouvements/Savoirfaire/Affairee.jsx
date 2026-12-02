@@ -105,8 +105,8 @@ export default function Affairee() {
         title="Droit des affaires — AOD Avocats"
         description="Accompagnement juridique des entreprises en droit commercial, droit des sociétés, contrats et gestion des litiges."
         keywords="droit des affaires, droit commercial, droit des sociétés, contrats commerciaux, Guinée"
-        url="https://www.aod-avocats.net/affairee"
-        image="https://www.aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/affairee"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
         title="Droit des affaires"

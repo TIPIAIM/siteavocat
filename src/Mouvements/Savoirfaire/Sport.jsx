@@ -20,8 +20,8 @@ export default function Sport() {
         title="Droit du sport — AOD Avocats"
         description="AOD Avocats accompagne les acteurs du sport sur leurs contrats, transferts et litiges."
         keywords="droit du sport, contrats sportifs, transferts, litiges sportifs, Guinée"
-        url="https://aod-avocats.net/sport"
-        image="https://aod-avocats.net/img/logoAODnoir.avif"
+        url="https://www.aod-avocats.com/sport"
+        image="https://www.aod-avocats.com/img/logoAODnoir.avif"
       />
       <ExpertiseDetailPage
         title="Droit du sport"

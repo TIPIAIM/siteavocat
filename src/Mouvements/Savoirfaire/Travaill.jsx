@@ -21,7 +21,7 @@ export default function Travail() {
         title="Droit du travail et sécurité sociale — AOD Avocats"
         description="AOD Avocats accompagne employeurs et salariés dans leurs démarches et litiges en droit du travail et de la sécurité sociale."
         keywords="droit du travail, sécurité sociale, contrats de travail, litiges, Guinée"
-        url="https://aod-avocats.net/travail"
+        url="https://www.aod-avocats.com/travail"
       />
       <ExpertiseDetailPage
         title="Droit du travail et sécurité sociale"

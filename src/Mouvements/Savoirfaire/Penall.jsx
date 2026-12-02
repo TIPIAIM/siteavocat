@@ -21,7 +21,7 @@ export default function Penall() {
         title="Droit pénal — AOD Avocats"
         description="Le cabinet AOD Avocats accompagne et représente ses clients en matière pénale, selon leur situation et les étapes de la procédure."
         keywords="droit pénal, défense pénale, procédure pénale, cabinet d’avocats"
-        url="https://aod-avocats.net/penall"
+        url="https://www.aod-avocats.com/penall"
       />
       <ExpertiseDetailPage
         title="Droit pénal"

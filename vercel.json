@@ -1,6 +1,148 @@
- 
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/apropos",
+      "destination": "/apropos/index.html"
+    },
+    {
+      "source": "/article",
+      "destination": "/article/index.html"
+    },
+    {
+      "source": "/nosexpertises",
+      "destination": "/nosexpertises/index.html"
+    },
+    {
+      "source": "/savoir-faire",
+      "destination": "/savoir-faire/index.html"
+    },
+    {
+      "source": "/affairee",
+      "destination": "/affairee/index.html"
+    },
+    {
+      "source": "/famillee",
+      "destination": "/famillee/index.html"
+    },
+    {
+      "source": "/fiscalitee",
+      "destination": "/fiscalitee/index.html"
+    },
+    {
+      "source": "/minierr",
+      "destination": "/minierr/index.html"
+    },
+    {
+      "source": "/securitee",
+      "destination": "/securitee/index.html"
+    },
+    {
+      "source": "/travail",
+      "destination": "/travail/index.html"
+    },
+    {
+      "source": "/penall",
+      "destination": "/penall/index.html"
+    },
+    {
+      "source": "/sport",
+      "destination": "/sport/index.html"
+    },
+    {
+      "source": "/arbitrage",
+      "destination": "/arbitrage/index.html"
+    },
+    {
+      "source": "/contentieux",
+      "destination": "/contentieux/index.html"
+    },
+    {
+      "source": "/audit",
+      "destination": "/audit/index.html"
+    },
+    {
+      "source": "/conseil",
+      "destination": "/conseil/index.html"
+    },
+    {
+      "source": "/assistance-juridique",
+      "destination": "/assistance-juridique/index.html"
+    },
+    {
+      "source": "/acces-cabinet",
+      "destination": "/acces-cabinet/index.html"
+    },
+    {
+      "source": "/equipe-cabinet",
+      "destination": "/equipe-cabinet/index.html"
+    },
+    {
+      "source": "/affaire",
+      "destination": "/affaire/index.html"
+    },
+    {
+      "source": "/securite",
+      "destination": "/securite/index.html"
+    },
+    {
+      "source": "/penal",
+      "destination": "/penal/index.html"
+    },
+    {
+      "source": "/fiscalite",
+      "destination": "/fiscalite/index.html"
+    },
+    {
+      "source": "/minier",
+      "destination": "/minier/index.html"
+    },
+    {
+      "source": "/famille",
+      "destination": "/famille/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/me-amadou-oury-diallo",
+      "destination": "/equipe-cabinet/me-amadou-oury-diallo/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/djeinabou-soumah",
+      "destination": "/equipe-cabinet/djeinabou-soumah/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/abdoulaye-bangoura",
+      "destination": "/equipe-cabinet/abdoulaye-bangoura/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/paul-asterix-lamah",
+      "destination": "/equipe-cabinet/paul-asterix-lamah/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/kadiatou-camara",
+      "destination": "/equipe-cabinet/kadiatou-camara/index.html"
+    },
+    {
+      "source": "/equipe-cabinet/fatoumata-keita",
+      "destination": "/equipe-cabinet/fatoumata-keita/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/accueil",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/asistance",
+      "destination": "/assistance-juridique",
+      "permanent": true
+    }
   ]
 }

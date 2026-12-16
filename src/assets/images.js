@@ -1,5 +1,5 @@
 // src/assets/images.js 
-// Image7
+// categor
 export const images = {//kad
   affair:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718543/affair_jwhz3j.avif",
@@ -31,7 +31,7 @@ export const images = {//kad
   captureAOD:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718549/CaptureAOD_xjqdjq.avif",
   categor:
-    "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718550/categor_i0h11c.avif",
+    "https://res.cloudinary.com/dojogvosl/image/upload/v1797431663/Bureau_fiscal_d_AOD_Avocats_fauteuil_vide.png",
   codeabdoul:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718551/codeabdoul_ottkwy.avif",
   keitaseul2:
@@ -112,7 +112,12 @@ export const images = {//kad
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751744710/confience_qgqzzc.avif",
   sport: "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751748601/sport_wc4qzd.avif",
 
-   cessionPartsSarl: "https://res.cloudinary.com/dojogvosl/image/upload/v1797428269/Le_silence_des_associ%C3%A9s_en_droit_OHADA.png",
-cessionPartsSarl1: "https://res.cloudinary.com/dojogvosl/image/upload/v1797429310/R%C3%A9union_autour_d_un_dossier_de_soci%C3%A9t%C3%A9.png"
+
+
+
+
+cessionPartsSarl: "https://res.cloudinary.com/dojogvosl/image/upload/v1797428269/Le_silence_des_associ%C3%A9s_en_droit_OHADA.png",
+cessionPartsSarl1: "https://res.cloudinary.com/dojogvosl/image/upload/v1797429310/R%C3%A9union_autour_d_un_dossier_de_soci%C3%A9t%C3%A9.png",
+bureauvideducabinet:"https://res.cloudinary.com/dojogvosl/image/upload/v1797431663/Bureau_fiscal_d_AOD_Avocats_fauteuil_vide.png",
 
 };

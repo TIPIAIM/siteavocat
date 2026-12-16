@@ -473,13 +473,15 @@ export default function ArticleReadingLayout({
   }, []);
 
   const shareUrl = encodeURIComponent(url);
-  const shareText = encodeURIComponent(`${title}\n${url}`);
+  const shareSummary = encodeURIComponent(summary);
+  const shareText = encodeURIComponent(`${title}\n${summary}\n${url}`);
 
   return (
     <>
       <SEO
         title={seoTitle}
         description={seoDescription}
+        ogDescription={summary}
         keywords={seoKeywords}
         url={url}
         image={createSocialImageUrl(image)}
@@ -531,7 +533,7 @@ export default function ArticleReadingLayout({
             </ShareLink>
             <ShareLink
               $network="facebook"
-              href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+              href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareSummary}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={

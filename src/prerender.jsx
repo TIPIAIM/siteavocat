@@ -53,6 +53,7 @@ const escapeHtml = (value) =>
 const createHead = ({
   title,
   description,
+  ogDescription = description,
   keywords,
   url,
   image,
@@ -95,7 +96,7 @@ const createHead = ({
     { type: "meta", props: { property: "og:title", content: title } },
     {
       type: "meta",
-      props: { property: "og:description", content: description },
+      props: { property: "og:description", content: ogDescription },
     },
     { type: "meta", props: { property: "og:url", content: url } },
     { type: "meta", props: { property: "og:image", content: image } },
@@ -117,7 +118,7 @@ const createHead = ({
     { type: "meta", props: { name: "twitter:title", content: title } },
     {
       type: "meta",
-      props: { name: "twitter:description", content: description },
+      props: { name: "twitter:description", content: ogDescription },
     },
     { type: "meta", props: { name: "twitter:image", content: image } },
     { type: "meta", props: { name: "twitter:image:alt", content: imageAlt } },
@@ -277,10 +278,11 @@ export async function prerender({ url }) {
 
   return {
     html: `<main><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(
-      article.description
+      article.shareDescription || article.description
     )}</p></main>`,
     head: createHead({
       ...article,
+      ogDescription: article.shareDescription || article.description,
       image: article.shareImage,
       imageType: "image/jpeg",
       imageWidth: "1200",

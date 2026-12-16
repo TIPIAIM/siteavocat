@@ -36,6 +36,7 @@ const normalizeImageUrl = (image) => {
 const SEO = ({
   title,
   description,
+  ogDescription,
   keywords,
   url,
   image = DEFAULT_IMAGE,
@@ -48,6 +49,7 @@ const SEO = ({
   const { language } = useLanguage();
   const canonical = canonicalUrl(url || pathname);
   const resolvedImage = normalizeImageUrl(image);
+  const resolvedOgDescription = ogDescription || description;
   const resolvedImageAlt =
     imageAlt ||
     (language === "en"
@@ -67,7 +69,7 @@ const SEO = ({
       <link rel="canonical" href={canonical} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={resolvedOgDescription} />
       <meta property="og:image" content={resolvedImage} />
       <meta property="og:image:secure_url" content={resolvedImage} />
       <meta property="og:image:alt" content={resolvedImageAlt} />
@@ -82,7 +84,7 @@ const SEO = ({
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={resolvedOgDescription} />
       <meta name="twitter:image" content={resolvedImage} />
       <meta name="twitter:image:alt" content={resolvedImageAlt} />
     </Helmet>
@@ -94,6 +96,7 @@ export default SEO;
 SEO.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
+  ogDescription: PropTypes.string,
   keywords: PropTypes.string,
   url: PropTypes.string,
   image: PropTypes.string,

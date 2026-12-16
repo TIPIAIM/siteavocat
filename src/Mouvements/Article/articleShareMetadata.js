@@ -22,6 +22,7 @@ const defineArticle = ({
   path,
   title,
   description,
+  shareDescription = description,
   keywords,
   image,
   imageAlt,
@@ -29,6 +30,7 @@ const defineArticle = ({
   path,
   title,
   description,
+  shareDescription,
   keywords,
   image,
   imageAlt,
@@ -48,6 +50,8 @@ const englishMetadata = {
     title: "Selling shares in an SARL to a third party | AOD Avocats",
     description:
       "Understand the OHADA rules on approval, silence and the transfer of SARL shares to a third party.",
+    shareDescription:
+      "Selling SARL shares to an outsider? Learn the OHADA approval rules, when silence counts as consent and how to protect the transfer.",
     keywords: "OHADA, SARL, transfer of shares, business law, Guinea",
     imageAlt: "Illustration of business law",
   },
@@ -111,6 +115,8 @@ export const articleShareMetadata = {
       "Vendre ses parts de SARL à un tiers : que vaut le silence de vos associés ? | AOD Avocats",
     description:
       "Les règles OHADA d’agrément, le délai de trois mois et les précautions à prendre pour céder des parts de SARL à un tiers.",
+    shareDescription:
+      "Vous vendez vos parts de SARL à un tiers ? Découvrez les règles OHADA d’agrément, l’effet du silence après trois mois et les précautions pour sécuriser la cession.",
     keywords:
       "OHADA, SARL, cession de parts sociales, agrément, droit des affaires, Guinée",
     image: images.cessionPartsSarl1,

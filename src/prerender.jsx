@@ -200,6 +200,19 @@ export async function prerender({ url }) {
     };
   }
 
+  if (url === "/article") {
+    const page = PAGE_SEO[url];
+    return {
+      html: `<main class="page-loading" role="status" aria-live="polite"><img class="page-loading__logo" src="/img/logoAODnoir.avif" alt=""><p class="page-loading__text">Chargement des publications…</p></main>`,
+      head: createHead({
+        ...homeMetadata,
+        ...page,
+        url: `${SITE_URL}${url}`,
+        type: "website",
+      }),
+    };
+  }
+
   const article = Object.values(articleShareMetadata).find(
     ({ path }) => path === url
   );

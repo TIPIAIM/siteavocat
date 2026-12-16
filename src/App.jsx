@@ -67,7 +67,14 @@ function PageLoading() {
 
   return (
     <main className="page-loading" role="status" aria-live="polite">
-      {t("Chargement…", "Loading…")}
+      <img
+        className="page-loading__logo"
+        src="/img/logoAODnoir.avif"
+        alt=""
+      />
+      <p className="page-loading__text">
+        {t("Chargement des publications…", "Loading publications…")}
+      </p>
     </main>
   );
 }

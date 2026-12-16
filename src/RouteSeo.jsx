@@ -15,7 +15,7 @@ export default function RouteSeo() {
   const path = pathname.replace(/\/+$/, "") || "/";
   const pageKey = PAGE_ALIASES[path] || path;
   const page = language === "en" ? PAGE_SEO_EN[pageKey] : PAGE_SEO[pageKey];
-  const article = ["/affaire", "/securite", "/penal", "/fiscalite", "/minier", "/famille"].includes(path);
+  const article = ["/affaire", "/securite", "/penal", "/fiscalite", "/minier", "/famille", "/cession-parts-sarl"].includes(path);
   // Detailed articles and profiles already provide their own metadata and noindex states.
   const ownMetadata = article || path.startsWith("/equipe-cabinet/");
   return (

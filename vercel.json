@@ -105,6 +105,10 @@
       "destination": "/famille/index.html"
     },
     {
+      "source": "/cession-parts-sarl",
+      "destination": "/cession-parts-sarl/index.html"
+    },
+    {
       "source": "/equipe-cabinet/me-amadou-oury-diallo",
       "destination": "/equipe-cabinet/me-amadou-oury-diallo/index.html"
     },

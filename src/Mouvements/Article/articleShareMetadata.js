@@ -44,6 +44,13 @@ const englishMetadata = {
     keywords: "business law, commercial contracts, Guinea, AOD Avocats",
     imageAlt: "Legal documents illustrating business law",
   },
+  "cession-parts-sarl": {
+    title: "Selling shares in an SARL to a third party | AOD Avocats",
+    description:
+      "Understand the OHADA rules on approval, silence and the transfer of SARL shares to a third party.",
+    keywords: "OHADA, SARL, transfer of shares, business law, Guinea",
+    imageAlt: "Illustration of business law",
+  },
   social: {
     title: "Employment and social security law | AOD Avocats",
     description:
@@ -97,6 +104,17 @@ export const articleShareMetadata = {
     keywords: "droit des affaires, contrats commerciaux, Guinée, AOD Avocats",
     image: images.avoc3,
     imageAlt: "Documents juridiques illustrant le droit des affaires",
+  }),
+  "cession-parts-sarl": defineArticle({
+    path: "/cession-parts-sarl",
+    title:
+      "Vendre ses parts de SARL à un tiers : que vaut le silence de vos associés ? | AOD Avocats",
+    description:
+      "Les règles OHADA d’agrément, le délai de trois mois et les précautions à prendre pour céder des parts de SARL à un tiers.",
+    keywords:
+      "OHADA, SARL, cession de parts sociales, agrément, droit des affaires, Guinée",
+    image: images.cessionPartsSarl1,
+    imageAlt: "Illustration du droit des affaires",
   }),
   social: defineArticle({
     path: "/securite",

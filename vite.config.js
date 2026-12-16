@@ -17,6 +17,7 @@ const articlePaths = [
   "/fiscalite",
   "/minier",
   "/famille",
+  "/cession-parts-sarl",
 ];
 const indexableProfilePaths = INDEXABLE_TEAM_PROFILE_SLUGS.map(
   (slug) => `/equipe-cabinet/${slug}`

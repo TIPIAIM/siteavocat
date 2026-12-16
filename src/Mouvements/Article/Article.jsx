@@ -58,6 +58,14 @@ const articles = [
     image: images.avoc3,
     link: "affaire",
   },
+  {
+    title: "Vendre ses parts de SARL à un tiers : que vaut le silence de vos associés ?",
+    description:
+      "En droit OHADA, découvrez les règles d’agrément, le délai de trois mois et les précautions à prendre avant une cession de parts.",
+    category: "Droit des affaires",
+    image: images.cessionPartsSarl1,
+    link: "cession-parts-sarl",
+  },
 ];
 
 const categories = [
@@ -98,6 +106,12 @@ const englishArticles = {
     title: "The importance of contracts in business law",
     description:
       "Discover how a well-drafted contract can protect your legal and commercial interests.",
+    category: "Business law",
+  },
+  "cession-parts-sarl": {
+    title: "Selling shares in an SARL to a third party: what does your partners’ silence mean?",
+    description:
+      "Under OHADA law, learn about approval rules, the three-month deadline and the precautions to take before transferring shares.",
     category: "Business law",
   },
 };

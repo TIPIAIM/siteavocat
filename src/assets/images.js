@@ -1,4 +1,4 @@
-// src/assets/images.js
+// src/assets/images.js 
 // Image7
 export const images = {//kad
   affair:
@@ -110,5 +110,9 @@ export const images = {//kad
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751718596/travail_tx27vj.avif",
     confience:
     "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751744710/confience_qgqzzc.avif",
-  sport: "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751748601/sport_wc4qzd.avif"
+  sport: "https://res.cloudinary.com/dueu8nf5j/image/upload/v1751748601/sport_wc4qzd.avif",
+
+   cessionPartsSarl: "https://res.cloudinary.com/dojogvosl/image/upload/v1797428269/Le_silence_des_associ%C3%A9s_en_droit_OHADA.png",
+cessionPartsSarl1: "https://res.cloudinary.com/dojogvosl/image/upload/v1797429310/R%C3%A9union_autour_d_un_dossier_de_soci%C3%A9t%C3%A9.png"
+
 };

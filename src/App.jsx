@@ -17,6 +17,9 @@ const Penal = lazy(() => import("./Mouvements/Article/Penal"));
 const Fiscalite = lazy(() => import("./Mouvements/Article/Fiscalite"));
 const Minier = lazy(() => import("./Mouvements/Article/MinierEnviron"));
 const Famille = lazy(() => import("./Mouvements/Article/Famille"));
+const CessionPartsSarl = lazy(() =>
+  import("./Mouvements/Article/CessionPartsSarl")
+);
 const Nosexpertise = lazy(() => import("./Mouvements/Savoirfaire/Nos-Domaines"));
 const Fiscalitee = lazy(() => import("./Mouvements/Savoirfaire/Fiscalitee"));
 const MinierEnvironn = lazy(() =>
@@ -76,9 +79,9 @@ function App() {
         <LanguageProvider>
           <GlobalStyle />
           <StructuredData />
-          <Suspense fallback={null}>
-            <FloatingButton />
-          </Suspense>
+          
+         {/*<Suspense fallback={null}><FloatingButton /></Suspense>*/}
+
           <Suspense fallback={<PageLoading />}>
             <Routes>
             <Route
@@ -98,6 +101,10 @@ function App() {
             <Route path="/fiscalite" element={<Fiscalite />} />
             <Route path="/minier" element={<Minier />} />
             <Route path="/famille" element={<Famille />} />
+            <Route
+              path="/cession-parts-sarl"
+              element={<CessionPartsSarl />}
+            />
             <Route path="/nosexpertises" element={<Nosexpertise />} />
             <Route path="/affairee" element={<Affairee />} />
             <Route path="/famillee" element={<Famillee />} />

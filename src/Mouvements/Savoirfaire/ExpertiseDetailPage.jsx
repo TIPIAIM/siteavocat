@@ -35,7 +35,7 @@ const Hero = styled.section`
   position: relative;
   padding: clamp(7.5rem, 12vw, 9.5rem) 1.5rem clamp(3.5rem, 7vw, 6rem);
   background:
-    radial-gradient(ellipse at 2% 5%, rgba(242, 201, 76, 0.1), transparent 28rem),
+    radial-gradient(ellipse at 2% 5%, rgba(52, 146, 208, 0.1), transparent 28rem),
     #f7f9fc;
 
   &::after {
@@ -96,7 +96,7 @@ const Breadcrumb = styled.nav`
 
   a:focus-visible {
     border-radius: 0.2rem;
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -115,7 +115,7 @@ const Category = styled.div`
   &::before {
     width: 1.8rem;
     height: 2px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 `;
@@ -166,12 +166,12 @@ const ContactButton = styled(Link)`
 
   &:hover {
     transform: translateY(-2px);
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -196,7 +196,7 @@ const BackLink = styled(Link)`
 
   &:focus-visible {
     border-radius: 0.2rem;
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -271,10 +271,10 @@ const IconSeal = styled.span`
   height: 3rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.7);
+  border: 1px solid rgba(52, 146, 208, 0.7);
   border-radius: 50%;
   background: var(--aod-navy);
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   box-shadow: 0 0.5rem 1.5rem rgba(16, 42, 67, 0.2);
 
   svg {
@@ -349,8 +349,8 @@ const ChapterLink = styled.a`
 
   &:hover,
   &:focus-visible {
-    border-left-color: var(--aod-gold);
-    background: rgba(242, 201, 76, 0.1);
+    border-left-color: var(--aod-accent);
+    background: rgba(52, 146, 208, 0.1);
     color: var(--aod-navy);
   }
 
@@ -370,7 +370,7 @@ const ChapterLink = styled.a`
 
     &:hover,
     &:focus-visible {
-      border-color: var(--aod-gold);
+      border-color: var(--aod-accent);
     }
   }
 `;
@@ -378,7 +378,7 @@ const ChapterLink = styled.a`
 const SidebarContact = styled.div`
   margin-top: 2rem;
   padding: 1.2rem;
-  border-top: 2px solid var(--aod-gold);
+  border-top: 2px solid var(--aod-accent);
   background: #102a43;
   color: #fff;
 
@@ -387,7 +387,7 @@ const SidebarContact = styled.div`
   }
 
   svg {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   p {
@@ -409,7 +409,7 @@ const SidebarContact = styled.div`
   }
 
   a:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 

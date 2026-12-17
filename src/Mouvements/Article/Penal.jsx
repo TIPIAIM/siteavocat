@@ -49,7 +49,7 @@ const ResourceLink = styled.a`
   font-size: 0.86rem;
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;

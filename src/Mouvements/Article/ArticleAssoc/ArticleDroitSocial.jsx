@@ -9,7 +9,7 @@ const PublicationMeta = styled.p`
 const ResourceCard = styled.div`
   padding: 1.2rem;
   border: 1px solid var(--aod-border);
-  border-left: 3px solid var(--aod-gold);
+  border-left: 3px solid var(--aod-accent);
   border-radius: 0.45rem;
   background: var(--aod-surface);
 

@@ -587,7 +587,7 @@ const NoResultsMessage = styled.div`
   padding: 3rem;
   background: rgba(16, 42, 67, 0.9);
   border-radius: 0.75rem;
-  border: 1px solid rgba(242, 201, 76, 0.25);
+  border: 1px solid rgba(52, 146, 208, 0.25);
 
   p {
     color: #fff;
@@ -596,7 +596,7 @@ const NoResultsMessage = styled.div`
   }
 
   span {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-style: italic;
   }
 `;

@@ -8,7 +8,7 @@ const ResourceSection = styled.section`
 
 const ResourceTitle = styled.h2`
   margin: 0 0 0.75rem;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 `;
 
@@ -31,7 +31,7 @@ const ResourceCard = styled.article`
   min-width: 0;
   flex-direction: column;
   padding: 1.25rem;
-  border: 1px solid rgba(242, 201, 76, 0.3);
+  border: 1px solid rgba(52, 146, 208, 0.3);
   border-radius: 0.75rem;
   background: rgba(255, 255, 255, 0.96);
   color: #25384b;
@@ -58,7 +58,7 @@ const ResourceLink = styled.a`
   align-self: flex-start;
   margin-top: auto;
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.4rem;
   background: var(--aod-navy);
   color: #fff;
@@ -66,12 +66,12 @@ const ResourceLink = styled.a`
   text-decoration: none;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;

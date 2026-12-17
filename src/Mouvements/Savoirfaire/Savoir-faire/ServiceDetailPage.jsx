@@ -42,7 +42,7 @@ const FeatureGrid = styled.div`
 
 const FeatureCard = styled.section`
   overflow: hidden;
-  border: 1px solid rgba(242, 201, 76, 0.28);
+  border: 1px solid rgba(52, 146, 208, 0.28);
   border-radius: 0.8rem;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
@@ -94,7 +94,7 @@ const ContactLink = styled(Link)`
   justify-content: center;
   margin-top: 2rem;
   padding: 0.75rem 1.15rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.4rem;
   background: var(--aod-navy);
   color: #fff;
@@ -103,7 +103,7 @@ const ContactLink = styled(Link)`
   transition: background-color 160ms ease, color 160ms ease;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 `;

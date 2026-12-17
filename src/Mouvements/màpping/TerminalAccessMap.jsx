@@ -404,7 +404,7 @@ const BgGlow = styled.div`
   position: absolute;
   inset: -40px;
   pointer-events: none;
-  background: radial-gradient(500px 300px at 15% 20%, ${c("semygprimar", "rgba(242,201,76,0.18)")}, transparent 60%),
+  background: radial-gradient(500px 300px at 15% 20%, ${c("semygprimar", "rgba(52, 146, 208,0.18)")}, transparent 60%),
     radial-gradient(520px 320px at 85% 10%, ${c("semygsecondary", "rgba(28,63,110,0.22)")}, transparent 62%);
   filter: blur(10px);
   animation: ${glow} 8s ease-in-out infinite;
@@ -724,7 +724,7 @@ const ToastBox = styled.div`
   border: 1px solid
     ${({ $type }) =>
       $type === "ok"
-        ? c("semygprimar", "rgba(242,201,76,0.45)")
+        ? c("semygprimar", "rgba(52, 146, 208,0.45)")
         : $type === "error"
         ? "rgba(255, 99, 99, 0.55)"
         : c("border", "rgba(255,255,255,0.14)")};

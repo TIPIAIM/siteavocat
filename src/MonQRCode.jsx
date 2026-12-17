@@ -10,7 +10,7 @@ const QRContainer = styled.div`
   width: 220px;
   height: 220px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #f8fafc 40%, #f2c94c44 100%);
+  background: linear-gradient(135deg, #f8fafc 40%, #3492D044 100%);
   border-radius: 24px;
   box-shadow: 0 8px 36px #1a4d2e20;
   display: flex;
@@ -30,7 +30,7 @@ const Logo = styled.img`
   background: white;
   object-fit: contain;
   padding: 6px;
-  border: 2.5px solid #f2c94c;
+  border: 2.5px solid #3492D0;
 `;
 
 const DownloadBtn = styled.button`
@@ -47,7 +47,7 @@ const DownloadBtn = styled.button`
   cursor: pointer;
   transition: 0.17s;
   &:hover {
-    background: linear-gradient(90deg, #1A4D2E 60%, #F2C94C 100%);
+    background: linear-gradient(90deg, #1A4D2E 60%, #3492D0 100%);
     color: #002B5B;
   }
 `;

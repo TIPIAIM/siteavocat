@@ -38,9 +38,9 @@ const ContactLink = styled(Link)`
   align-items: center;
   justify-content: center;
   padding: 0.8rem 1.25rem;
-  border: 1px solid rgba(242, 201, 76, 0.7);
+  border: 1px solid rgba(52, 146, 208, 0.7);
   border-radius: 0.4rem;
-  background: rgba(242, 201, 76, 0.12);
+  background: rgba(52, 146, 208, 0.12);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -48,7 +48,7 @@ const ContactLink = styled(Link)`
 
   &:hover {
     transform: translateY(-2px);
-    background: rgba(242, 201, 76, 0.22);
+    background: rgba(52, 146, 208, 0.22);
   }
 `;
 
@@ -57,7 +57,7 @@ export default function Accueilpourarticle() {
   return (
     <Hero>
       <Content>
-        <span className="aod-eyebrow" style={{ color: "var(--aod-gold)" }}>
+        <span className="aod-eyebrow" style={{ color: "var(--aod-accent)" }}>
           {language === "en" ? "Legal resources" : "Ressources juridiques"}
         </span>
         <h1>{language === "en" ? "Understanding your legal issues" : "Comprendre vos enjeux juridiques"}</h1>

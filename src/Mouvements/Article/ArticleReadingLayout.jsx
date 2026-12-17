@@ -26,13 +26,13 @@ const ReadingProgress = styled.div`
   right: 0;
   left: 0;
   height: 3px;
-  background: rgba(242, 201, 76, 0.22);
+  background: rgba(52, 146, 208, 0.22);
 
   span {
     display: block;
     width: ${({ $progress }) => `${$progress}%`};
     height: 100%;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     transition: width 100ms linear;
   }
 `;
@@ -82,23 +82,23 @@ const BackLink = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
     border-radius: 0.2rem;
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 4px;
   }
 
   svg {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 
 const Category = styled.p`
   margin: 0 0 0.9rem;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -179,7 +179,7 @@ const ShareLink = styled.a`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: var(--aod-gold);
+    border-color: var(--aod-accent);
     box-shadow: 0 0.5rem 1.25rem rgba(16, 42, 67, 0.1);
   }
 
@@ -226,7 +226,7 @@ const Contents = styled.nav`
   position: sticky;
   top: 6rem;
   padding: 1.2rem 1rem;
-  border-left: 2px solid var(--aod-gold);
+  border-left: 2px solid var(--aod-accent);
   background: rgba(255, 255, 255, 0.62);
 
   h2 {
@@ -259,7 +259,7 @@ const Contents = styled.nav`
   }
 
   a:focus-visible {
-    outline: 2px solid var(--aod-gold);
+    outline: 2px solid var(--aod-accent);
     outline-offset: 2px;
   }
 
@@ -350,7 +350,7 @@ const ArticleBody = styled.article`
   blockquote {
     margin: 1.25rem 0;
     padding: 1rem 1.25rem;
-    border-left: 3px solid var(--aod-gold);
+    border-left: 3px solid var(--aod-accent);
     background: var(--aod-surface);
     color: var(--aod-navy);
     font-size: 1.05rem;
@@ -405,7 +405,7 @@ const ContactLink = styled(Link)`
   justify-content: center;
   gap: 0.45rem;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.35rem;
   color: #fff;
   font-size: 0.86rem;
@@ -413,7 +413,7 @@ const ContactLink = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 

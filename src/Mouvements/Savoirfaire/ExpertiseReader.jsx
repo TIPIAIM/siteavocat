@@ -68,7 +68,7 @@ const SidebarHeader = styled.div`
       display: inline-block;
       width: 1.15rem;
       margin-right: 0.5rem;
-      border-top: 1px solid var(--aod-gold);
+      border-top: 1px solid var(--aod-accent);
       content: "";
       vertical-align: middle;
     }
@@ -86,7 +86,7 @@ const TopicList = styled.ol`
   margin: 0;
   overflow-y: auto;
   padding: 0.35rem 0.75rem;
-  scrollbar-color: var(--aod-gold) transparent;
+  scrollbar-color: var(--aod-accent) transparent;
   scrollbar-width: thin;
 
   @media (max-width: 800px) {
@@ -113,7 +113,7 @@ const TopicButton = styled.button`
   border: 0;
   border-radius: 0.45rem;
   background: ${({ $active }) =>
-    $active ? "rgba(242, 201, 76, 0.14)" : "transparent"};
+    $active ? "rgba(52, 146, 208, 0.14)" : "transparent"};
   color: ${({ $active }) =>
     $active ? "var(--aod-navy)" : "var(--aod-muted)"};
   cursor: pointer;
@@ -121,12 +121,12 @@ const TopicButton = styled.button`
   transition: background-color 180ms ease, color 180ms ease;
 
   &:hover {
-    background: rgba(242, 201, 76, 0.11);
+    background: rgba(52, 146, 208, 0.11);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 
@@ -147,7 +147,7 @@ const TopicIcon = styled.span`
       $active ? "rgba(16, 42, 67, 0.2)" : "var(--aod-border)"};
   border-radius: 50%;
   background: ${({ $active }) => ($active ? "var(--aod-navy)" : "#fff")};
-  color: ${({ $active }) => ($active ? "var(--aod-gold)" : "var(--aod-muted)")};
+  color: ${({ $active }) => ($active ? "var(--aod-accent)" : "var(--aod-muted)")};
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 
   svg {
@@ -222,16 +222,16 @@ const AutoAdvanceToggle = styled.button`
   white-space: nowrap;
 
   &:hover {
-    border-color: var(--aod-gold);
+    border-color: var(--aod-accent);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 
   svg {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 
@@ -255,7 +255,7 @@ const ProgressValue = styled.div`
   width: ${({ $value }) => `${$value}%`};
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--aod-navy), var(--aod-gold));
+  background: linear-gradient(90deg, var(--aod-navy), var(--aod-accent));
   transition: width 300ms ease;
 `;
 
@@ -269,11 +269,11 @@ const ReaderPanel = styled(motion.article)`
   box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, 0.1);
   overscroll-behavior: contain;
   scroll-behavior: smooth;
-  scrollbar-color: var(--aod-gold) transparent;
+  scrollbar-color: var(--aod-accent) transparent;
   scrollbar-width: thin;
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -314,7 +314,7 @@ const ArticleHero = styled.header`
     right: -4rem;
     width: 22rem;
     height: 22rem;
-    border: 1px solid rgba(242, 201, 76, 0.48);
+    border: 1px solid rgba(52, 146, 208, 0.48);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -349,7 +349,7 @@ const HeroContent = styled.div`
 
 const Category = styled.span`
   grid-column: 1 / -1;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -368,10 +368,10 @@ const HeroIcon = styled.span`
   width: 3.5rem;
   height: 3.5rem;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.6);
+  border: 1px solid rgba(52, 146, 208, 0.6);
   border-radius: 50%;
   background: rgba(16, 42, 67, 0.78);
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   animation: icon-enter 280ms ease-out both;
 
   @keyframes icon-enter {
@@ -443,9 +443,9 @@ const Chapter = styled.section`
 const Notice = styled.p`
   margin: 0;
   padding: 1rem 1.1rem;
-  border-left: 3px solid var(--aod-gold);
+  border-left: 3px solid var(--aod-accent);
   border-radius: 0 0.35rem 0.35rem 0;
-  background: rgba(242, 201, 76, 0.12);
+  background: rgba(52, 146, 208, 0.12);
   color: #45596d;
   font-size: 0.88rem;
   line-height: 1.65;
@@ -475,7 +475,7 @@ const ActionLink = styled(Link)`
   transition: background-color 180ms ease, color 180ms ease;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 `;
@@ -497,12 +497,12 @@ const NextButton = styled.button`
   transition: border-color 180ms ease, background-color 180ms ease;
 
   &:hover {
-    border-color: var(--aod-gold);
-    background: rgba(242, 201, 76, 0.12);
+    border-color: var(--aod-accent);
+    background: rgba(52, 146, 208, 0.12);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 
@@ -523,9 +523,9 @@ const ContactLink = styled(Link)`
   justify-content: center;
   gap: 0.5rem;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.4rem;
-  background: rgba(242, 201, 76, 0.12);
+  background: rgba(52, 146, 208, 0.12);
   color: var(--aod-navy);
   font-size: 0.9rem;
   font-weight: 750;
@@ -533,11 +533,11 @@ const ContactLink = styled(Link)`
   transition: background-color 180ms ease;
 
   &:hover {
-    background: rgba(242, 201, 76, 0.28);
+    background: rgba(52, 146, 208, 0.28);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 `;
@@ -553,7 +553,7 @@ const AutoAdvanceNotice = styled.div`
   justify-content: space-between;
   gap: 1rem;
   padding: 0.8rem 1rem;
-  border: 1px solid rgba(242, 201, 76, 0.45);
+  border: 1px solid rgba(52, 146, 208, 0.45);
   border-radius: 0.55rem;
   background: rgba(16, 42, 67, 0.96);
   box-shadow: 0 0.5rem 1.5rem rgba(16, 42, 67, 0.2);
@@ -567,7 +567,7 @@ const AutoAdvanceNotice = styled.div`
     bottom: 0;
     left: 0;
     height: 3px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
     transform-origin: left;
     animation: ${({ $auto }) =>
@@ -578,7 +578,7 @@ const AutoAdvanceNotice = styled.div`
     flex-shrink: 0;
     border: 0;
     background: transparent;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     cursor: pointer;
     font: inherit;
     font-weight: 750;

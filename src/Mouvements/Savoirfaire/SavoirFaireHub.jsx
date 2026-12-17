@@ -119,7 +119,7 @@ const Page = styled.main`
   min-height: 100vh;
   padding: 0 max(1.25rem, calc((100% - 76rem) / 2)) 5rem;
   background:
-    radial-gradient(circle at 94% 58%, rgba(242, 201, 76, 0.09), transparent 25rem),
+    radial-gradient(circle at 94% 58%, rgba(52, 146, 208, 0.09), transparent 25rem),
     var(--aod-surface);
 
   &::before {
@@ -129,7 +129,7 @@ const Page = styled.main`
     right: -14rem;
     width: 31rem;
     height: 31rem;
-    border: 1px solid rgba(242, 201, 76, 0.18);
+    border: 1px solid rgba(52, 146, 208, 0.18);
     border-radius: 50%;
     content: "";
   }
@@ -152,7 +152,7 @@ const Hero = styled(motion.section)`
   background:
     radial-gradient(
       circle at 84% 16%,
-      rgba(242, 201, 76, 0.13),
+      rgba(52, 146, 208, 0.13),
       transparent 22rem
     ),
     linear-gradient(125deg, #102a43 0%, #0c2237 58%, #081a2b 100%);
@@ -176,7 +176,7 @@ const Hero = styled(motion.section)`
     right: 0;
     bottom: 28%;
     width: 8rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    border-top: 1px dashed rgba(52, 146, 208, 0.7);
     content: "";
   }
 
@@ -206,7 +206,7 @@ const Hero = styled(motion.section)`
   }
 
   .aod-eyebrow {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   @media (max-width: 760px) {
@@ -233,7 +233,7 @@ const HeroNote = styled.aside`
   overflow: hidden;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 3px solid var(--aod-gold);
+  border-left: 3px solid var(--aod-accent);
   background: rgba(255, 255, 255, 0.055);
   backdrop-filter: blur(8px);
 
@@ -242,7 +242,7 @@ const HeroNote = styled.aside`
     right: 0;
     bottom: 1.5rem;
     width: 2rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    border-top: 1px dashed rgba(52, 146, 208, 0.7);
     content: "";
   }
 
@@ -285,7 +285,7 @@ const SectionHeading = styled.div`
     &::before {
       width: 1.5rem;
       height: 1px;
-      background: var(--aod-gold);
+      background: var(--aod-accent);
       content: "";
     }
 
@@ -293,7 +293,7 @@ const SectionHeading = styled.div`
       width: 0.38rem;
       height: 0.38rem;
       margin-left: -0.62rem;
-      border: 1px solid var(--aod-gold);
+      border: 1px solid var(--aod-accent);
       border-radius: 50%;
       background: var(--aod-surface);
       content: "";
@@ -335,7 +335,7 @@ const ServiceTab = styled.button`
   border: 1px solid
     ${({ $active }) => ($active ? "var(--aod-navy)" : "var(--aod-border)")};
   border-top: 3px solid
-    ${({ $active }) => ($active ? "var(--aod-gold)" : "transparent")};
+    ${({ $active }) => ($active ? "var(--aod-accent)" : "transparent")};
   border-radius: 0.45rem;
   background: ${({ $active }) =>
     $active ? "var(--aod-navy)" : "rgba(255, 255, 255, 0.88)"};
@@ -349,7 +349,7 @@ const ServiceTab = styled.button`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: var(--aod-gold);
+    border-color: var(--aod-accent);
   }
 
   &:hover > span:first-child {
@@ -357,7 +357,7 @@ const ServiceTab = styled.button`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -385,7 +385,7 @@ const TabIcon = styled.span`
   border-radius: 50%;
   background: ${({ $active }) =>
     $active ? "rgba(255, 255, 255, 0.1)" : "rgba(16, 42, 67, 0.06)"};
-  color: ${({ $active }) => ($active ? "var(--aod-gold)" : "var(--aod-blue)")};
+  color: ${({ $active }) => ($active ? "var(--aod-accent)" : "var(--aod-blue)")};
   transition:
     background-color 180ms ease,
     color 180ms ease,
@@ -430,7 +430,7 @@ const ServiceVisual = styled.div`
     right: -5rem;
     width: 25rem;
     height: 25rem;
-    border: 1px solid rgba(242, 201, 76, 0.4);
+    border: 1px solid rgba(52, 146, 208, 0.4);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -470,7 +470,7 @@ const VisualCaption = styled.div`
   color: #fff;
 
   span {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -484,10 +484,10 @@ const LargeIcon = styled.span`
   height: 3rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.7);
+  border: 1px solid rgba(52, 146, 208, 0.7);
   border-radius: 50%;
   background: rgba(16, 42, 67, 0.78);
-  color: var(--aod-gold);
+  color: var(--aod-accent);
 `;
 
 const DetailContent = styled.div`
@@ -570,12 +570,12 @@ const PrimaryLink = styled(Link)`
   transition: background-color 180ms ease, color 180ms ease;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 `;
@@ -595,12 +595,12 @@ const SecondaryLink = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    border-color: var(--aod-gold);
-    background: rgba(242, 201, 76, 0.12);
+    border-color: var(--aod-accent);
+    background: rgba(52, 146, 208, 0.12);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 `;
@@ -641,7 +641,7 @@ const StepButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 
@@ -660,7 +660,7 @@ const Method = styled.section`
     width: 3rem;
     height: 1px;
     margin-bottom: 1.25rem;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 
@@ -698,7 +698,7 @@ const MethodSteps = styled.ol`
     top: 2rem;
     right: 3%;
     left: 3%;
-    border-top: 1px dashed rgba(242, 201, 76, 0.6);
+    border-top: 1px dashed rgba(52, 146, 208, 0.6);
     content: "";
   }
 
@@ -728,7 +728,7 @@ const MethodStep = styled(motion.li)`
     height: 2.4rem;
     place-items: center;
     margin-bottom: 0.75rem;
-    border: 1px solid rgba(242, 201, 76, 0.75);
+    border: 1px solid rgba(52, 146, 208, 0.75);
     border-radius: 50%;
     background: var(--aod-surface);
     color: var(--aod-navy);
@@ -752,7 +752,7 @@ const MethodStep = styled(motion.li)`
   @media (max-width: 760px) {
     border-left: 0 !important;
     border: 1px solid var(--aod-border);
-    border-top: 2px solid var(--aod-gold);
+    border-top: 2px solid var(--aod-accent);
     border-radius: 0.35rem;
   }
 `;

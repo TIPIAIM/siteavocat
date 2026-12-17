@@ -16,7 +16,7 @@ const GlobalStyle = createGlobalStyle`
     --aod-blue: #002b5b;
     --aod-blue-soft: #486581;
     --aod-sky: #87ceeb;
-    --aod-gold: #f2c94c;
+    --aod-accent: #3492D0;
     --aod-ink: #20364b;
     --aod-muted: #5b6f82;
     --aod-surface: #f7f9fc;
@@ -119,7 +119,7 @@ const GlobalStyle = createGlobalStyle`
   button:focus-visible,
   a:focus-visible,
   [role="button"]:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -128,7 +128,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
@@ -152,7 +152,7 @@ const GlobalStyle = createGlobalStyle`
   .aod-eyebrow::before {
     width: 1.75rem;
     height: 1px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 
@@ -208,8 +208,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   .aod-button--light:hover {
-    border-color: var(--aod-gold);
-    background: rgba(242, 201, 76, 0.12);
+    border-color: var(--aod-accent);
+    background: rgba(52, 146, 208, 0.12);
     color: #fff;
   }
 

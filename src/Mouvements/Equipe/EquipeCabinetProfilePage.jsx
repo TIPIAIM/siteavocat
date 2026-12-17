@@ -328,7 +328,7 @@ const Page = styled.div`
     ),
     radial-gradient(
       900px 500px at 85% 0%,
-      rgba(242, 201, 76, 0.16),
+      rgba(52, 146, 208, 0.16),
       transparent 55%
     ),
     linear-gradient(
@@ -366,7 +366,7 @@ const BackdropGlow = styled.div`
     ),
     radial-gradient(
       580px 420px at 50% 95%,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 65%
     );
   filter: blur(6px);
@@ -473,7 +473,7 @@ const AvatarFallback = styled.div`
   background: linear-gradient(
     135deg,
     rgba(135, 206, 235, 0.3),
-    rgba(242, 201, 76, 0.18)
+    rgba(52, 146, 208, 0.18)
   );
 `;
 
@@ -500,8 +500,8 @@ const Pill = styled.div`
   font-size: 12px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 201, 76, 0.22);
-  background: rgba(242, 201, 76, 0.08);
+  border: 1px solid rgba(52, 146, 208, 0.22);
+  background: rgba(52, 146, 208, 0.08);
   color: ${colors.skyBlue};
   font-weight: 900;
 `;

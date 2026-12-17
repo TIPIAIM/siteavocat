@@ -97,11 +97,11 @@ export default function Accueil() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 top-36 z-[11] hidden h-[25rem] w-[25rem] rounded-full border border-aod-gold/30 lg:block"
+          className="pointer-events-none absolute -right-12 top-36 z-[11] hidden h-[25rem] w-[25rem] rounded-full border border-aod-accent/30 lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-[54%] z-[11] hidden w-44 border-t border-dashed border-aod-gold/70 lg:block before:absolute before:-left-1 before:-top-[5px] before:h-2 before:w-2 before:rounded-full before:bg-aod-gold"
+          className="pointer-events-none absolute right-0 top-[54%] z-[11] hidden w-44 border-t border-dashed border-aod-accent/70 lg:block before:absolute before:-left-1 before:-top-[5px] before:h-2 before:w-2 before:rounded-full before:bg-aod-accent"
         />
 
         <motion.div
@@ -113,14 +113,14 @@ export default function Accueil() {
             duration: prefersReducedMotion ? 0 : 0.55,
           }}
         >
-          <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-aod-gold sm:text-sm">
-            <span aria-hidden="true" className="h-px w-9 bg-aod-gold" />
+          <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-aod-accent sm:text-sm">
+            <span aria-hidden="true" className="h-px w-9 bg-aod-accent" />
             {t("Cabinet d’avocats · Conakry", "Law firm · Conakry")}
           </span>
           <h1 className="mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
             {t("Vos intérêts méritent", "Your interests deserve")}
             <br className="hidden sm:block" />{" "}
-            <span className="text-aod-gold">{t("une défense rigoureuse.", "a rigorous defence.")}</span>
+            <span className="text-aod-accent">{t("une défense rigoureuse.", "a rigorous defence.")}</span>
           </h1>
           <p className="mb-8 max-w-xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
             {t("À Conakry, AOD AVOCATS conseille et accompagne les particuliers et les entreprises, en conseil comme en contentieux.", "In Conakry, AOD AVOCATS advises and supports individuals and businesses in both advisory and dispute resolution matters.")}
@@ -128,14 +128,14 @@ export default function Accueil() {
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link
               to="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-aod-gold bg-aod-gold px-5 py-3 font-semibold text-aod-navy no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-aod-accent bg-aod-accent px-5 py-3 font-semibold text-aod-navy no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white"
             >
               {t("Contacter le cabinet", "Contact the firm")}
               <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to="/savoir-faire"
-              className="inline-flex min-h-12 items-center gap-2 font-semibold text-white transition-colors hover:text-aod-gold"
+              className="inline-flex min-h-12 items-center gap-2 font-semibold text-white transition-colors hover:text-aod-accent"
             >
               {t("Découvrir nos expertises", "Explore our expertise")}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -143,11 +143,11 @@ export default function Accueil() {
           </div>
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/75">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="h-px w-5 bg-aod-gold" />
+              <span aria-hidden="true" className="h-px w-5 bg-aod-accent" />
               {t("Conakry, Guinée", "Conakry, Guinea")}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="h-px w-5 bg-aod-gold" />
+              <span aria-hidden="true" className="h-px w-5 bg-aod-accent" />
               {t("Conseil · Contentieux", "Advisory · Dispute resolution")}
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function Accueil() {
       <section className="relative isolate overflow-hidden bg-aod-surface py-16 sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-80 rounded-full border border-aod-gold/20"
+          className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-80 rounded-full border border-aod-accent/20"
         />
         <motion.div
           className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12"
@@ -180,10 +180,10 @@ export default function Accueil() {
             {featuredServices.map((service) => (
               <motion.div
                 key={service.title}
-                className="group relative flex min-h-56 flex-col items-start rounded-sm border border-aod-border bg-white p-6 shadow-[0_8px_24px_rgba(16,42,67,0.04)] transition duration-200 hover:border-aod-gold/70 hover:shadow-[0_16px_34px_rgba(16,42,67,0.1)] sm:p-7"
+                className="group relative flex min-h-56 flex-col items-start rounded-sm border border-aod-border bg-white p-6 shadow-[0_8px_24px_rgba(16,42,67,0.04)] transition duration-200 hover:border-aod-accent/70 hover:shadow-[0_16px_34px_rgba(16,42,67,0.1)] sm:p-7"
                 whileHover={prefersReducedMotion ? undefined : { y: -3 }}
               >
-                <span className="mb-5 grid h-12 w-12 place-items-center rounded-full border border-aod-gold/60 bg-aod-surface text-aod-blue transition-colors group-hover:bg-aod-gold">
+                <span className="mb-5 grid h-12 w-12 place-items-center rounded-full border border-aod-accent/60 bg-aod-surface text-aod-blue transition-colors group-hover:bg-aod-accent">
                   <service.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mb-2 text-lg font-semibold sm:text-xl">
@@ -215,7 +215,7 @@ export default function Accueil() {
       <section className="relative isolate overflow-hidden bg-white py-16 sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 -left-40 -z-10 h-[26rem] w-[26rem] rounded-full border border-aod-gold/20"
+          className="pointer-events-none absolute -bottom-36 -left-40 -z-10 h-[26rem] w-[26rem] rounded-full border border-aod-accent/20"
         />
         <motion.div
           className="mx-auto grid max-w-6xl items-center gap-10 px-6 sm:px-10 md:grid-cols-2 md:gap-14 lg:px-12"
@@ -257,14 +257,14 @@ export default function Accueil() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-3 -top-3 h-24 w-24 rounded-full border border-aod-gold/60"
+              className="pointer-events-none absolute -right-3 -top-3 h-24 w-24 rounded-full border border-aod-accent/60"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 left-8 hidden w-28 border-t border-dashed border-aod-gold/80 sm:block before:absolute before:-left-1 before:-top-[5px] before:h-2 before:w-2 before:rounded-full before:bg-aod-gold"
+              className="pointer-events-none absolute -bottom-4 left-8 hidden w-28 border-t border-dashed border-aod-accent/80 sm:block before:absolute before:-left-1 before:-top-[5px] before:h-2 before:w-2 before:rounded-full before:bg-aod-accent"
             />
-            <div className="absolute bottom-5 left-5 z-20 border-l-2 border-aod-gold bg-aod-navy/95 px-4 py-3 text-white shadow-lg sm:bottom-7 sm:left-7">
-              <span className="block text-[0.65rem] font-bold uppercase tracking-[0.14em] text-aod-gold">
+            <div className="absolute bottom-5 left-5 z-20 border-l-2 border-aod-accent bg-aod-navy/95 px-4 py-3 text-white shadow-lg sm:bottom-7 sm:left-7">
+              <span className="block text-[0.65rem] font-bold uppercase tracking-[0.14em] text-aod-accent">
                 {t("Fondateur", "Founder")}
               </span>
               <strong className="font-display text-base font-semibold sm:text-lg">

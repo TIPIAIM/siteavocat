@@ -284,7 +284,7 @@ const TopLine = styled.div`
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
 `;
 
 const Inner = styled.div`
@@ -323,7 +323,7 @@ const BrandName = styled.h2`
 
 const BrandTag = styled.p`
   margin: 0.45rem 0 0;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.86rem;
   font-weight: 650;
 `;
@@ -364,12 +364,12 @@ const FooterLink = styled(Link)`
   transition: color 140ms ease;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
     border-radius: 2px;
-    outline: 2px solid var(--aod-gold);
+    outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -390,7 +390,7 @@ const ContactLine = styled.div`
   svg {
     flex: 0 0 auto;
     margin-top: 0.12rem;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   address {
@@ -404,12 +404,12 @@ const ContactLine = styled.div`
     transition: color 140ms ease;
 
     &:hover {
-      color: var(--aod-gold);
+      color: var(--aod-accent);
     }
 
     &:focus-visible {
       border-radius: 2px;
-      outline: 2px solid var(--aod-gold);
+      outline: 2px solid var(--aod-accent);
       outline-offset: 3px;
     }
   }
@@ -448,12 +448,12 @@ const LegalButton = styled.button`
   transition: color 140ms ease;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
     border-radius: 2px;
-    outline: 2px solid var(--aod-gold);
+    outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -500,17 +500,17 @@ const BackToTop = styled.button`
   transition: color 140ms ease;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
     border-radius: 2px;
-    outline: 2px solid var(--aod-gold);
+    outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
   svg {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -534,7 +534,7 @@ const Dialog = styled.div`
   max-height: min(88vh, 52rem);
   overflow: auto;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border-top: 3px solid var(--aod-gold);
+  border-top: 3px solid var(--aod-accent);
   border-radius: 0.35rem;
   background: #fff;
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
@@ -560,12 +560,12 @@ const CloseButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: var(--aod-gold);
+    border-color: var(--aod-accent);
     background: var(--aod-surface);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 `;
@@ -580,7 +580,7 @@ const DialogTitle = styled.h2`
 
   svg {
     flex: 0 0 auto;
-    color: #92741d;
+    color: #3492D0;
   }
 `;
 
@@ -610,6 +610,6 @@ const DialogBody = styled.div`
 const Highlight = styled.div`
   margin: 0.9rem 0 1rem;
   padding: 0.9rem 1rem;
-  border-left: 3px solid var(--aod-gold);
+  border-left: 3px solid var(--aod-accent);
   background: var(--aod-surface);
 `;

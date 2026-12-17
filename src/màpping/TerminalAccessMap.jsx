@@ -340,7 +340,7 @@ const BgGlow = styled.div`
   position: absolute;
   inset: -40px;
   pointer-events: none;
-  background: radial-gradient(500px 300px at 15% 20%, ${c("accent", "#F2C94C")}20, transparent 60%),
+  background: radial-gradient(500px 300px at 15% 20%, ${c("accent", "#3492D0")}20, transparent 60%),
     radial-gradient(520px 320px at 85% 10%, ${c("blueMarine", "#002B5B")}30, transparent 62%);
   filter: blur(10px);
   animation: ${glow} 8s ease-in-out infinite;
@@ -419,7 +419,7 @@ const ModeBtn = styled.button`
 
   &[aria-pressed="true"] {
     background: ${c("blueMarine", "#002B5B")}60;
-    color: ${c("accent", "#F2C94C")};
+    color: ${c("accent", "#3492D0")};
   }
 
   &:hover { transform: translateY(-1px); }

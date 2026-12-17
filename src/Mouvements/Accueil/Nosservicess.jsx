@@ -19,7 +19,7 @@ const Container = styled.section`
     right: -12rem;
     width: 28rem;
     height: 28rem;
-    border: 1px solid rgba(242, 201, 76, 0.22);
+    border: 1px solid rgba(52, 146, 208, 0.22);
     border-radius: 50%;
     content: "";
   }
@@ -30,7 +30,7 @@ const Container = styled.section`
     top: 50%;
     left: 0;
     width: 5rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.65);
+    border-top: 1px dashed rgba(52, 146, 208, 0.65);
     content: "";
   }
 `;
@@ -88,7 +88,7 @@ const Card = styled.details`
   }
 
   &[open] {
-    border-color: rgba(242, 201, 76, 0.75);
+    border-color: rgba(52, 146, 208, 0.75);
   }
 `;
 

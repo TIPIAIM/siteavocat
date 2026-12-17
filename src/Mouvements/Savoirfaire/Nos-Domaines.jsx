@@ -18,7 +18,7 @@ const Page = styled.main`
   background:
     radial-gradient(
       circle at 94% 58%,
-      rgba(242, 201, 76, 0.09),
+      rgba(52, 146, 208, 0.09),
       transparent 25rem
     ),
     var(--aod-surface);
@@ -30,7 +30,7 @@ const Page = styled.main`
     right: -14rem;
     width: 31rem;
     height: 31rem;
-    border: 1px solid rgba(242, 201, 76, 0.18);
+    border: 1px solid rgba(52, 146, 208, 0.18);
     border-radius: 50%;
     content: "";
   }
@@ -53,7 +53,7 @@ const Hero = styled(motion.section)`
   background:
     radial-gradient(
       circle at 84% 16%,
-      rgba(242, 201, 76, 0.13),
+      rgba(52, 146, 208, 0.13),
       transparent 22rem
     ),
     linear-gradient(125deg, #102a43 0%, #0c2237 58%, #081a2b 100%);
@@ -77,7 +77,7 @@ const Hero = styled(motion.section)`
     right: 0;
     bottom: 28%;
     width: 8rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    border-top: 1px dashed rgba(52, 146, 208, 0.7);
     content: "";
   }
 
@@ -107,7 +107,7 @@ const Hero = styled(motion.section)`
   }
 
   .aod-eyebrow {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   @media (max-width: 760px) {
@@ -134,7 +134,7 @@ const HeroNote = styled.aside`
   overflow: hidden;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 3px solid var(--aod-gold);
+  border-left: 3px solid var(--aod-accent);
   background: rgba(255, 255, 255, 0.055);
   backdrop-filter: blur(8px);
 
@@ -143,7 +143,7 @@ const HeroNote = styled.aside`
     right: 0;
     bottom: 1.5rem;
     width: 2rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.7);
+    border-top: 1px dashed rgba(52, 146, 208, 0.7);
     content: "";
   }
 

@@ -80,7 +80,7 @@ const ResourceLink = styled.a`
   gap: 0.4rem;
   margin-top: auto;
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.35rem;
   background: var(--aod-navy);
   color: #fff !important;
@@ -88,7 +88,7 @@ const ResourceLink = styled.a`
   text-decoration: none;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy) !important;
   }
 

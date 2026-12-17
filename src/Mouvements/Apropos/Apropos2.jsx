@@ -49,7 +49,7 @@ const MissionPanel = styled.aside`
   background:
     radial-gradient(
       circle at 100% 0,
-      rgba(242, 201, 76, 0.14),
+      rgba(52, 146, 208, 0.14),
       transparent 16rem
     ),
     var(--aod-navy);
@@ -61,7 +61,7 @@ const MissionPanel = styled.aside`
     bottom: -5rem;
     width: 12rem;
     height: 12rem;
-    border: 1px solid rgba(242, 201, 76, 0.32);
+    border: 1px solid rgba(52, 146, 208, 0.32);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -78,13 +78,13 @@ const MissionIcon = styled.div`
   height: 3rem;
   place-items: center;
   margin-bottom: 1.3rem;
-  border: 1px solid rgba(242, 201, 76, 0.55);
+  border: 1px solid rgba(52, 146, 208, 0.55);
   border-radius: 50%;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
 `;
 
 const MissionEyebrow = styled.span`
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.72rem;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -117,11 +117,11 @@ const PracticeLink = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 4px;
   }
 `;
@@ -146,7 +146,7 @@ const Fact = styled.div`
 
   svg {
     flex: 0 0 auto;
-    color: #92741d;
+    color: #3492D0;
   }
 
   span {

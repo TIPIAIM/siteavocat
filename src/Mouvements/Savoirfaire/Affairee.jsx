@@ -12,7 +12,7 @@ const ContractCard = styled.article`
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   margin: 2rem auto 0;
   overflow: hidden;
-  border: 1px solid rgba(242, 201, 76, 0.3);
+  border: 1px solid rgba(52, 146, 208, 0.3);
   border-radius: 0.9rem;
   background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.22);
@@ -78,7 +78,7 @@ const ContactLink = styled(Link)`
   justify-content: center;
   margin-top: 1.5rem;
   padding: 0.75rem 1.15rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.4rem;
   background: var(--aod-navy);
   color: #fff;
@@ -87,7 +87,7 @@ const ContactLink = styled(Link)`
   transition: background-color 160ms ease, color 160ms ease;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 `;

@@ -20,7 +20,7 @@ const BackgroundContainer = styled.section`
 const ContentWrapper = styled.article`
   margin: 0 0 1.25rem;
   padding: clamp(1.1rem, 3vw, 2rem);
-  border-left: 2px solid var(--aod-gold);
+  border-left: 2px solid var(--aod-accent);
   background: #edf3f7;
 `;
 

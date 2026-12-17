@@ -346,12 +346,12 @@ const Page = styled.div`
   min-height: 100vh;
   background: radial-gradient(
       1200px 520px at 15% 10%,
-      rgba(242, 201, 76, 0.08),
+      rgba(52, 146, 208, 0.08),
       transparent 60%
     ),
     radial-gradient(
       900px 520px at 85% 0%,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 60%
     ),
     linear-gradient(
@@ -382,7 +382,7 @@ const FormSection = styled(Section)`
   background:
     radial-gradient(
       circle at 100% 0,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 24rem
     ),
     var(--aod-surface);
@@ -395,7 +395,7 @@ const FormSection = styled(Section)`
     right: -12rem;
     width: 31rem;
     height: 31rem;
-    border: 1px solid rgba(242, 201, 76, 0.18);
+    border: 1px solid rgba(52, 146, 208, 0.18);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -440,18 +440,18 @@ const Kicker = styled.div`
   font-size: 13px;
 
   svg {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 
 const FormKicker = styled(Kicker)`
   border-color: rgba(146, 116, 29, 0.28);
-  background: rgba(242, 201, 76, 0.14);
+  background: rgba(52, 146, 208, 0.14);
   color: var(--aod-navy);
   backdrop-filter: none;
 
   svg {
-    color: #80651a;
+    color: #3492D0;
   }
 `;
 
@@ -468,7 +468,7 @@ const H2 = styled.h2`
     width: 1.5rem;
     height: 1px;
     margin: 0 0.7rem 0.25rem 0;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 
@@ -477,7 +477,7 @@ const H2 = styled.h2`
     width: 0.42rem;
     height: 0.42rem;
     margin: 0 0 0.12rem 0.55rem;
-    border: 1px solid var(--aod-gold);
+    border: 1px solid var(--aod-accent);
     border-radius: 50%;
     content: "";
   }
@@ -521,7 +521,7 @@ const VisualCard = styled.div`
     right: -6rem;
     width: 24rem;
     height: 24rem;
-    border: 1px solid rgba(242, 201, 76, 0.5);
+    border: 1px solid rgba(52, 146, 208, 0.5);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -533,7 +533,7 @@ const VisualCard = styled.div`
     right: 0;
     bottom: 34%;
     width: 3.5rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.75);
+    border-top: 1px dashed rgba(52, 146, 208, 0.75);
     content: "";
     pointer-events: none;
   }
@@ -549,12 +549,12 @@ const VisualOverlay = styled.div`
   inset: 0;
   background: radial-gradient(
       900px 420px at 15% 10%,
-      rgba(242, 201, 76, 0.08),
+      rgba(52, 146, 208, 0.08),
       transparent 60%
     ),
     radial-gradient(
       900px 420px at 85% 10%,
-      rgba(242, 201, 76, 0.14),
+      rgba(52, 146, 208, 0.14),
       transparent 60%
     ),
     linear-gradient(
@@ -588,7 +588,7 @@ const VisualTitle = styled.div`
     width: 1.5rem;
     height: 1px;
     margin: 0 0.6rem 0.25rem 0;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 `;
@@ -622,7 +622,7 @@ const MiniItem = styled.div`
 
   svg {
     flex: 0 0 auto;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:is(a, button) {
@@ -641,7 +641,7 @@ const FormCard = styled.div`
   overflow: hidden;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--aod-border);
-  border-top: 3px solid var(--aod-gold);
+  border-top: 3px solid var(--aod-accent);
   border-radius: 0.5rem;
   background: #fff;
   box-shadow: 0 1.25rem 3rem rgba(16, 42, 67, 0.08);
@@ -653,7 +653,7 @@ const FormCard = styled.div`
     right: -7rem;
     width: 22rem;
     height: 22rem;
-    border: 1px solid rgba(242, 201, 76, 0.23);
+    border: 1px solid rgba(52, 146, 208, 0.23);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -723,8 +723,8 @@ const baseInput = `
   }
 
   &:focus {
-    border-color: #92741d;
-    box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.24);
+    border-color: #3492D0;
+    box-shadow: 0 0 0 3px rgba(52, 146, 208, 0.24);
   }
 
   &[aria-invalid="true"] {
@@ -761,9 +761,9 @@ const Actions = styled.div`
 const Primary = styled.button`
   min-height: 46px;
   padding: 0.65rem 1rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.35rem;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
   color: var(--aod-navy);
   font-weight: 800;
   cursor: pointer;
@@ -815,7 +815,7 @@ const Ghost = styled.a`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -831,7 +831,7 @@ const MapSurface = styled.div`
   margin-top: 14px;
   border-radius: 12px 0 12px 0;
   overflow: hidden;
-  border: 1px solid rgba(242, 201, 76, 0.3);
+  border: 1px solid rgba(52, 146, 208, 0.3);
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
 `;
 

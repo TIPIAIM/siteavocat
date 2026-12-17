@@ -213,7 +213,7 @@ const TopPill = styled.div`
   align-items: center;
   gap: 0.7rem;
   margin-bottom: 1.3rem;
-  color: #80651a;
+  color: #3492D0;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.11em;
@@ -222,7 +222,7 @@ const TopPill = styled.div`
 
   svg {
     flex: 0 0 auto;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 
@@ -239,7 +239,7 @@ const Title = styled(motion.h1)`
 `;
 
 const Gradient = styled.span`
-  color: #92741d;
+  color: #3492D0;
 `;
 
 const Dot = styled.span`
@@ -248,7 +248,7 @@ const Dot = styled.span`
   height: 0.55rem;
   margin-left: 0.5rem;
   border-radius: 50%;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
   vertical-align: 0.15em;
 `;
 
@@ -274,7 +274,7 @@ const AccentBar = styled.span`
   width: 1.8rem;
   height: 2px;
   flex: 0 0 auto;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
 `;
 
 const Line = styled(motion.div)`
@@ -310,13 +310,13 @@ const PrimaryBtn = styled.button`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: var(--aod-gold);
-    background: var(--aod-gold);
+    border-color: var(--aod-accent);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -339,11 +339,11 @@ const GhostBtn = styled.button`
   font-weight: 750;
 
   &:hover {
-    color: #80651a;
+    color: #3492D0;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -372,7 +372,7 @@ const InfoChip = styled.div`
 
   svg {
     flex: 0 0 auto;
-    color: #92741d;
+    color: #3492D0;
   }
 
   &:hover {
@@ -380,7 +380,7 @@ const InfoChip = styled.div`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -440,7 +440,7 @@ const HeroImageCaption = styled.figcaption`
   }
 
   small {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -459,9 +459,9 @@ const HeroImageIcon = styled.span`
   height: 2.8rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.55);
+  border: 1px solid rgba(52, 146, 208, 0.55);
   border-radius: 50%;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
 `;
 
 const HeroFigureAccent = styled.div`

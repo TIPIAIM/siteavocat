@@ -20,7 +20,7 @@ const Hero = styled.section`
   background:
     radial-gradient(
       circle at 84% 18%,
-      rgba(242, 201, 76, 0.11),
+      rgba(52, 146, 208, 0.11),
       transparent 24rem
     ),
     linear-gradient(125deg, #102a43 0%, #0c2237 58%, #081a2b 100%);
@@ -33,7 +33,7 @@ const Hero = styled.section`
     bottom: -17rem;
     width: 35rem;
     height: 35rem;
-    border: 1px solid rgba(242, 201, 76, 0.18);
+    border: 1px solid rgba(52, 146, 208, 0.18);
     border-radius: 50%;
     content: "";
   }
@@ -67,7 +67,7 @@ const Kicker = styled.div`
   align-items: center;
   gap: 0.7rem;
   margin-bottom: 1.35rem;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.15em;
@@ -91,7 +91,7 @@ const Title = styled.h1`
   text-wrap: balance;
 
   em {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-style: normal;
   }
 `;
@@ -119,9 +119,9 @@ const PrimaryAction = styled.a`
   justify-content: center;
   gap: 0.6rem;
   padding: 0.8rem 1.15rem;
-  border: 1px solid var(--aod-gold);
+  border: 1px solid var(--aod-accent);
   border-radius: 0.35rem;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
   color: var(--aod-navy);
   font-size: 0.92rem;
   font-weight: 750;
@@ -132,7 +132,7 @@ const PrimaryAction = styled.a`
 
   &:hover {
     transform: translateY(-2px);
-    background: #ffda68;
+    background: #3492D0;
   }
 
   &:focus-visible {
@@ -156,11 +156,11 @@ const SecondaryAction = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -184,7 +184,7 @@ const Meta = styled.div`
   span::before {
     width: 1.25rem;
     height: 1px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 `;
@@ -203,7 +203,7 @@ const PortraitFrame = styled.figure`
     position: absolute;
     z-index: -1;
     inset: 1.2rem -1.2rem -1.2rem 1.2rem;
-    border: 1px solid rgba(242, 201, 76, 0.55);
+    border: 1px solid rgba(52, 146, 208, 0.55);
     content: "";
   }
 
@@ -242,7 +242,7 @@ const PortraitCaption = styled.figcaption`
   color: #fff;
 
   small {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-size: 0.67rem;
     font-weight: 750;
     letter-spacing: 0.12em;

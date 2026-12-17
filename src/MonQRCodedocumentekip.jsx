@@ -27,10 +27,10 @@ const Logo = styled.img`
   transform: translate(-50%, -50%);
   border-radius: 8px 0 8px 0;
   box-shadow: 0 2px 8px rgba(0,0,0,0.11);
-  background: #f2c94c44 ;
+  background: #3492D044 ;
   object-fit: contain;
   padding: 3px;
-  border: 2.5px solid #f2c94c44;
+  border: 2.5px solid #3492D044;
 `;
 
 const DownloadBtn = styled.button`
@@ -47,7 +47,7 @@ const DownloadBtn = styled.button`
   cursor: pointer;
   transition: 0.17s;
   &:hover {
-    background: linear-gradient(90deg, #1A4D2E 60%, #F2C94C 100%);
+    background: linear-gradient(90deg, #1A4D2E 60%, #3492D0 100%);
     color: #002B5B;
   }
 `;

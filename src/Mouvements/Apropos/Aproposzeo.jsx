@@ -15,7 +15,7 @@ const Container = styled.section`
   background:
     radial-gradient(
       circle at 100% 0,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 24rem
     ),
     var(--aod-surface);
@@ -116,8 +116,8 @@ const ValueIcon = styled.div`
   place-items: center;
   border: 1px solid rgba(146, 116, 29, 0.35);
   border-radius: 50%;
-  background: rgba(242, 201, 76, 0.12);
-  color: #80651a;
+  background: rgba(52, 146, 208, 0.12);
+  color: #3492D0;
 `;
 
 const ValueNumber = styled.span`

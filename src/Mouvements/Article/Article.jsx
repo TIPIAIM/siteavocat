@@ -182,7 +182,7 @@ const ArchiveNote = styled.aside`
   flex: 0 0 auto;
   min-width: 10rem;
   padding: 0.35rem 0 0.35rem 1rem;
-  border-left: 2px solid var(--aod-gold);
+  border-left: 2px solid var(--aod-accent);
   color: var(--aod-navy);
 
   strong,
@@ -262,7 +262,7 @@ const FeaturedLabel = styled.span`
   left: 1rem;
   padding: 0.45rem 0.7rem;
   border-radius: 999px;
-  background: var(--aod-gold);
+  background: var(--aod-accent);
   color: var(--aod-navy);
   font-size: 0.72rem;
   font-weight: 800;
@@ -324,7 +324,7 @@ const FeaturedLink = styled(Link)`
 
   &:focus-visible {
     border-radius: 0.2rem;
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 4px;
   }
 `;
@@ -418,7 +418,7 @@ const CategoryButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -461,7 +461,7 @@ const ArticleCard = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 

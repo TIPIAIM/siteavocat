@@ -122,8 +122,8 @@ const NavLink = styled(Link)`
 
   &:hover,
   &[aria-current="page"] {
-    background: rgba(242, 201, 76, 0.12);
-    color: var(--aod-gold);
+    background: rgba(52, 146, 208, 0.12);
+    color: var(--aod-accent);
   }
 
   @media (max-width: 1100px) {
@@ -153,8 +153,8 @@ const GroupButton = styled.button`
 
   &:hover,
   &[aria-expanded="true"] {
-    background: rgba(242, 201, 76, 0.12);
-    color: var(--aod-gold);
+    background: rgba(52, 146, 208, 0.12);
+    color: var(--aod-accent);
   }
 
   @media (max-width: 1100px) {
@@ -197,8 +197,8 @@ const SubNavLink = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    background: rgba(242, 201, 76, 0.12);
-    color: var(--aod-gold);
+    background: rgba(52, 146, 208, 0.12);
+    color: var(--aod-accent);
   }
 
   @media (max-width: 1100px) {
@@ -225,7 +225,7 @@ const LanguageButton = styled.button`
   transition: background-color 160ms ease, color 160ms ease;
 
   &:hover {
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     color: #102a43;
   }
 

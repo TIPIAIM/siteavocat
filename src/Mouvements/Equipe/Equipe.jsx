@@ -686,7 +686,7 @@ const Page = styled.div`
   background:
     radial-gradient(
       ellipse at 88% 7%,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 27rem
     ),
     #fff;
@@ -743,7 +743,7 @@ const HeroKicker = styled.div`
   align-items: center;
   gap: 0.7rem;
   margin-bottom: 1.3rem;
-  color: #80651a;
+  color: #3492D0;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.11em;
@@ -752,7 +752,7 @@ const HeroKicker = styled.div`
 
   svg {
     flex: 0 0 auto;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 
@@ -768,7 +768,7 @@ const HeroTitle = styled.h1`
   text-wrap: balance;
 
   em {
-    color: #92741d;
+    color: #3492D0;
     font-style: normal;
   }
 `;
@@ -810,13 +810,13 @@ const HeroPrimary = styled.a`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: var(--aod-gold);
-    background: var(--aod-gold);
+    border-color: var(--aod-accent);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 
@@ -836,11 +836,11 @@ const HeroSecondary = styled(Link)`
   text-decoration: none;
 
   &:hover {
-    color: #80651a;
+    color: #3492D0;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -857,7 +857,7 @@ const HeroValues = styled.p`
   span {
     width: 1.8rem;
     height: 2px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
   }
 `;
 
@@ -920,7 +920,7 @@ const HeroImageCaption = styled.figcaption`
   }
 
   small {
-    color: var(--aod-gold);
+    color: var(--aod-accent);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -939,9 +939,9 @@ const HeroImageIcon = styled.span`
   height: 2.8rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.65);
+  border: 1px solid rgba(52, 146, 208, 0.65);
   border-radius: 50%;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
 `;
 
 const HeroFigureAccent = styled.span`
@@ -951,8 +951,8 @@ const HeroFigureAccent = styled.span`
   z-index: -1;
   width: 5rem;
   height: 5rem;
-  border-top: 2px solid var(--aod-gold);
-  border-right: 2px solid var(--aod-gold);
+  border-top: 2px solid var(--aod-accent);
+  border-right: 2px solid var(--aod-accent);
 
   @media (max-width: 760px) {
     top: -0.4rem;
@@ -977,7 +977,7 @@ const DirectoryIntro = styled.section`
 
 const DirectoryEyebrow = styled.p`
   margin: 0 0 0.5rem;
-  color: #80651a;
+  color: #3492D0;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1006,7 +1006,7 @@ const DirectoryCount = styled.div`
   min-width: 6.25rem;
   justify-items: center;
   padding: 0.65rem 0.85rem;
-  border-left: 2px solid var(--aod-gold);
+  border-left: 2px solid var(--aod-accent);
   color: var(--aod-muted);
   font-size: 0.76rem;
 
@@ -1124,12 +1124,12 @@ const ClearButton = styled.button`
 
   &:hover {
     transform: translateY(-1px);
-    border-color: var(--aod-gold);
+    border-color: var(--aod-accent);
     background: var(--aod-surface);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 `;
@@ -1186,7 +1186,7 @@ const IconButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--aod-gold);
+    outline: 2px solid var(--aod-accent);
     outline-offset: 1px;
   }
 `;
@@ -1221,7 +1221,7 @@ const MemberCard = styled(Glass)`
   }
 
   &:focus-within {
-    box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.45),
+    box-shadow: 0 0 0 3px rgba(52, 146, 208, 0.45),
       0 1.3rem 3rem rgba(16, 42, 67, 0.13);
   }
 
@@ -1284,7 +1284,7 @@ const PhotoFallback = styled.div`
   letter-spacing: 0.06em;
   color: ${colors.white};
   background:
-    radial-gradient(circle at 75% 20%, rgba(242, 201, 76, 0.34), transparent 35%),
+    radial-gradient(circle at 75% 20%, rgba(52, 146, 208, 0.34), transparent 35%),
     linear-gradient(135deg, var(--aod-blue), var(--aod-navy));
 `;
 
@@ -1309,7 +1309,7 @@ const PhotoOverlay = styled.div.attrs({ className: "photoOverlay" })`
     ),
     radial-gradient(
       520px 240px at 80% 35%,
-      rgba(242, 201, 76, 0.12),
+      rgba(52, 146, 208, 0.12),
       transparent 58%
     );
   backdrop-filter: blur(6px);
@@ -1336,9 +1336,9 @@ const OverlayRole = styled.div`
   font-weight: 900;
   padding: 7px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 201, 76, 0.24);
-  background: rgba(242, 201, 76, 0.1);
-  color: ${colors.goldenYellow};
+  border: 1px solid rgba(52, 146, 208, 0.24);
+  background: rgba(52, 146, 208, 0.1);
+  color: ${colors.accent};
 `;
 
 const OverlayChip = styled.div`
@@ -1381,7 +1381,7 @@ const OverlayBio = styled.div`
     background: linear-gradient(
       180deg,
       ${colors.skyBlue},
-      ${colors.goldenYellow}
+      ${colors.accent}
     );
     opacity: 0.95;
   }
@@ -1447,10 +1447,10 @@ const Name = styled.h3`
 const TitlePill = styled.div`
   max-width: 45%;
   padding: 0.35rem 0.55rem;
-  border: 1px solid rgba(242, 201, 76, 0.55);
+  border: 1px solid rgba(52, 146, 208, 0.55);
   border-radius: 0.3rem;
-  background: rgba(242, 201, 76, 0.13);
-  color: #705710;
+  background: rgba(52, 146, 208, 0.13);
+  color: ##3492D0;
   font-size: 0.72rem;
   font-weight: 750;
   line-height: 1.35;
@@ -1509,11 +1509,11 @@ const ProfileButton = styled.button`
 
   &:hover {
     transform: translateY(-1px);
-    background: #f7d96c;
+    background: #3492D0;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
 `;
@@ -1531,9 +1531,9 @@ const EmptyIcon = styled.div`
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(242, 201, 76, 0.55);
-  background: rgba(242, 201, 76, 0.12);
-  color: #80651a;
+  border: 1px solid rgba(52, 146, 208, 0.55);
+  background: rgba(52, 146, 208, 0.12);
+  color: #3492D0;
 `;
 
 const EmptyTitle = styled.h3`
@@ -1562,8 +1562,8 @@ const EmptyAction = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: var(--aod-gold);
-    background: var(--aod-gold);
+    border-color: var(--aod-accent);
+    background: var(--aod-accent);
     color: var(--aod-navy);
   }
 `;
@@ -1646,7 +1646,7 @@ const DialogAvatarFallback = styled.div`
   font-weight: 900;
   letter-spacing: 0.06em;
   color: var(--aod-navy);
-  background: linear-gradient(135deg, var(--aod-surface-alt), var(--aod-gold));
+  background: linear-gradient(135deg, var(--aod-surface-alt), var(--aod-accent));
 `;
 
 const DialogName = styled.h2`
@@ -1670,10 +1670,10 @@ const DialogSub = styled.div`
 
 const DialogPill = styled.div`
   padding: 0.3rem 0.55rem;
-  border: 1px solid rgba(242, 201, 76, 0.65);
+  border: 1px solid rgba(52, 146, 208, 0.65);
   border-radius: 999px;
-  background: rgba(242, 201, 76, 0.14);
-  color: #705710;
+  background: rgba(52, 146, 208, 0.14);
+  color: ##3492D0;
   font-size: 0.75rem;
   font-weight: 800;
 `;
@@ -1698,7 +1698,7 @@ const DialogSection = styled.div`
 
 const SectionTitle = styled.h3`
   margin: 0 0 0.65rem;
-  color: #80651a;
+  color: #3492D0;
   font-size: 0.72rem;
   font-family: var(--aod-body);
   font-weight: 800;
@@ -1728,7 +1728,7 @@ const SideCard = styled.div`
 
 const SideTitle = styled.div`
   margin-bottom: 0.6rem;
-  color: #80651a;
+  color: #3492D0;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -1792,7 +1792,7 @@ const ContactLine = styled.div`
     overflow-wrap: anywhere;
   }
   a:hover {
-    color: #80651a;
+    color: #3492D0;
     text-decoration: underline;
   }
 `;
@@ -1826,14 +1826,14 @@ const PrimaryButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: var(--aod-gold);
-    background: var(--aod-gold);
+    border-color: var(--aod-accent);
+    background: var(--aod-accent);
     color: var(--aod-navy);
     transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--aod-gold);
+    outline: 3px solid var(--aod-accent);
     outline-offset: 2px;
   }
 

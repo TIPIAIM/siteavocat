@@ -11,7 +11,7 @@ const Container = styled.section`
   background:
     radial-gradient(
       circle at 84% 10%,
-      rgba(242, 201, 76, 0.1),
+      rgba(52, 146, 208, 0.1),
       transparent 22rem
     ),
     linear-gradient(125deg, #102a43 0%, #0c2237 58%, #081a2b 100%);
@@ -24,7 +24,7 @@ const Container = styled.section`
     bottom: -16rem;
     width: 34rem;
     height: 34rem;
-    border: 1px solid rgba(242, 201, 76, 0.2);
+    border: 1px solid rgba(52, 146, 208, 0.2);
     border-radius: 50%;
     content: "";
   }
@@ -35,7 +35,7 @@ const Container = styled.section`
     top: 28%;
     left: 0;
     width: 4.5rem;
-    border-top: 1px dashed rgba(242, 201, 76, 0.6);
+    border-top: 1px dashed rgba(52, 146, 208, 0.6);
     content: "";
   }
 `;
@@ -56,7 +56,7 @@ const Kicker = styled.p`
   align-items: center;
   gap: 0.65rem;
   margin: 0 0 1rem;
-  color: var(--aod-gold);
+  color: var(--aod-accent);
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -66,7 +66,7 @@ const Kicker = styled.p`
   &::before {
     width: 1.75rem;
     height: 1px;
-    background: var(--aod-gold);
+    background: var(--aod-accent);
     content: "";
   }
 `;
@@ -113,7 +113,7 @@ const Card = styled.article`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgba(242, 201, 76, 0.55);
+    border-color: rgba(52, 146, 208, 0.55);
     background: rgba(255, 255, 255, 0.085);
   }
 `;
@@ -132,7 +132,7 @@ const CardTitle = styled.h3`
   svg {
     flex: 0 0 auto;
     margin-top: 0.15rem;
-    color: var(--aod-gold);
+    color: var(--aod-accent);
   }
 `;
 

@@ -102,13 +102,13 @@ const Instructions = styled(motion.div)`
   font-size: 1rem;
   background: rgba(0, 0, 0, 0.5);
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--aod-radius);
 
   @media (max-width: 480px) {
     font-size: 0.975rem;
     position: relative;
     left: 50%;
-    border-radius: 0rem;
+    border-radius: var(--aod-radius);
   }
 `;
 

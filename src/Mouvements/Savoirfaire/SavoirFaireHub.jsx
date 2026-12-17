@@ -336,7 +336,7 @@ const ServiceTab = styled.button`
     ${({ $active }) => ($active ? "var(--aod-navy)" : "var(--aod-border)")};
   border-top: 3px solid
     ${({ $active }) => ($active ? "var(--aod-accent)" : "transparent")};
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: ${({ $active }) =>
     $active ? "var(--aod-navy)" : "rgba(255, 255, 255, 0.88)"};
   color: ${({ $active }) => ($active ? "#fff" : "var(--aod-navy)")};
@@ -398,7 +398,7 @@ const ServicePanel = styled(motion.section)`
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   overflow: hidden;
   border: 1px solid var(--aod-border);
-  border-radius: 0.75rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, 0.08);
 
@@ -408,6 +408,7 @@ const ServicePanel = styled(motion.section)`
 `;
 
 const ServiceVisual = styled.div`
+  border-radius: var(--aod-radius);
   position: relative;
   min-height: 24rem;
   overflow: hidden;
@@ -561,7 +562,7 @@ const PrimaryLink = styled(Link)`
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-size: 0.9rem;
@@ -588,7 +589,7 @@ const SecondaryLink = styled(Link)`
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   color: var(--aod-navy);
   font-size: 0.9rem;
   font-weight: 700;
@@ -753,7 +754,7 @@ const MethodStep = styled(motion.li)`
     border-left: 0 !important;
     border: 1px solid var(--aod-border);
     border-top: 2px solid var(--aod-accent);
-    border-radius: 0.35rem;
+    border-radius: var(--aod-radius);
   }
 `;
 

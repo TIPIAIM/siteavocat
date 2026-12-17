@@ -66,7 +66,7 @@ const Section = styled(motion.section)`
   padding: 1.5rem;
   border-right: 1px solid #0077b6;
   background-color: rgba(0, 0, 0, 0.); /* Couleur avec transparence */
-  border-radius: 1px;
+  border-radius: var(--aod-radius);
   @media (max-width: 768px) {
     flex-direction: column;
   }

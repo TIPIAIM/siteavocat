@@ -713,7 +713,7 @@ const Shell = styled.div`
 
 const Glass = styled.div`
   border: 1px solid var(--aod-border);
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, 0.07);
 `;
@@ -797,7 +797,7 @@ const HeroPrimary = styled.a`
   gap: 0.65rem;
   padding: 0.8rem 1.1rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-size: 0.92rem;
@@ -1052,7 +1052,7 @@ const SearchWrap = styled.div`
   gap: 0.65rem;
   min-width: 0;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
   padding: 0.6rem 0.7rem;
 
@@ -1082,7 +1082,7 @@ const SelectWrap = styled.div`
   gap: 0.65rem;
   min-width: 0;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
   padding: 0.6rem 0.7rem;
 
@@ -1111,7 +1111,7 @@ const ClearButton = styled.button`
   min-height: 44px;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   font-size: 0.86rem;
@@ -1152,7 +1152,7 @@ const MetaPill = styled.div`
   gap: 0.6rem;
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
   color: var(--aod-muted);
   font-size: 0.8rem;
@@ -1172,7 +1172,7 @@ const IconButton = styled.button`
   border: none;
   background: transparent;
   color: var(--aod-muted);
-  border-radius: 0.3rem;
+  border-radius: var(--aod-radius);
   padding: 0.4rem;
   cursor: pointer;
   display: inline-flex;
@@ -1248,7 +1248,7 @@ const PhotoFrame = styled.div`
   position: relative;
   overflow: hidden;
   border: 1px solid var(--aod-border);
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface-alt);
   height: 350px;
 
@@ -1377,7 +1377,7 @@ const OverlayBio = styled.div`
     top: 2px;
     bottom: 2px;
     width: 3px;
-    border-radius: 999px;
+    border-radius: var(--aod-radius);
     background: linear-gradient(
       180deg,
       ${colors.skyBlue},
@@ -1448,7 +1448,7 @@ const TitlePill = styled.div`
   max-width: 45%;
   padding: 0.35rem 0.55rem;
   border: 1px solid rgba(52, 146, 208, 0.55);
-  border-radius: 0.3rem;
+  border-radius: var(--aod-radius);
   background: rgba(52, 146, 208, 0.13);
   color: ##3492D0;
   font-size: 0.72rem;
@@ -1467,7 +1467,7 @@ const TagsRow = styled.div`
 const Tag = styled.div`
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.3rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
   color: var(--aod-muted);
   font-size: 0.73rem;
@@ -1497,7 +1497,7 @@ const ProfileButton = styled.button`
   min-height: 42px;
   padding: 0.55rem 0.75rem;
   border: 1px solid rgba(16, 42, 67, 0.2);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   font-size: 0.82rem;
@@ -1555,7 +1555,7 @@ const EmptyAction = styled.button`
   margin-top: 1rem;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-weight: 750;
@@ -1585,7 +1585,7 @@ const Dialog = styled(Glass)`
   width: min(980px, 100%);
   max-height: min(84vh, 760px);
   overflow: auto;
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   outline: none;
   color: var(--aod-ink);
   overscroll-behavior: contain;
@@ -1622,7 +1622,7 @@ const DialogIdentity = styled.div`
 const DialogAvatar = styled.div`
   width: 62px;
   height: 62px;
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   overflow: hidden;
   border: 1px solid var(--aod-border);
   background: var(--aod-surface-alt);
@@ -1692,7 +1692,7 @@ const DialogGrid = styled.div`
 const DialogSection = styled.div`
   padding: 1rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
 `;
 
@@ -1722,7 +1722,7 @@ const Side = styled.div`
 const SideCard = styled.div`
   padding: 0.9rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: #fff;
 `;
 
@@ -1819,7 +1819,7 @@ const PrimaryButton = styled.button`
   gap: 0.45rem;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-weight: 750;

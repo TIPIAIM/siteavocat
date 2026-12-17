@@ -13,7 +13,7 @@ const ContractCard = styled.article`
   margin: 2rem auto 0;
   overflow: hidden;
   border: 1px solid rgba(52, 146, 208, 0.3);
-  border-radius: 0.9rem;
+  border-radius: var(--aod-radius);
   background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.22);
   color: var(--aod-navy);
@@ -79,7 +79,7 @@ const ContactLink = styled(Link)`
   margin-top: 1.5rem;
   padding: 0.75rem 1.15rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-weight: 700;

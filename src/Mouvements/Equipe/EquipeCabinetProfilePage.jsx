@@ -389,7 +389,7 @@ const GlassCard = styled.div`
   );
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(10px);
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 18px;
 `;
@@ -406,7 +406,7 @@ const BackLink = styled(Link)`
   color: ${colors.skyBlue};
   font-weight: 900;
   padding: 10px 12px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(135, 206, 235, 0.22);
   background: rgba(135, 206, 235, 0.08);
 
@@ -432,7 +432,7 @@ const HeaderGrid = styled.div`
 const AvatarWrap = styled.div`
   width: 140px;
   height: 140px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   overflow: hidden;
 
   @media (prefers-reduced-motion: reduce) {
@@ -536,7 +536,7 @@ const ContactBtn = styled.a`
   gap: 10px;
   height: 40px;
   padding: 0 12px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(135, 206, 235, 0.22);
   background: rgba(135, 206, 235, 0.08);
   color: ${colors.skyBlue};

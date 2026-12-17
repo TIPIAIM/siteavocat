@@ -10,7 +10,7 @@ const ResourceCard = styled.div`
   padding: 1.2rem;
   border: 1px solid var(--aod-border);
   border-left: 3px solid var(--aod-accent);
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
 
   h3 {

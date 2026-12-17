@@ -11,7 +11,7 @@ const QRContainer = styled.div`
   height: 220px;
   margin: 0 auto;
   background: linear-gradient(135deg, #f8fafc 40%, #3492D044 100%);
-  border-radius: 24px;
+  border-radius: var(--aod-radius);
   box-shadow: 0 8px 36px #1a4d2e20;
   display: flex;
   justify-content: center;
@@ -25,7 +25,7 @@ const Logo = styled.img`
   width: 54px;
   height: 54px;
   transform: translate(-50%, -50%);
-  border-radius: 14px;
+  border-radius: var(--aod-radius);
   box-shadow: 0 2px 8px rgba(0,0,0,0.11);
   background: white;
   object-fit: contain;
@@ -41,7 +41,7 @@ const DownloadBtn = styled.button`
   color: #fff;
   font-weight: 700;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--aod-radius);
   box-shadow: 0 3px 16px #002b5b22;
   font-size: 1.06em;
   cursor: pointer;
@@ -94,7 +94,7 @@ const MonQRCode = () => {
             bgColor="#f8fafc"
             fgColor="#002B5B"
             level="H"
-            style={{ width: "200px", height: "200px", borderRadius: "20px" }}
+            style={{ width: "200px", height: "200px", borderRadius: "var(--aod-radius)" }}
             eyeRadius={[
               // coins du QR arrondis (voir doc react-qr-code)
               { outer: [20, 20, 0, 20], inner: [12, 12, 0, 12] }, // coin TL

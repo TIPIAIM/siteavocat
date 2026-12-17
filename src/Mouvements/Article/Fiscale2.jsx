@@ -47,7 +47,7 @@ const Content = styled.div`
   max-width: 90%;
   background: rgba(0, 0, 0, 0.6); /* Légère ombre pour le texte */
   padding: 2rem;
-  border-radius: 2px;
+  border-radius: var(--aod-radius);
   box-sizing: border-box; /* Garantit que le padding ne dépasse pas le conteneur */
 
   @media (max-width: 768px) {

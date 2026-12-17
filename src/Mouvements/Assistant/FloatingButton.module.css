@@ -21,7 +21,7 @@
   width: 3.5rem;
   height: 3.5rem;
   border: 0;
-  border-radius: 9999px;
+  border-radius: var(--aod-radius);
   background-color: #010d25fa;
   color: rgb(10, 147, 189);
   cursor: pointer;
@@ -57,7 +57,7 @@
   color: white;
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+  border-radius: var(--aod-radius);
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -81,7 +81,7 @@
   bottom: 4rem;
   width: 16rem;
   background-color: #010d25fa;
-  border-radius: 0.5rem;
+  border-radius: var(--aod-radius);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   padding: 0.75rem;
 }
@@ -100,7 +100,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.55rem 0.9rem;
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   animation: pulse 2s infinite;
   background-color: #078191;
   color: #fff;

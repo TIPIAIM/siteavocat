@@ -442,7 +442,7 @@ const Grid = styled.div`
 `;
 
 const MapCard = styled.div`
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid ${c("border", "rgba(255,255,255,0.12)")};
   background: linear-gradient(
     180deg,
@@ -466,7 +466,7 @@ const MapTopBar = styled.div`
 const ModeGroup = styled.div`
   display: inline-flex;
   border: 1px solid ${c("border", "rgba(255,255,255,0.14)")};
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   overflow: hidden;
 `;
 
@@ -493,7 +493,7 @@ const BarActions = styled.div`
 `;
 
 const TopBtn = styled.button`
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   padding: 8px 10px;
   font-size: 12.5px;
   cursor: pointer;
@@ -555,7 +555,7 @@ const OverlayChip = styled.span`
   gap: 6px;
   font-size: 12px;
   padding: 6px 8px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid ${c("border", "rgba(255,255,255,0.12)")};
   background: ${c("bg1", "rgba(28,63,110,0.24)")};
   color: ${c("text", "#EAF2FF")};
@@ -589,7 +589,7 @@ const Chip = styled.span`
   gap: 6px;
   font-size: 12px;
   padding: 6px 8px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid ${c("border", "rgba(255,255,255,0.12)")};
   background: ${c("bg1", "rgba(28,63,110,0.18)")};
   color: ${c("text", "#EAF2FF")};
@@ -597,7 +597,7 @@ const Chip = styled.span`
 `;
 
 const SmallAction = styled.button`
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   padding: 6px 10px;
   font-size: 12px;
   cursor: pointer;
@@ -612,7 +612,7 @@ const SmallAction = styled.button`
 `;
 
 const SideCard = styled.div`
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid ${c("border", "rgba(255,255,255,0.12)")};
   background: linear-gradient(
     180deg,
@@ -655,7 +655,7 @@ const Actions = styled.div`
 `;
 
 const baseBtn = `
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   padding: 10px 10px;
   font-size: 13px;
   cursor: pointer;
@@ -690,7 +690,7 @@ const BtnGhost = styled.button`
 const Alert = styled.div`
   margin-top: 10px;
   padding: 10px 10px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(255, 99, 99, 0.55);
   background: ${c("bg1", "rgba(28,63,110,0.22)")};
   font-size: 12.5px;
@@ -719,7 +719,7 @@ const ToastBox = styled.div`
   max-width: 520px;
   width: fit-content;
   padding: 10px 12px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   font-size: 13px;
   border: 1px solid
     ${({ $type }) =>

@@ -23,7 +23,7 @@ const ResourceCard = styled.article`
   flex-direction: column;
   padding: 1.1rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.5rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
 
   h3 {

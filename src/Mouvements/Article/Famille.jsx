@@ -56,7 +56,7 @@ const ResourceCard = styled.article`
   flex-direction: column;
   padding: 1.2rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.55rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-surface);
 
   h3 {
@@ -81,7 +81,7 @@ const ResourceLink = styled.a`
   margin-top: auto;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff !important;
   font-size: 0.85rem;

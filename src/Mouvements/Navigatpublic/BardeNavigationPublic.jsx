@@ -113,7 +113,7 @@ const NavLink = styled(Link)`
   align-items: center;
   justify-content: center;
   padding: 0.65rem 0.85rem;
-  border-radius: 0.25rem;
+  border-radius: var(--aod-radius);
   color: #fff;
   font-size: 1rem;
   font-weight: 600;
@@ -143,7 +143,7 @@ const GroupButton = styled.button`
   gap: 0.5rem;
   padding: 0.65rem 0.85rem;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: var(--aod-radius);
   background: transparent;
   color: #fff;
   cursor: pointer;
@@ -174,7 +174,7 @@ const SubMenu = styled.div`
   min-width: 14rem;
   flex-direction: column;
   padding: 0.4rem;
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: #102a43;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 
@@ -191,7 +191,7 @@ const SubMenu = styled.div`
 const SubNavLink = styled(Link)`
   display: block;
   padding: 0.7rem 0.8rem;
-  border-radius: 0.25rem;
+  border-radius: var(--aod-radius);
   color: #fff;
   font-size: 0.95rem;
   text-decoration: none;
@@ -215,7 +215,7 @@ const LanguageButton = styled.button`
   gap: 0.4rem;
   margin-left: 0.35rem;
   padding: 0.55rem 0.8rem;
-   border-radius: 0.25rem;
+   border-radius: var(--aod-radius);
   background: rgba(16, 42, 67, 0.1);
   color: #fff;
   cursor: pointer;
@@ -299,7 +299,7 @@ const HamburgerButton = styled.button`
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: transparent;
   color: #fff;
   cursor: pointer;

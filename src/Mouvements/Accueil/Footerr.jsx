@@ -368,7 +368,7 @@ const FooterLink = styled(Link)`
   }
 
   &:focus-visible {
-    border-radius: 2px;
+    border-radius: var(--aod-radius);
     outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
@@ -408,7 +408,7 @@ const ContactLine = styled.div`
     }
 
     &:focus-visible {
-      border-radius: 2px;
+      border-radius: var(--aod-radius);
       outline: 2px solid var(--aod-accent);
       outline-offset: 3px;
     }
@@ -452,7 +452,7 @@ const LegalButton = styled.button`
   }
 
   &:focus-visible {
-    border-radius: 2px;
+    border-radius: var(--aod-radius);
     outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
@@ -504,7 +504,7 @@ const BackToTop = styled.button`
   }
 
   &:focus-visible {
-    border-radius: 2px;
+    border-radius: var(--aod-radius);
     outline: 2px solid var(--aod-accent);
     outline-offset: 3px;
   }
@@ -535,7 +535,7 @@ const Dialog = styled.div`
   overflow: auto;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-top: 3px solid var(--aod-accent);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);
   color: var(--aod-ink);
@@ -554,7 +554,7 @@ const CloseButton = styled.button`
   height: 2.5rem;
   place-items: center;
   border: 1px solid var(--aod-border);
-  border-radius: 0.25rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   cursor: pointer;

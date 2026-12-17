@@ -86,7 +86,7 @@ const BackLink = styled(Link)`
   }
 
   &:focus-visible {
-    border-radius: 0.2rem;
+    border-radius: var(--aod-radius);
     outline: 3px solid var(--aod-accent);
     outline-offset: 4px;
   }
@@ -153,7 +153,7 @@ const ShareLink = styled.a`
   gap: 0.55rem;
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--aod-border);
-  border-radius: 999px;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   font-size: 0.86rem;
@@ -281,7 +281,7 @@ const ArticleBody = styled.article`
   min-width: 0;
   padding: clamp(1.25rem, 4vw, 3.25rem);
   border: 1px solid var(--aod-border);
-  border-radius: 0.7rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, 0.06);
   color: var(--aod-ink);
@@ -374,7 +374,7 @@ const Closing = styled.section`
   gap: 1.5rem;
   margin: 2rem auto 0;
   padding: 1.5rem;
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
 
@@ -406,7 +406,7 @@ const ContactLink = styled(Link)`
   gap: 0.45rem;
   padding: 0.65rem 0.9rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   color: #fff;
   font-size: 0.86rem;
   font-weight: 800;

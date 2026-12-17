@@ -67,7 +67,7 @@ const Card = styled(motion.article)`
   min-height: 15rem;
   padding: 1.6rem;
   border: 1px solid rgba(16, 42, 67, 0.1);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 0.6rem 1.75rem rgba(16, 42, 67, 0.035);
   transition:

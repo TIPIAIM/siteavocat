@@ -32,7 +32,7 @@ const ResourceCard = styled.article`
   flex-direction: column;
   padding: 1.25rem;
   border: 1px solid rgba(52, 146, 208, 0.3);
-  border-radius: 0.75rem;
+  border-radius: var(--aod-radius);
   background: rgba(255, 255, 255, 0.96);
   color: #25384b;
 
@@ -59,7 +59,7 @@ const ResourceLink = styled.a`
   margin-top: auto;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-weight: 700;

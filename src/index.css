@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer base {
+  :root {
+    --aod-radius: 8px 0 8px 0;
+  }
+
+  button, [role="button"], form, select, textarea,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    border-radius: var(--aod-radius);
+  }
+}
+
+@layer utilities {
+  .rounded-aod {
+    border-radius: var(--aod-radius);
+  }
+}

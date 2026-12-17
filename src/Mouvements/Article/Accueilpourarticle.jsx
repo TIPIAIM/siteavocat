@@ -39,7 +39,7 @@ const ContactLink = styled(Link)`
   justify-content: center;
   padding: 0.8rem 1.25rem;
   border: 1px solid rgba(52, 146, 208, 0.7);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: rgba(52, 146, 208, 0.12);
   color: #fff;
   font-weight: 700;

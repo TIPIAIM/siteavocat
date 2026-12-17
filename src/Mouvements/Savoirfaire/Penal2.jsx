@@ -72,7 +72,7 @@ const PenalGrid = styled.div`
 const PenalCard = styled.div`
   min-width: 0;
   border: 1px solid #dce5ed;
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   overflow: hidden;
   box-shadow: 0 0.5rem 1.5rem rgba(16, 42, 67, 0.07);
@@ -137,6 +137,7 @@ const PenalDescription = styled.p`
 `;
 
 const ReadMoreButton = styled.a`
+  border-radius: var(--aod-radius);
   font-size: 1rem;
   font-weight: bold;
   color: #102a43;

@@ -183,7 +183,7 @@ const GlobalStyle = createGlobalStyle`
     gap: 0.65rem;
     padding: 0.8rem 1.25rem;
     border: 1px solid transparent;
-    border-radius: 0.4rem;
+    border-radius: var(--aod-radius);
     background: var(--aod-navy);
     color: #fff;
     font-weight: 700;

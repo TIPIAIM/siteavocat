@@ -41,7 +41,7 @@ export default function Headerr() {
       </h1>
       <Link
         to="/accueil"
-        className="bg-[rgba(10,34,64,0.9)] no-underline animate-pulse hover:bg-[rgba(0,119,182,1)] px-6 sm:px-8 py-2 sm:py-3 rounded-md inline-flex items-center w-fit mx-auto sm:mx-0"
+        className="bg-[rgba(10,34,64,0.9)] no-underline animate-pulse hover:bg-[rgba(0,119,182,1)] px-6 sm:px-8 py-2 sm:py-3 rounded-aod inline-flex items-center w-fit mx-auto sm:mx-0"
         style={{ color: "#00b4d8" }}
       >
         {en ? "Return" : "Retourner"}

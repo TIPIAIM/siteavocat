@@ -70,7 +70,7 @@ export const ExpertiseParagraph = styled.p`
   padding: clamp(1.15rem, 2.7vw, 1.8rem);
   border: 1px solid var(--aod-border);
   border-left: 3px solid var(--aod-accent);
-  border-radius: 0.55rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 0.65rem 1.8rem rgba(16, 42, 67, 0.055);
   color: #344b60;
@@ -100,7 +100,7 @@ export const ExpertiseBackButton = styled(Link)`
   margin: 0 0 1.65rem;
   padding: 0.55rem 0.85rem;
   border: 1px solid rgba(52, 146, 208, 0.6);
-  border-radius: 999px;
+  border-radius: var(--aod-radius);
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
   font-size: 0.88rem;

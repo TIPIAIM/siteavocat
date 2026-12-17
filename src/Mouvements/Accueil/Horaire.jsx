@@ -104,7 +104,7 @@ const Card = styled.article`
   height: 100%;
   padding: clamp(1.15rem, 3vw, 1.6rem);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: rgba(255, 255, 255, 0.055);
   transition:
     border-color 180ms ease,

@@ -40,7 +40,7 @@ const Sidebar = styled.nav`
   top: 6rem;
   overflow: hidden;
   border: 1px solid var(--aod-border);
-  border-radius: 0.75rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 0.75rem 2rem rgba(16, 42, 67, 0.07);
 
@@ -111,7 +111,7 @@ const TopicButton = styled.button`
   gap: 0.7rem;
   padding: 0.7rem 0.55rem;
   border: 0;
-  border-radius: 0.45rem;
+  border-radius: var(--aod-radius);
   background: ${({ $active }) =>
     $active ? "rgba(52, 146, 208, 0.14)" : "transparent"};
   color: ${({ $active }) =>
@@ -211,7 +211,7 @@ const AutoAdvanceToggle = styled.button`
   padding: 0.45rem 0.65rem;
   border: 1px solid
     ${({ $enabled }) => ($enabled ? "rgba(16, 42, 67, 0.28)" : "var(--aod-border)")};
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: ${({ $enabled }) =>
     $enabled ? "var(--aod-navy)" : "#fff"};
   color: ${({ $enabled }) => ($enabled ? "#fff" : "var(--aod-navy)")};
@@ -264,7 +264,7 @@ const ReaderPanel = styled(motion.article)`
   overflow-y: auto;
   height: clamp(34rem, 68vh, 48rem);
   border: 1px solid var(--aod-border);
-  border-radius: 0.85rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, 0.1);
   overscroll-behavior: contain;
@@ -444,7 +444,7 @@ const Notice = styled.p`
   margin: 0;
   padding: 1rem 1.1rem;
   border-left: 3px solid var(--aod-accent);
-  border-radius: 0 0.35rem 0.35rem 0;
+  border-radius: var(--aod-radius);
   background: rgba(52, 146, 208, 0.12);
   color: #45596d;
   font-size: 0.88rem;
@@ -466,7 +466,7 @@ const ActionLink = styled(Link)`
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-size: 0.9rem;
@@ -488,7 +488,7 @@ const NextButton = styled.button`
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   cursor: pointer;
@@ -524,7 +524,7 @@ const ContactLink = styled(Link)`
   gap: 0.5rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: rgba(52, 146, 208, 0.12);
   color: var(--aod-navy);
   font-size: 0.9rem;
@@ -554,7 +554,7 @@ const AutoAdvanceNotice = styled.div`
   gap: 1rem;
   padding: 0.8rem 1rem;
   border: 1px solid rgba(52, 146, 208, 0.45);
-  border-radius: 0.55rem;
+  border-radius: var(--aod-radius);
   background: rgba(16, 42, 67, 0.96);
   box-shadow: 0 0.5rem 1.5rem rgba(16, 42, 67, 0.2);
   color: #fff;

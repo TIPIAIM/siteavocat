@@ -53,7 +53,7 @@ const RightContainer = styled.div`
   background-color: rgba(#0488b2, #0f172a, #000 0.1);
   border: px solid rgba(50, 250, 250, 0.3);
   padding: 0.4rem;
-  border-radius: 15px;
+  border-radius: var(--aod-radius);
   box-shadow: 10px 5px 2px rgba(50, 250, 250, 0.2);
   color: rgba(00, 160, 200);
   max-width: 450px;

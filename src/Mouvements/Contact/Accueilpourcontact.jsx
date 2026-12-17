@@ -297,7 +297,7 @@ const PrimaryBtn = styled.button`
   gap: 0.65rem;
   padding: 0.8rem 1.1rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   cursor: pointer;
@@ -326,6 +326,7 @@ const PrimaryBtn = styled.button`
 `;
 
 const GhostBtn = styled.button`
+  border-radius: var(--aod-radius);
   display: inline-flex;
   min-height: 3rem;
   align-items: center;

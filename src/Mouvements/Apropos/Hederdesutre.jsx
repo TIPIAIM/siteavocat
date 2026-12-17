@@ -120,7 +120,7 @@ const PrimaryAction = styled.a`
   gap: 0.6rem;
   padding: 0.8rem 1.15rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-accent);
   color: var(--aod-navy);
   font-size: 0.92rem;
@@ -190,6 +190,7 @@ const Meta = styled.div`
 `;
 
 const PortraitFrame = styled.figure`
+  border-radius: var(--aod-radius);
   position: relative;
   width: min(100%, 29rem);
   aspect-ratio: 0.82;

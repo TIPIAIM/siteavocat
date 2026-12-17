@@ -43,7 +43,7 @@ const FeatureGrid = styled.div`
 const FeatureCard = styled.section`
   overflow: hidden;
   border: 1px solid rgba(52, 146, 208, 0.28);
-  border-radius: 0.8rem;
+  border-radius: var(--aod-radius);
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
   color: #25384b;
@@ -95,7 +95,7 @@ const ContactLink = styled(Link)`
   margin-top: 2rem;
   padding: 0.75rem 1.15rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-weight: 700;

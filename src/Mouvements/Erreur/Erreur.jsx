@@ -20,7 +20,7 @@ const BackButton = styled(Link)`
   width: 60px;
   height: 60px;
   background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  border-radius: var(--aod-radius);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
   color: white;
   margin-top: 2rem;

@@ -432,7 +432,7 @@ const Kicker = styled.div`
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(16, 18, 36, 0.4);
   backdrop-filter: blur(10px);
@@ -505,7 +505,7 @@ const CardGrid = styled.div`
 const VisualCard = styled.div`
   position: relative;
   isolation: isolate;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-image: url(${(p) => p.$img});
@@ -609,7 +609,7 @@ const MiniList = styled.div`
 const MiniItem = styled.div`
   min-height: 42px;
   padding: 0 12px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(16, 18, 36, 0.4);
   backdrop-filter: blur(10px);
@@ -642,7 +642,7 @@ const FormCard = styled.div`
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--aod-border);
   border-top: 3px solid var(--aod-accent);
-  border-radius: 0.5rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1.25rem 3rem rgba(16, 42, 67, 0.08);
 
@@ -710,7 +710,7 @@ const Label = styled.label`
 const baseInput = `
   width: 100%;
   min-height: 48px;
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   border: 1px solid var(--aod-border);
   background: #fff;
   color: var(--aod-ink);
@@ -745,7 +745,7 @@ const Textarea = styled.textarea`
 const Error = styled.div`
   padding: 0.6rem 0.7rem;
   border: 1px solid rgba(180, 35, 24, 0.22);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: rgba(180, 35, 24, 0.06);
   color: #8f1d14;
   font-size: 0.8rem;
@@ -762,7 +762,7 @@ const Primary = styled.button`
   min-height: 46px;
   padding: 0.65rem 1rem;
   border: 1px solid var(--aod-accent);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-accent);
   color: var(--aod-navy);
   font-weight: 800;
@@ -793,7 +793,7 @@ const Ghost = styled.a`
   min-height: 46px;
   padding: 0.65rem 0.9rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-navy);
   font-weight: 700;
@@ -829,7 +829,7 @@ const FinePrint = styled.div`
 
 const MapSurface = styled.div`
   margin-top: 14px;
-  border-radius: 12px 0 12px 0;
+  border-radius: var(--aod-radius);
   overflow: hidden;
   border: 1px solid rgba(52, 146, 208, 0.3);
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.28);

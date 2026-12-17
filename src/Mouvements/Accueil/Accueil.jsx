@@ -128,7 +128,7 @@ export default function Accueil() {
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link
               to="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-aod-accent bg-aod-accent px-5 py-3 font-semibold text-aod-navy no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-aod border border-aod-accent bg-aod-accent px-5 py-3 font-semibold text-aod-navy no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white"
             >
               {t("Contacter le cabinet", "Contact the firm")}
               <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
@@ -180,7 +180,7 @@ export default function Accueil() {
             {featuredServices.map((service) => (
               <motion.div
                 key={service.title}
-                className="group relative flex min-h-56 flex-col items-start rounded-sm border border-aod-border bg-white p-6 shadow-[0_8px_24px_rgba(16,42,67,0.04)] transition duration-200 hover:border-aod-accent/70 hover:shadow-[0_16px_34px_rgba(16,42,67,0.1)] sm:p-7"
+                className="group relative flex min-h-56 flex-col items-start rounded-aod border border-aod-border bg-white p-6 shadow-[0_8px_24px_rgba(16,42,67,0.04)] transition duration-200 hover:border-aod-accent/70 hover:shadow-[0_16px_34px_rgba(16,42,67,0.1)] sm:p-7"
                 whileHover={prefersReducedMotion ? undefined : { y: -3 }}
               >
                 <span className="mb-5 grid h-12 w-12 place-items-center rounded-full border border-aod-accent/60 bg-aod-surface text-aod-blue transition-colors group-hover:bg-aod-accent">
@@ -244,7 +244,7 @@ export default function Accueil() {
             </Link>
           </div>
           <div className="relative mx-auto w-full max-w-xl md:ml-auto">
-            <div className="relative z-10 border border-aod-border bg-aod-surface p-2">
+            <div className="relative z-10 rounded-aod border border-aod-border bg-aod-surface p-2">
               <img
                 src={images.maitre13}
                 alt={t("Maître Amadou Oury Diallo, fondateur d’AOD AVOCATS", "Maître Amadou Oury Diallo, founder of AOD AVOCATS")}
@@ -252,7 +252,7 @@ export default function Accueil() {
                 decoding="async"
                 width="720"
                 height="880"
-                className="aspect-[4/3] w-full rounded-sm object-cover object-[center_28%]"
+                className="aspect-[4/3] w-full rounded-aod object-cover object-[center_28%]"
               />
             </div>
             <div
@@ -263,7 +263,7 @@ export default function Accueil() {
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-4 left-8 hidden w-28 border-t border-dashed border-aod-accent/80 sm:block before:absolute before:-left-1 before:-top-[5px] before:h-2 before:w-2 before:rounded-full before:bg-aod-accent"
             />
-            <div className="absolute bottom-5 left-5 z-20 border-l-2 border-aod-accent bg-aod-navy/95 px-4 py-3 text-white shadow-lg sm:bottom-7 sm:left-7">
+            <div className="absolute bottom-5 left-5 z-20 rounded-aod border-l-2 border-aod-accent bg-aod-navy/95 px-4 py-3 text-white shadow-lg sm:bottom-7 sm:left-7">
               <span className="block text-[0.65rem] font-bold uppercase tracking-[0.14em] text-aod-accent">
                 {t("Fondateur", "Founder")}
               </span>

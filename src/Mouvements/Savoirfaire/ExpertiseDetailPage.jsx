@@ -95,7 +95,7 @@ const Breadcrumb = styled.nav`
   }
 
   a:focus-visible {
-    border-radius: 0.2rem;
+    border-radius: var(--aod-radius);
     outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
@@ -156,7 +156,7 @@ const ContactButton = styled(Link)`
   gap: 0.65rem;
   padding: 0.8rem 1.1rem;
   border: 1px solid var(--aod-navy);
-  border-radius: 0.35rem;
+  border-radius: var(--aod-radius);
   background: var(--aod-navy);
   color: #fff;
   font-size: 0.92rem;
@@ -195,7 +195,7 @@ const BackLink = styled(Link)`
   }
 
   &:focus-visible {
-    border-radius: 0.2rem;
+    border-radius: var(--aod-radius);
     outline: 3px solid var(--aod-accent);
     outline-offset: 3px;
   }
@@ -206,6 +206,7 @@ const BackLink = styled(Link)`
 `;
 
 const ImageFrame = styled.figure`
+  border-radius: var(--aod-radius);
   position: relative;
   width: 100%;
   max-width: 30rem;
@@ -364,7 +365,7 @@ const ChapterLink = styled.a`
     max-width: 18rem;
     padding: 0.55rem 0.75rem;
     border: 1px solid #dce5ed;
-    border-radius: 999px;
+    border-radius: var(--aod-radius);
     background: #fff;
     white-space: nowrap;
 

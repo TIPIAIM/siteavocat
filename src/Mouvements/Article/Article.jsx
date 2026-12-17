@@ -208,7 +208,7 @@ const FeaturedStory = styled.article`
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   overflow: hidden;
   border: 1px solid var(--aod-border);
-  border-radius: 0.8rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   box-shadow: 0 1.2rem 3rem rgba(16, 42, 67, 0.08);
 
@@ -323,7 +323,7 @@ const FeaturedLink = styled(Link)`
   }
 
   &:focus-visible {
-    border-radius: 0.2rem;
+    border-radius: var(--aod-radius);
     outline: 3px solid var(--aod-accent);
     outline-offset: 4px;
   }
@@ -356,7 +356,7 @@ const SearchBox = styled.label`
   gap: 0.65rem;
   padding: 0 0.85rem;
   border: 1px solid var(--aod-border);
-  border-radius: 0.4rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: var(--aod-muted);
 
@@ -402,7 +402,7 @@ const CategoryButton = styled.button`
   padding: 0.55rem 0.9rem;
   border: 1px solid
     ${({ $active }) => ($active ? "var(--aod-navy)" : "var(--aod-border)")};
-  border-radius: 999px;
+  border-radius: var(--aod-radius);
   background: ${({ $active }) => ($active ? "var(--aod-navy)" : "#fff")};
   color: ${({ $active }) => ($active ? "#fff" : "var(--aod-muted)")};
   cursor: pointer;
@@ -449,7 +449,7 @@ const ArticleCard = styled(Link)`
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--aod-border);
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   color: inherit;
   text-decoration: none;
@@ -516,6 +516,7 @@ const CardContent = styled.div`
 `;
 
 const CardReadMore = styled.span`
+  border-radius: var(--aod-radius);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -539,7 +540,7 @@ const EmptyState = styled.div`
   grid-column: 1 / -1;
   padding: clamp(1.5rem, 5vw, 3rem);
   border: 1px dashed var(--aod-border);
-  border-radius: 0.65rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   text-align: center;
 

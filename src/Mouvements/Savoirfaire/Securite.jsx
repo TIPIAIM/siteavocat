@@ -85,7 +85,7 @@ const Section = styled.section`
   padding: 1.5rem;
   border-right: 1px solid #0077b6;
   background-color: rgba(0, 0, 0, 0.6);
-  border-radius: 10px;
+  border-radius: var(--aod-radius);
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -109,7 +109,7 @@ const TextContainer = styled.div`
 const Image = styled.img`
   width: 50%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--aod-radius);
   object-fit: cover;
   max-width: 600px;
   box-shadow: 0 4px 1px #0077b6;

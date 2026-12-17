@@ -75,7 +75,7 @@ const Card = styled.details`
   position: relative;
   min-width: 0;
   border: 1px solid var(--aod-border);
-  border-radius: 0.5rem;
+  border-radius: var(--aod-radius);
   background: #fff;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(16, 42, 67, 0.05);

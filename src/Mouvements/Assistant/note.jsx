@@ -195,7 +195,7 @@ const ModalOverlay = styled.div`
 //cest bon
 const ModalContent = styled.div`
   background: white;
-  border-radius: 1px;
+  border-radius: var(--aod-radius);
   width: min(90%, 700px);
   max-height: 80vh;
   overflow: hidden;
@@ -325,7 +325,7 @@ const FloatingToggle = styled.div`
   width: 50px;
   height: 45px;
   background: rgb(3, 28, 54);
-  border-radius: 100%;
+  border-radius: var(--aod-radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -414,7 +414,7 @@ const ClosedStateContent = styled.div`
     max-width: 800px;
     padding: 2rem;
     background: rgba(0, 0, 0, 0.25);
-    border-radius: 2px;
+    border-radius: var(--aod-radius);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -461,7 +461,7 @@ const ClosedStateContent = styled.div`
     background: linear-gradient(45deg, gray,);
     color: #00b4d8;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--aod-radius);
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
@@ -553,7 +553,7 @@ const EnhancedSearch = styled.div`
     width: 100%;
     padding: 1.2rem 1.5rem 1.2rem 4rem;
     border: none;
-    border-radius: 1px;
+    border-radius: var(--aod-radius);
     background: rgb(1, 103, 121);
     color: rgb(0, 0, 0);
     font-size: 1rem;
@@ -586,7 +586,7 @@ const NoResultsMessage = styled.div`
   text-align: center;
   padding: 3rem;
   background: rgba(16, 42, 67, 0.9);
-  border-radius: 0.75rem;
+  border-radius: var(--aod-radius);
   border: 1px solid rgba(52, 146, 208, 0.25);
 
   p {
@@ -607,7 +607,7 @@ const QuestionCard = styled.div`
     rgba(26, 38, 52, 0.95),
     rgba(16, 28, 42, 0.95)
   );
-  border-radius: 0.75rem;
+  border-radius: var(--aod-radius);
   padding: 1.5rem;
   transition: all 0.2s ease;
   border: 1px solid rgba(74, 144, 226, 0.05);

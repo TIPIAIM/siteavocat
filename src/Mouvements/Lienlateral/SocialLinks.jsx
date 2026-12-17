@@ -16,7 +16,7 @@ export default function SocialLinks() {
         </>
       ), //on met le lien ou il sera diriger sil clic sur le loglinkdin apre on copie colle 4 fois pour nos besoins
       href: "https://www.instagram.com/aod.avocats.scpa/",
-      style: "rounded-tr-md",
+      style: "rounded-aod",
     },
     {
       //child es la proprio enfant qui sera un jsx il ya plusieur maniere
@@ -48,7 +48,7 @@ export default function SocialLinks() {
           <li
             key={id}
             className={
-              "flex bg-gradient-to-ll to-gray-900 via-cyan-400 from-cyan-50  justify-between items-center w-40 h-12 px-1 ml-[-19px] hover:ml-[-30px] hover:rounded-md duration-300 " +
+              "flex bg-gradient-to-ll to-gray-900 via-cyan-400 from-cyan-50  justify-between items-center w-40 h-12 px-1 ml-[-19px] hover:ml-[-30px] hover:rounded-aod duration-300 " +
               " " +
               style
             }
